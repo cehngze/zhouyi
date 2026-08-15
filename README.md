@@ -1,0 +1,131 @@
+# 周易综合术数平台 (zhouyi)
+
+> 覆盖十三大术数体系的综合排盘与预测平台 · 前后端分离架构
+
+## 术数引擎
+
+| 编号 | 术数体系 | 说明 |
+|------|---------|------|
+| S1 | 周易占卜 | 起卦 + 多体系解卦 |
+| S2 | 四柱八字 | 排四柱 + 大运流年 |
+| S3 | 紫微斗数 | 排命盘 + 十二宫星曜 |
+| S4 | 奇门遁甲 | 定局排盘 + 格局分析 |
+| S5 | 数字能量 | 数字吉凶 + 能量场分析 |
+| S6 | 姓名学 | 三才五格 + 81数理 |
+| S7 | 面相手相 | 相理分析 + 运势推断 |
+| S8 | 风水预测 | 八宅 + 玄空飞星 |
+| S9 | 六爻预测 | 纳甲装卦 + 六亲推断 |
+| S10 | 大六壬 | 四课三传 + 天将推演 |
+| S11 | 小六壬 | 六宫定位 + 速断 |
+| S12 | 梅花易数 | 体用生克 + 断卦推演 |
+| S13 | 太乙神数 | 太乙三才 + 格局推演 |
+
+## 数据库
+
+- 当前默认使用 **SQLite**（`backend/zhouyi.db`），零配置即可运行。
+- 后端数据访问统一走 SQLAlchemy ORM，已做好 **MySQL** 兼容。切换到 MySQL：
+  1. 复制 `.env.example` 为 `.env`，设置 `DB_BACKEND=mysql` 并填写 `MYSQL_HOST/PORT/USER/PASSWORD/DATABASE`；
+  2. 启动时后端会先探测 MySQL，连接失败会自动回退 SQLite（日志可见）。
+- 从 SQLite 全量迁移到 MySQL（复制表结构与数据）：
+  ```powershell
+  cd backend
+  $env:MYSQL_HOST='127.0.0.1'; $env:MYSQL_USER='root'
+  $env:MYSQL_PASSWORD='你的密码'; $env:MYSQL_DATABASE='zhouyi'
+  ..\..\myenv\python.exe scripts\migrate_sqlite_to_mysql.py
+  ```
+  迁移完成后切换 `DB_BACKEND=mysql` 重启并验证数据。
+
+## 项目结构
+
+```
+zy_project/
+├── backend/                     # 纯 API 后端（FastAPI）
+│   ├── zhouyi/                  # 主包
+│   │   ├── foundation/          # 基础服务层（历法/五行/干支/八卦）
+│   │   ├── engines/             # 13个术数引擎（S1-S13）
+│   │   ├── auth/                # 权限服务层
+│   │   ├── features/            # 通用功能层
+│   │   ├── api/                 # API 路由层
+│   │   ├── utils/               # 工具函数
+│   │   ├── config.py
+│   │   └── app.py
+│   ├── data/                    # 术数数据文件
+│   ├── tests/                   # 测试
+│   ├── start_server.py          # 一键启动脚本
+│   └── start.bat                # Windows 启动脚本
+│
+├── frontend/                    # React + TypeScript + Vite 前端
+│   ├── src/
+│   │   ├── api/                 # API 调用层（Axios）
+│   │   ├── components/          # 通用组件
+│   │   │   ├── Layout/          # 布局（TopNav + 容器）
+│   │   │   ├── Landing/         # 落地页（八卦 Canvas）
+│   │   │   ├── AiAssistant/     # AI 助手面板
+│   │   │   └── common/          # 通用（EngineCard / CastPanel）
+│   │   ├── pages/               # 四Tab页面
+│   │   │   ├── HomePage.tsx     # 首页：档案管理
+│   │   │   ├── ClassroomPage.tsx # 课堂：天玑课堂
+│   │   │   ├── DivinationPage.tsx # 术数：排盘中心
+│   │   │   └── PlazaPage.tsx    # 广场：社区交流
+│   │   ├── hooks/               # 自定义 Hooks
+│   │   ├── store/               # 状态管理（Zustand）
+│   │   ├── styles/              # 全局样式
+│   │   └── types/               # TypeScript 类型
+│   ├── index.html
+│   ├── vite.config.ts            # Vite 配置（含 API 代理）
+│   └── package.json
+│
+├── static/                      # 旧前端（开发参考）
+│   └── index.html               # 原始 2250 行 HTML 原型
+└── docs/                        # 项目文档
+    └── PRD-周易占卜软件项目文档-v4.md
+```
+
+## 快速开始
+
+### 后端（API 服务器）
+
+```bash
+# 方式1：使用启动脚本（推荐）
+cd backend
+python start_server.py
+
+# 方式2：直接启动
+cd backend
+python -m uvicorn zhouyi.app:create_app --factory --host 127.0.0.1 --port 8000
+
+# API文档: http://127.0.0.1:8000/docs
+```
+
+### 前端（开发服务器）
+
+```bash
+cd frontend
+
+# 首次运行需安装依赖
+npm install
+
+# 启动开发服务器（端口 5173，自动代理 /api → 8000）
+npm run dev
+```
+
+### 访问
+
+- **开发模式**：访问 `http://localhost:5173`（前端 HMR + API 代理）
+- **API 文档**：访问 `http://localhost:8000/docs`（Swagger UI）
+
+## 技术栈
+
+### 后端
+- Python 3.11+
+- FastAPI + Uvicorn（Web 框架）
+- SQLAlchemy（ORM）
+- Pydantic（数据验证）
+- sxtwl / lunarcalendar（历法计算）
+
+### 前端
+- React 19 + TypeScript
+- Vite（构建工具）
+- Zustand（状态管理）
+- Axios（HTTP 客户端）
+- CSS Custom Properties（主题系统）

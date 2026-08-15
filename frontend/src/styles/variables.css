@@ -1,0 +1,50 @@
+/* ============================================================
+   周易综合术数平台 - Design Tokens
+   ============================================================ */
+:root {
+  /* -- Primary palette -- */
+  --purple-primary: #6B3FA0;
+  --purple-secondary: #9B6FD0;
+  --purple-light: #D8C8F0;
+  --purple-bg: #F5F0FB;
+
+  /* -- Gold accent -- */
+  --gold: #E8C170;
+  --gold-dark: #C8983A;
+  --gold-light: rgba(232, 193, 112, 0.15);
+
+  /* -- Neutrals -- */
+  --bg: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --text: #1A1A2E;
+  --text-muted: #6B6B7A;
+  --text-light: #9E9EAD;
+  --border: #E8E6EE;
+  --border-light: #F0F0F4;
+
+  /* -- Semantic -- */
+  --danger: #C94040;
+  --success: #2EAA6F;
+  --warning: #E8A040;
+
+  /* -- Shadows -- */
+  --shadow-sm: 0 1px 4px rgba(107, 63, 160, 0.06);
+  --shadow: 0 2px 12px rgba(107, 63, 160, 0.08);
+  --shadow-lg: 0 8px 32px rgba(107, 63, 160, 0.18);
+  --shadow-gold: 0 4px 16px rgba(232, 193, 112, 0.3);
+
+  /* -- Layout -- */
+  --nav-height: 72px;
+  --content-max-width: 1280px;
+  --content-padding: 32px;
+
+  /* -- Radius -- */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* -- Typography -- */
+  --font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-serif: "SimSun", "STSong", "Noto Serif SC", serif;
+}
