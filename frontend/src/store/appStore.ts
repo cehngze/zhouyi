@@ -15,13 +15,16 @@ import type { DivinationRecord } from '@/api/records';
 import {
   fetchRecords, saveRecord as apiSaveRecord, deleteRecord as apiDeleteRecord,
 } from '@/api/records';
-import type { LearningEngine, Course } from '@/api/learning';
+import type { LearningEngine, Course, RecentEngine } from '@/api/learning';
 import {
   listEngines as apiListEngines,
   getEngineCourses as apiGetEngineCourses,
   markLessonComplete as apiMarkComplete,
   markLessonIncomplete as apiMarkIncomplete,
   updateProgress as apiUpdateProgress,
+  getRecentLearning as apiGetRecentLearning,
+  getMyEngines as apiGetMyEngines,
+  touchLearningActivity as apiTouchActivity,
 } from '@/api/learning';
 import type {
   PlazaTopic, PlazaAnnouncement, PlazaPost, PlazaComment, ActiveUser, ListPostsParams,
@@ -106,18 +109,43 @@ interface AppState {
   openAuthModal: (mode?: 'login' | 'register') => void;
   closeAuthModal: () => void;
 
-  /* -- 课堂模块（天玑课堂） -- */
+  /* -- 课堂模块（无心课堂） -- */
   classroomEngines: LearningEngine[];
   classroomEnginesLoading: boolean;
-  classroomSection: '全部' | '命理术数' | '风水阳宅' | '周易预测';
+  // 顶层栏目：精品课程（featured）/ 我的课程（mine），默认 精品课程
+  classroomTab: 'featured' | 'mine';
+  // 顶部「类型」导航：全部 / 视频 / 音频 / 电子书（默认 全部）
+  classroomMediaType: 'all' | 'video' | 'audio' | 'ebook';
+  // 分类级联：大类（板块 section）/ 小类（引擎 engine_id）
+  classroomCategoryBig: string;   // 'all' | section 名
+  classroomCategorySmall: string;  // 'all' | engine_id
+  // 进度筛选（仅作用于「我的课程」列表）：全部 / 学习中 / 已学完 / 未开始
+  classroomProgressFilter: 'all' | 'learning' | 'completed' | 'notstarted';
+  // 详情子页面：是否处于某引擎详情页（null=不在详情页），以及进入时默认媒体类型
+  classroomDetailMedia: 'all' | 'video' | 'audio' | 'ebook' | null;
+  // 最近学习列表（后端返回，最多 10 条）
+  recentEngines: RecentEngine[];
+  recentEnginesLoading: boolean;
+  // 我的课程列表（所有产生过学习进度的体系，progress > 0）
+  myEngines: LearningEngine[];
+  myEnginesLoading: boolean;
   selectedClassroomEngine: LearningEngine | null;
   selectedEngineCourses: Course[];
   engineCoursesLoading: boolean;
   engineCoursesError: 'login' | 'paid' | 'error' | null;
   openLesson: { engine_id: string; course_id: string; lesson_id: string } | null;
   loadClassroomEngines: () => Promise<void>;
-  setClassroomSection: (s: '全部' | '命理术数' | '风水阳宅' | '周易预测') => void;
-  getFilteredClassroomEngines: () => LearningEngine[];
+  setClassroomTab: (tab: 'featured' | 'mine') => void;
+  setClassroomMediaType: (t: 'all' | 'video' | 'audio' | 'ebook') => void;
+  setClassroomCategoryBig: (section: string) => void;
+  setClassroomCategorySmall: (engineId: string) => void;
+  setClassroomProgressFilter: (f: 'all' | 'learning' | 'completed' | 'notstarted') => void;
+  setClassroomDetailMedia: (m: 'all' | 'video' | 'audio' | 'ebook' | null) => void;
+  loadRecentEngines: () => Promise<void>;
+  loadMyEngines: () => Promise<void>;
+  getClassroomGridEngines: () => LearningEngine[];   // 按分类过滤全部引擎
+  getFilteredRecentEngines: () => RecentEngine[];    // 按进度过滤最近学习
+  getFilteredMyEngines: () => LearningEngine[];      // 按进度过滤我的课程
   openClassroomEngine: (engine: LearningEngine) => Promise<void>;
   closeClassroomEngine: () => void;
   openLessonDetail: (engineId: string, courseId: string, lessonId: string) => void;
@@ -361,10 +389,19 @@ export const useAppStore = create<AppState>((set, get) => ({
   openAuthModal: (mode) => set({ authModalOpen: true, authModalMode: mode || 'login' }),
   closeAuthModal: () => set({ authModalOpen: false }),
 
-  /* -- 课堂模块（天玑课堂） -- */
+  /* -- 课堂模块（无心课堂） -- */
   classroomEngines: [],
   classroomEnginesLoading: false,
-  classroomSection: '全部',
+  classroomTab: 'featured',
+  classroomMediaType: 'all',
+  classroomCategoryBig: 'all',
+  classroomCategorySmall: 'all',
+  classroomProgressFilter: 'all',
+  classroomDetailMedia: null,
+  recentEngines: [],
+  recentEnginesLoading: false,
+  myEngines: [],
+  myEnginesLoading: false,
   selectedClassroomEngine: null,
   selectedEngineCourses: [],
   engineCoursesLoading: false,
@@ -381,12 +418,76 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  setClassroomSection: (section) => set({ classroomSection: section }),
+  setClassroomMediaType: (t) => set({ classroomMediaType: t }),
 
-  getFilteredClassroomEngines: () => {
-    const { classroomEngines, classroomSection } = get();
-    if (classroomSection === '全部') return classroomEngines;
-    return classroomEngines.filter((e) => e.section === classroomSection);
+  setClassroomCategoryBig: (section) =>
+    set({ classroomCategoryBig: section, classroomCategorySmall: 'all' }),
+
+  setClassroomCategorySmall: (engineId) => set({ classroomCategorySmall: engineId }),
+
+  setClassroomTab: (tab) => set({ classroomTab: tab }),
+
+  setClassroomProgressFilter: (f) => set({ classroomProgressFilter: f }),
+
+  setClassroomDetailMedia: (m) => set({ classroomDetailMedia: m }),
+
+  loadRecentEngines: async () => {
+    set({ recentEnginesLoading: true });
+    try {
+      const data = await apiGetRecentLearning(10);
+      set({ recentEngines: data.engines || [], recentEnginesLoading: false });
+    } catch {
+      set({ recentEngines: [], recentEnginesLoading: false });
+    }
+  },
+
+  loadMyEngines: async () => {
+    set({ myEnginesLoading: true });
+    try {
+      const data = await apiGetMyEngines();
+      set({ myEngines: data.engines || [], myEnginesLoading: false });
+    } catch {
+      set({ myEngines: [], myEnginesLoading: false });
+    }
+  },
+
+  // 按分类（大类板块 / 小类引擎）过滤全部引擎，返回主网格数据
+  getClassroomGridEngines: () => {
+    const { classroomEngines, classroomCategoryBig, classroomCategorySmall } = get();
+    let list = classroomEngines;
+    if (classroomCategoryBig !== 'all') {
+      list = list.filter((e) => e.section === classroomCategoryBig);
+    }
+    if (classroomCategorySmall !== 'all') {
+      list = list.filter((e) => e.engine_id === classroomCategorySmall);
+    }
+    return list;
+  },
+
+  // 按进度筛选最近学习列表
+  getFilteredRecentEngines: () => {
+    const { recentEngines, classroomProgressFilter } = get();
+    if (classroomProgressFilter === 'all') return recentEngines;
+    return recentEngines.filter((e) => {
+      const p = e.progress?.progress ?? 0;
+      if (classroomProgressFilter === 'learning') return p > 0 && p < 1;
+      if (classroomProgressFilter === 'completed') return p >= 1;
+      if (classroomProgressFilter === 'notstarted') return p <= 0;
+      return true;
+    });
+  },
+
+  // 按进度筛选我的课程列表
+  getFilteredMyEngines: () => {
+    const { myEngines, classroomProgressFilter } = get();
+    if (classroomProgressFilter === 'all') return myEngines;
+    return myEngines.filter((e) => {
+      const p = e.progress?.progress ?? 0;
+      if (classroomProgressFilter === 'learning') return p > 0 && p < 1;
+      if (classroomProgressFilter === 'completed') return p >= 1;
+      if (classroomProgressFilter === 'notstarted') return p <= 0;
+      return true;
+    });
   },
 
   openClassroomEngine: async (engine) => {
@@ -394,6 +495,10 @@ export const useAppStore = create<AppState>((set, get) => ({
     try {
       const data = await apiGetEngineCourses(engine.engine_id);
       set({ selectedEngineCourses: data.courses || [], engineCoursesLoading: false, engineCoursesError: null });
+      // 记录访问（最近学习），失败不影响主流程
+      apiTouchActivity({ engine_id: engine.engine_id }).catch(() => {});
+      // 最近学习常驻底部展示，访问后刷新顺序
+      get().loadRecentEngines();
     } catch (err: unknown) {
       const status = (err as { response?: { status?: number } })?.response?.status;
       set({
@@ -422,6 +527,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       }
       // 刷新引擎列表（首页进度条）
       await get().loadClassroomEngines();
+      // 最近学习常驻底部展示，标记完成后刷新
+      await get().loadRecentEngines();
       return true;
     } catch {
       return false;
@@ -436,6 +543,8 @@ export const useAppStore = create<AppState>((set, get) => ({
         await get().openClassroomEngine(sel);
       }
       await get().loadClassroomEngines();
+      // 最近学习常驻底部展示，标记完成后刷新
+      await get().loadRecentEngines();
       return true;
     } catch {
       return false;

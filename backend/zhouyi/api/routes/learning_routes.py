@@ -5,6 +5,9 @@
   GET  /learning/engines/{engine_id}    单体系详情
   GET  /learning/engines/{engine_id}/courses   5大板块课程 + 每课时进度
   GET  /learning/engines/{engine_id}/courses/{course_id}/lessons/{lesson_id}   单课时详情
+  GET  /learning/recent                 最近学习（用户最近访问的体系，最多 limit 条）
+  GET  /learning/my-engines             我的课程（用户所有产生过学习进度的体系，progress>0）
+  POST /learning/activity               记录访问某体系（用于最近学习）
   POST /learning/progress               更新课时进度
   POST /learning/progress/complete      标记完成
   POST /learning/progress/incomplete    撤销完成
@@ -47,6 +50,10 @@ class UpdateProgressRequest(BaseModel):
     completed: int = 0
 
 
+class ActivityRequest(BaseModel):
+    engine_id: str
+
+
 class LessonActionRequest(BaseModel):
     engine_id: str
     lesson_id: str
@@ -64,6 +71,27 @@ def list_engines(
     """术数体系列表（含学习进度统计）"""
     user_id = current_user.id if current_user else DEMO_USER_ID
     engines = learning_manager.list_engines(section=section, user_id=user_id)
+    return {"engines": engines, "total": len(engines)}
+
+
+@router.get("/learning/recent")
+def get_recent(
+    limit: int = Query(10, ge=1, le=50, description="最多返回条数，默认10"),
+    current_user: Optional[User] = Depends(get_optional_user),
+):
+    """最近学习：用户最近访问过的术数体系（按时间倒序，最多 limit 条）"""
+    user_id = current_user.id if current_user else DEMO_USER_ID
+    engines = learning_manager.get_recent_engines(user_id=user_id, limit=limit)
+    return {"engines": engines, "total": len(engines)}
+
+
+@router.get("/learning/my-engines")
+def get_my_engines(
+    current_user: Optional[User] = Depends(get_optional_user),
+):
+    """我的课程：用户所有产生过学习进度的术数体系（整体 progress > 0）"""
+    user_id = current_user.id if current_user else DEMO_USER_ID
+    engines = learning_manager.get_my_engines(user_id=user_id)
     return {"engines": engines, "total": len(engines)}
 
 
@@ -133,6 +161,21 @@ def update_progress(
     if not ok:
         raise HTTPException(status_code=500, detail="保存学习进度失败")
     return {"message": "保存成功"}
+
+
+@router.post("/learning/activity")
+def touch_activity(
+    req: ActivityRequest,
+    current_user: Optional[User] = Depends(get_optional_user),
+):
+    """记录用户访问某术数体系（用于「最近学习」）"""
+    if not req.engine_id:
+        raise HTTPException(status_code=400, detail="engine_id 不能为空")
+    user_id = current_user.id if current_user else DEMO_USER_ID
+    ok = learning_manager.touch_activity(user_id=user_id, engine_id=req.engine_id)
+    if not ok:
+        raise HTTPException(status_code=500, detail="记录访问失败")
+    return {"message": "已记录"}
 
 
 @router.post("/learning/progress/complete")

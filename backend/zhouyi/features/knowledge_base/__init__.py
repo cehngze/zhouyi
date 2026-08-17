@@ -33,10 +33,10 @@ TEACHERS = {
 }
 
 ENGINE_META = {
-    "zhouyi":    {"name": "周易占卜",    "section": "周易预测", "emoji": "☯",  "level": "入门", "price": "免费", "cover": "var(--purple-bg)"},
+    "zhouyi":    {"name": "周易占卜",    "section": "周易预测", "emoji": "☯",  "level": "入门", "price": "免费", "cover": "var(--card-bg)"},
     "bazi":      {"name": "四柱八字",    "section": "命理术数", "emoji": "🎂",  "level": "进阶", "price": "免费", "cover": "var(--card-bg)"},
     "liuyao":    {"name": "六爻预测",    "section": "周易预测", "emoji": "🔮",  "level": "进阶", "price": "免费", "cover": "var(--card-bg)"},
-    "xiaoliuren":{"name": "小六壬",      "section": "周易预测", "emoji": "🎲",  "level": "入门", "price": "免费", "cover": "var(--purple-bg)"},
+    "xiaoliuren":{"name": "小六壬",      "section": "周易预测", "emoji": "🎲",  "level": "入门", "price": "免费", "cover": "var(--card-bg)"},
     "meihua":    {"name": "梅花易数",    "section": "周易预测", "emoji": "🌸",  "level": "进阶", "price": "免费", "cover": "var(--card-bg)"},
     "ziwei":     {"name": "紫微斗数",    "section": "命理术数", "emoji": "⭐",  "level": "进阶", "price": "免费", "cover": "var(--card-bg)"},
     "qimen":     {"name": "奇门遁甲",    "section": "命理术数", "emoji": "🧭",  "level": "高级", "price": "免费", "cover": "var(--card-bg)"},
@@ -124,14 +124,16 @@ class KnowledgeBase:
         result = []
         for cid, title, desc in courses_meta:
             lessons = _lessons(engine_id, cid)
+            # 为每个课时补充 media_type（默认电子书），供前端按媒体类型分组展示
+            enriched = [dict(l, media_type=l.get("media_type", "ebook")) for l in lessons]
             result.append({
                 "engine_id": engine_id,
                 "course_id": cid,
                 "title": title,
                 "description": desc,
-                "total_lessons": len(lessons),
-                "total_minutes": sum(l.get("duration_min", 10) for l in lessons),
-                "lessons": lessons,
+                "total_lessons": len(enriched),
+                "total_minutes": sum(l.get("duration_min", 10) for l in enriched),
+                "lessons": enriched,
             })
         return result
 

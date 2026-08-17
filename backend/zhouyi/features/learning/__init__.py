@@ -12,7 +12,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 
 from zhouyi.foundation.database import (
-    SessionLocal, DBLearningProgress,
+    SessionLocal, DBLearningProgress, DBLearningActivity,
 )
 from zhouyi.features.knowledge_base import knowledge_base
 from zhouyi.utils.logger import logger
@@ -219,6 +219,79 @@ class LearningManager:
             ]
         finally:
             db.close()
+
+    def touch_activity(self, user_id: int, engine_id: str) -> bool:
+        """记录/更新用户访问某术数体系（用于「最近学习」）"""
+        db: Session = SessionLocal()
+        try:
+            rec = (
+                db.query(DBLearningActivity)
+                .filter(
+                    DBLearningActivity.user_id == user_id,
+                    DBLearningActivity.engine_id == engine_id,
+                )
+                .first()
+            )
+            now = datetime.utcnow()
+            if rec:
+                rec.visit_count = (rec.visit_count or 0) + 1
+                rec.last_visited_at = now
+                rec.updated_at = now
+            else:
+                rec = DBLearningActivity(
+                    user_id=user_id,
+                    engine_id=engine_id,
+                    visit_count=1,
+                    last_visited_at=now,
+                )
+                db.add(rec)
+            db.commit()
+            return True
+        except Exception as e:
+            logger.error(f"[learning] touch_activity 失败: {e}")
+            db.rollback()
+            return False
+        finally:
+            db.close()
+
+    def get_recent_engines(self, user_id: int, limit: int = 10) -> list:
+        """返回用户最近访问的术数体系（按最后访问时间倒序），附带学习进度
+
+        最多 limit 条（默认 10）。
+        """
+        db: Session = SessionLocal()
+        try:
+            recs = (
+                db.query(DBLearningActivity)
+                .filter(DBLearningActivity.user_id == user_id)
+                .order_by(DBLearningActivity.last_visited_at.desc())
+                .limit(limit)
+                .all()
+            )
+        finally:
+            db.close()
+
+        result = []
+        for r in recs:
+            engine = knowledge_base.get_engine(r.engine_id)
+            if not engine:
+                continue
+            engine = dict(engine)
+            engine["progress"] = self.get_engine_progress(user_id, r.engine_id)
+            engine["last_visited_at"] = r.last_visited_at.isoformat() if r.last_visited_at else None
+            engine["visit_count"] = r.visit_count or 0
+            result.append(engine)
+        return result
+
+    def get_my_engines(self, user_id: int) -> list:
+        """「我的课程」：返回该用户所有产生过学习进度的术数体系（整体 progress > 0）
+
+        按进度从高到低排序。
+        """
+        engines = self.list_engines(user_id=user_id)
+        my = [e for e in engines if (e.get("progress") or {}).get("progress", 0) > 0]
+        my.sort(key=lambda e: (e.get("progress") or {}).get("progress", 0), reverse=True)
+        return my
 
     def reset_progress(self, user_id: int, engine_id: Optional[str] = None) -> bool:
         """清空学习进度（重置）"""

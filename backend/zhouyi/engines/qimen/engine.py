@@ -583,12 +583,22 @@ class QimenEngine(DivinationEngine):
     def get_input_schema(self) -> dict:
         return {
             "fields": [
-                {"name": "year", "type": "int", "required": True, "label": "年(公历)", "description": "年"},
-                {"name": "month", "type": "int", "required": True, "label": "月(公历)", "description": "月"},
-                {"name": "day", "type": "int", "required": True, "label": "日(公历)", "description": "日"},
+                {"name": "name", "type": "str", "required": False, "label": "姓名",
+                 "description": "姓名(选填，用于个性化解读)"},
+                {"name": "gender", "type": "enum", "required": True,
+                 "options": ["male", "female"], "default": "male",
+                 "label": "性别",
+                 "options_labels": {"male": "男", "female": "女"},
+                 "description": "性别"},
+                {"name": "calendar_type", "type": "enum", "required": False,
+                 "options": ["solar", "lunar"], "default": "solar",
+                 "label": "历法类型",
+                 "options_labels": {"solar": "公历", "lunar": "农历"},
+                 "description": "历法类型(默认公历，农历将自动转为公历起局)"},
+                {"name": "year", "type": "int", "required": True, "label": "年", "description": "年"},
+                {"name": "month", "type": "int", "required": True, "label": "月", "description": "月"},
+                {"name": "day", "type": "int", "required": True, "label": "日", "description": "日"},
                 {"name": "hour", "type": "int", "required": True, "label": "时(0-23)", "description": "时(24小时制)"},
-                {"name": "minute", "type": "int", "required": False, "default": 0, "label": "分", "description": "分"},
-                {"name": "direction", "type": "str", "required": False, "label": "方位(正北/东北/正东/...)", "description": "求测方位"},
                 {"name": "question_type", "type": "str", "required": False, "label": "问事类型", "description": "问事类型"},
             ]
         }
@@ -596,15 +606,28 @@ class QimenEngine(DivinationEngine):
     # ---------------- cast ----------------
     def cast(self, input_data: EngineInput) -> EngineResult:
         data = input_data.data
-        year = int(data.get("year", 2026))
-        month = int(data.get("month", 1))
-        day = int(data.get("day", 1))
+        cal_type = data.get("calendar_type", "solar")
+        ly = int(data.get("year", 2026))
+        lm = int(data.get("month", 1))
+        ld = int(data.get("day", 1))
+        # 农历输入时转换为公历再起局
+        if cal_type == "lunar":
+            try:
+                from zhouyi.foundation.calendar_engine.converter import lunar_to_solar
+                solar = lunar_to_solar(ly, lm, ld)
+                year, month, day = solar.year, solar.month, solar.day
+            except Exception:
+                year, month, day = ly, lm, ld
+        else:
+            year, month, day = ly, lm, ld
         hour = int(data.get("hour", 12))
-        minute = int(data.get("minute", 0))
-        direction = data.get("direction", "").strip()
+        minute = 0
+        direction = ""
         qt = (data.get("question_type") or input_data.question_type or "").strip()
 
         dt = datetime(year, month, day, hour, minute or 0)
+        name = (data.get("name") or "").strip()
+        gender = (data.get("gender") or "male").strip()
 
         # 1. 定节气
         calc = SolarTermCalculator()
@@ -708,6 +731,8 @@ class QimenEngine(DivinationEngine):
             "direction": direction,
             "direction_gong": direction_gong,
             "question_type": qt,
+            "name": name,
+            "gender": gender,
             "yongshen_gong": yongshen_gong,
         }
 
@@ -742,6 +767,13 @@ class QimenEngine(DivinationEngine):
 
         # ---- professional 排盘文本 ----
         prof: _List[str] = []
+        person_parts = []
+        if d.get("name"):
+            person_parts.append(f"姓名 {d['name']}")
+        if d.get("gender"):
+            person_parts.append(f"性别 {'男' if d['gender'] == 'male' else '女'}")
+        if person_parts:
+            prof.append("【求测者】" + "  ".join(person_parts))
         prof.append(f"【时间】{d['datetime']}")
         prof.append(f"【干支】日柱 {d['day_gz']}  时柱 {d['hour_gz']}")
         prof.append(f"【节气】{d['solar_term']} · {d['yuan']}")

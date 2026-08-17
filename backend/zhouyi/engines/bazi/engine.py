@@ -65,6 +65,30 @@ DIZHI_CANG_GAN: _Dict[str, _Tuple[str, Optional[str], Optional[str]]] = {
 # 藏干权重（本/中/余气 → 用于五行力量统计）
 CANG_GAN_WEIGHT = {"本气": 0.6, "中气": 0.3, "余气": 0.1}
 
+# 五行全集
+WX_ALL = ["金", "木", "水", "火", "土"]
+TIAN_GAN_LIST = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"]
+DI_ZHI_LIST = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+# 地支顺位（寅起 1，用于命宫/身宫推算）
+ZHOU_YI_ORDER = ["寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑"]
+SHI_CHEN_ORDER = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+
+
+def _count_wx(pillars: _Dict[str, str]) -> _Dict[str, float]:
+    """统计四柱五行力量（天干1.0 + 藏干0.6/0.3/0.1）"""
+    wx = {w: 0.0 for w in WX_ALL}
+    for pos in ("year", "month", "day", "hour"):
+        g = pillars[pos][:1]
+        w = TIAN_GAN_WUXING.get(g, "")
+        if w in wx:
+            wx[w] += 1.0
+        for level, weight in (("本气", 0.6), ("中气", 0.3), ("余气", 0.1)):
+            for cg in _cang_gan(pillars[pos][1:])[level]:
+                w = TIAN_GAN_WUXING.get(cg, "")
+                if w in wx:
+                    wx[w] += weight
+    return {k: round(v, 2) for k, v in wx.items()}
+
 
 def _cang_gan(zhi: str) -> _Dict[str, _List[str]]:
     """地支 → {本气:[], 中气:[], 余气:[]} 藏干"""
@@ -117,6 +141,112 @@ def _ten_god_name(day_gan: str, other_gan: str) -> str:
         # 克我者为官杀
         return "七杀" if same else "正官"
     return ""
+
+
+# ============================================================
+# 长生十二宫（十二长生：长生/沐浴/冠带/临官/帝旺/衰/病/死/墓/绝/胎/养）
+# ============================================================
+BRANCHES_12 = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+TWELVE_STAGES = ["长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"]
+# 各天干「长生」所在地支（阳干顺排、阴干逆排）
+_ZHANG_SHENG = {
+    "甲": "亥", "丙": "寅", "戊": "寅", "庚": "巳", "壬": "申",
+    "乙": "午", "丁": "酉", "己": "酉", "辛": "子", "癸": "卯",
+}
+
+
+def _twelve_stage(stem: str, branch: str) -> str:
+    """返回 stem 在 branch 的十二长生位（阳干顺、阴干逆）"""
+    if stem not in _ZHANG_SHENG or branch not in BRANCHES_12:
+        return ""
+    start = BRANCHES_12.index(_ZHANG_SHENG[stem])
+    idx = BRANCHES_12.index(branch)
+    is_yang = GAN_YIN_YANG.get(stem, "阳") == "阳"
+    offset = (idx - start) % 12 if is_yang else (start - idx) % 12
+    return TWELVE_STAGES[offset]
+
+
+# ============================================================
+# 神煞（基于日干 / 年支 / 日支）
+# ============================================================
+def _san_he_zhi(zhi: str) -> "Optional[_Tuple[str, str, str]]":
+    """返回包含该地支的三合局元组，否则 None"""
+    groups = [("申", "子", "辰"), ("寅", "午", "戌"), ("巳", "酉", "丑"), ("亥", "卯", "未")]
+    for g in groups:
+        if zhi in g:
+            return g
+    return None
+
+
+# 三合局 → 神煞地支映射（驿马/桃花/华盖/劫煞/灾煞/墓煞）
+_SHENSHA_MAP = {
+    ("申", "子", "辰"): {"yima": "寅", "taohua": "酉", "huagai": "辰", "jiesha": "巳", "zaisha": "午", "musha": "未"},
+    ("寅", "午", "戌"): {"yima": "申", "taohua": "卯", "huagai": "戌", "jiesha": "亥", "zaisha": "子", "musha": "丑"},
+    ("巳", "酉", "丑"): {"yima": "亥", "taohua": "午", "huagai": "丑", "jiesha": "寅", "zaisha": "卯", "musha": "辰"},
+    ("亥", "卯", "未"): {"yima": "巳", "taohua": "子", "huagai": "未", "jiesha": "申", "zaisha": "酉", "musha": "戌"},
+}
+
+
+def _shensha_list(gan: str, zhi: str, day_gan: str, ref_year_zhi: str, ref_day_zhi: str) -> _List[str]:
+    """返回该干支所带神煞（结合日干、年支、日支三套规则）"""
+    out: _List[str] = []
+    # 天乙贵人（日干）
+    TY = {"甲": ("丑", "未"), "戊": ("丑", "未"), "庚": ("丑", "未"),
+          "乙": ("子", "申"), "己": ("子", "申"),
+          "丙": ("亥", "酉"), "丁": ("亥", "酉"),
+          "壬": ("卯", "巳"), "癸": ("卯", "巳"), "辛": ("寅", "午")}
+    if zhi in TY.get(day_gan, ()):
+        out.append("天乙贵人")
+    # 文昌贵人（日干）
+    WC = {"甲": "巳", "乙": "午", "丙": "申", "丁": "酉", "戊": "申", "己": "酉",
+          "庚": "亥", "辛": "子", "壬": "寅", "癸": "卯"}
+    if zhi == WC.get(day_gan):
+        out.append("文昌贵人")
+    # 禄神 / 羊刃（日干）
+    LU = {"甲": "寅", "乙": "卯", "丙": "巳", "丁": "午", "戊": "巳", "己": "午",
+          "庚": "申", "辛": "酉", "壬": "亥", "癸": "子"}
+    YR = {"甲": "卯", "乙": "辰", "丙": "午", "丁": "未", "戊": "午", "己": "未",
+          "庚": "酉", "辛": "戌", "壬": "子", "癸": "丑"}
+    if zhi == LU.get(day_gan):
+        out.append("禄神")
+    if zhi == YR.get(day_gan):
+        out.append("羊刃")
+    # 年支 / 日支 三合局神煞
+    for ref in (ref_year_zhi, ref_day_zhi):
+        g = _san_he_zhi(ref)
+        if not g:
+            continue
+        m = _SHENSHA_MAP.get(g)
+        if not m:
+            continue
+        if zhi == m["yima"] and "驿马" not in out:
+            out.append("驿马")
+        if zhi == m["taohua"] and "桃花" not in out:
+            out.append("桃花")
+        if zhi == m["huagai"] and "华盖" not in out:
+            out.append("华盖")
+        if zhi == m["jiesha"] and "劫煞" not in out:
+            out.append("劫煞")
+        if zhi == m["zaisha"] and "灾煞" not in out:
+            out.append("灾煞")
+    return out
+
+
+# 五虎遁：年干 → 正月（寅月）天干
+_WUHU_DUN = {"甲": "丙", "己": "丙", "乙": "戊", "庚": "戊", "丙": "庚", "辛": "庚",
+             "丁": "壬", "壬": "壬", "戊": "甲", "癸": "甲"}
+
+
+def _month_ganzhi(year_gan: str, month_idx: int) -> str:
+    """month_idx 1..12（1=寅月/正月），按五虎遁推月干支"""
+    base_gan = _WUHU_DUN.get(year_gan, "丙")
+    zhi_list = ["寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥", "子", "丑"]
+    base_gz = base_gan + "寅"
+    try:
+        base_idx = LIU_SHI_JIA_ZI.index(base_gz)
+    except ValueError:
+        return ""
+    return LIU_SHI_JIA_ZI[(base_idx + (month_idx - 1)) % 60]
 
 
 # ============================================================
@@ -203,42 +333,57 @@ def _wang_shuai(day_gan: str, pillars: _Dict[str, str]) -> _Dict[str, object]:
     else:
         level = "极弱"
 
-    # 喜用神建议
+    # ---- 五行阵营（以日主为本）----
+    # 印(生我) / 比劫(同我) / 食伤(我生) / 财(我克) / 官杀(克我)
+    yin = [w for w in WX_ALL if SHENG.get(w) == day_wx]        # 印星
+    bi = [day_wx]                                              # 比劫
+    shi = [w for w in WX_ALL if SHENG.get(day_wx) == w]        # 食伤
+    cai = [w for w in WX_ALL if KE.get(day_wx) == w]           # 财星
+    guan = [w for w in WX_ALL if KE.get(w) == day_wx]          # 官杀
+
+    wx_count = _count_wx(pillars)
     if level in ("极旺", "偏旺"):
-        # 旺则喜克泄耗（官杀=克我 → 官杀；食伤=我生→食伤；财=我克→财）
-        xi = []
-        for k, v in DI_ZHI_WUXING.items():
-            if KE.get(v) == day_wx or SHENG.get(day_wx) == v or KE.get(day_wx) == v:
-                xi.append(v)
-        # 去重保序
-        xi_unique = list(dict.fromkeys(xi))
-        yong = xi_unique[:2]
-        ji = [day_wx]
-        if SHENG.get(SHENG.get(day_wx, "")) or SHENG.get(day_wx):
-            ji += [SHENG.get(v) for v in [day_wx] if SHENG.get(v)]
+        # 旺 → 喜克、泄、耗（官杀 / 食伤 / 财）
+        xi_wx = list(dict.fromkeys(guan + shi + cai))
+        ji_wx = list(dict.fromkeys(yin + bi))
     elif level in ("极弱", "偏弱"):
-        # 弱则喜生助（印=生我/比劫=同我）
-        yong = []
-        sheng_me = [k for k, v in SHENG.items() if v == day_wx]
-        if sheng_me:
-            yong += sheng_me
-        yong.append(day_wx)  # 比劫
-        yong_unique = list(dict.fromkeys(yong))
-        ji = [KE.get(day_wx, "")]
+        # 弱 → 喜生、助（印 / 比劫）
+        xi_wx = list(dict.fromkeys(yin + bi))
+        ji_wx = list(dict.fromkeys(guan + shi + cai))
     else:
-        # 中和 → 看月令，取流通
-        yong = []
-        sheng_me = [k for k, v in SHENG.items() if v == day_wx]
-        yong += sheng_me
-        yong.append(day_wx)
-        yong_unique = list(dict.fromkeys(yong))
-        ji = []
+        # 中和 → 以印比扶身、忌克耗
+        xi_wx = list(dict.fromkeys(yin + bi))
+        ji_wx = list(dict.fromkeys(guan + cai))
+
+    # 用神取阵营中最弱者（补偏救弊），喜神次弱，闲神为余；忌神取阵营中最强者
+    xi_sorted = sorted(xi_wx, key=lambda w: wx_count.get(w, 0))
+    ji_sorted = sorted(ji_wx, key=lambda w: -wx_count.get(w, 0))
+    yong = xi_sorted[0] if xi_sorted else ""
+    xi = xi_sorted[1] if len(xi_sorted) > 1 else ""
+    xian = xi_sorted[2] if len(xi_sorted) > 2 else ""
+    ji_s = ji_sorted[0] if ji_sorted else ""
+    chou = ji_sorted[1] if len(ji_sorted) > 1 else ""
+
+    # 兼容旧字段（favorable / unfavorable 列表）
+    yong_list = [w for w in (yong, xi) if w]
+    ji_list = [w for w in (ji_s, chou) if w]
+
+    weak = min(wx_count, key=lambda k: wx_count[k])
+    strong = max(wx_count, key=lambda k: wx_count[k])
+    reason = (
+        f"日主{day_gan}（{day_wx}）{level}（令{ling_score}/地{di_score}/势{shi_score}＝{total}）。"
+        f"五行「{strong}」偏旺、「{weak}」偏弱；取最弱之「{yong or '—'}」为用神以补偏救弊，"
+        f"喜「{xi or '—'}」相助，闲「{xian or '—'}」，忌「{ji_s or '—'}」再来、仇「{chou or '—'}」生扶。"
+    )
 
     return {
         "ling": ling_score, "di": di_score, "shi": shi_score,
         "total": total, "level": level,
-        "yong_shen": yong if isinstance(yong, list) else locals().get("yong_unique", []),
-        "ji_shen": list(filter(None, set(ji))),
+        "yong_shen": yong_list,
+        "ji_shen": ji_list,
+        # 五级明细
+        "yong": yong, "xi": xi, "xian": xian, "ji": ji_s, "chou": chou,
+        "yong_reason": reason,
     }
 
 
@@ -420,6 +565,279 @@ def _determine_pattern(pillars: _Dict[str, str], day_gan: str) -> _Dict[str, obj
 
 
 # ============================================================
+# 调候用神（寒暖燥湿）
+# ============================================================
+def _calc_tiaohuo(month_zhi: str, day_gan: str) -> _Dict[str, str]:
+    """按月令取调候用神（穷通宝鉴思路：寒用暖、燥用润）"""
+    TIAOHUO = {
+        "寅": ("丙", "春初寒气未退，丙火暖局、癸水润木为美"),
+        "卯": ("丙", "仲春木旺，丙火泄秀、癸水养木"),
+        "辰": ("丙", "季春土渐燥，甲木疏土、丙火暖局"),
+        "巳": ("癸", "初夏火渐炎，癸水调候润局为急"),
+        "午": ("壬", "盛夏火旺极，壬水调候第一要务"),
+        "未": ("癸", "季夏燥热，癸水润局、金来生水"),
+        "申": ("丙", "初秋金旺，丙火制金、丁火炼金成器"),
+        "酉": ("丙", "仲秋金锐，丙火调候、丁火点化"),
+        "戌": ("甲", "季秋土寒，甲木疏土、丙火暖局"),
+        "亥": ("丙", "初冬水寒，丙火调候解冻为要"),
+        "子": ("丙", "仲冬水旺极寒，丙火调候必不可缺"),
+        "丑": ("丙", "季冬寒土，丙火暖局、甲木疏土"),
+    }
+    shen, why = TIAOHUO.get(month_zhi, ("", "月令平和，调候可从格局取用"))
+    return {"shen": shen, "reason": why}
+
+
+# ============================================================
+# 十神六亲（天干十神 → 六亲/人事 + 有无根）
+# ============================================================
+LIUQIN_MAP = {
+    "正官": "事业·官禄（女命：夫星）",
+    "七杀": "权威·魄力（女命：偏夫）",
+    "正印": "母亲·长辈·学业",
+    "偏印": "继母·偏业·思辨",
+    "正财": "财富·实业（男命：妻星）",
+    "偏财": "横财·父亲·外缘",
+    "食神": "才华·子女（女命：女儿）",
+    "伤官": "才艺·口才（女命：儿子）",
+    "比肩": "兄弟·朋友·同辈",
+    "劫财": "姐妹·竞争·分财",
+}
+
+
+def _has_root(gan: str, pillars: _Dict[str, str]) -> str:
+    """天干是否有根（四支藏干含其五行）"""
+    w = TIAN_GAN_WUXING.get(gan, "")
+    ben = mid = False
+    for pos in ("year", "month", "day", "hour"):
+        cg = _cang_gan(pillars[pos][1:])
+        for level in ("本气", "中气", "余气"):
+            for g in cg[level]:
+                if TIAN_GAN_WUXING.get(g, "") == w:
+                    if level == "本气":
+                        ben = True
+                    else:
+                        mid = True
+    if ben:
+        return "有根"
+    if mid:
+        return "弱根"
+    return "无根"
+
+
+def _calc_liuqin(pillars: _Dict[str, str], day_gan: str) -> _List[_Dict[str, str]]:
+    out = []
+    for pos in ("year", "month", "hour"):  # 日干为日主自身，不取六亲
+        g = pillars[pos][:1]
+        shen = _ten_god_name(day_gan, g)
+        if shen == "日主":
+            shen = "比肩"  # 他柱天干同字按比肩论
+        out.append({
+            "pos": {"year": "年干", "month": "月干", "hour": "时干"}[pos],
+            "ganzhi": pillars[pos],
+            "shishen": shen,
+            "liuqin": LIUQIN_MAP.get(shen, "—"),
+            "root": _has_root(g, pillars),
+        })
+    return out
+
+
+# ============================================================
+# 胎元 / 命宫 / 身宫
+# ============================================================
+def _calc_extra_pillars(pillars: _Dict[str, str], year_gan: str, hour_zhi: str) -> _Dict[str, str]:
+    # 胎元：月干进一、月支进三
+    mg = pillars["month"]
+    m_gi = TIAN_GAN_LIST.index(mg[0])
+    m_zi = DI_ZHI_LIST.index(mg[1])
+    tai_yuan = TIAN_GAN_LIST[(m_gi + 1) % 10] + DI_ZHI_LIST[(m_zi + 3) % 12]
+    # 命宫：26 - (月支序寅起1 + 时支序子起1)，得寅起序
+    mo = ZHOU_YI_ORDER.index(pillars["month"][1:]) + 1
+    ho = SHI_CHEN_ORDER.index(hour_zhi) + 1
+    mg_idx = (26 - (mo + ho)) % 12
+    if mg_idx <= 0:
+        mg_idx += 12
+    ming_zhi = ZHOU_YI_ORDER[mg_idx - 1]
+    ming_gan = _month_ganzhi(year_gan, ZHOU_YI_ORDER.index(ming_zhi) + 1)[:1]
+    ming_gong = ming_gan + ming_zhi
+    # 身宫：月支序 + 时支序 - 2
+    sg_idx = (mo + ho - 2) % 12
+    if sg_idx <= 0:
+        sg_idx += 12
+    shen_zhi = ZHOU_YI_ORDER[sg_idx - 1]
+    shen_gan = _month_ganzhi(year_gan, ZHOU_YI_ORDER.index(shen_zhi) + 1)[:1]
+    shen_gong = shen_gan + shen_zhi
+    return {"taiyuan": tai_yuan, "minggong": ming_gong, "shengong": shen_gong}
+
+
+# ============================================================
+# 大运 / 流年 吉凶（与命局生克冲合判定）
+# ============================================================
+def _yun_level(ganzhi: str, day_gan: str,
+               yong_set: _List[str], ji_set: _List[str],
+               pillars: _Dict[str, str]) -> _Dict[str, str]:
+    g = ganzhi[0]
+    z = ganzhi[1:]
+    g_wx = TIAN_GAN_WUXING.get(g, "")
+    z_wx = DI_ZHI_WUXING.get(z, "")
+    score = 0
+    reasons: _List[str] = []
+    # 天干五行
+    if g_wx in yong_set:
+        score += 2
+        reasons.append(f"天干{g}（{g_wx}）入喜用，得助")
+    elif g_wx in ji_set:
+        score -= 2
+        reasons.append(f"天干{g}（{g_wx}）犯忌仇，受制")
+    # 地支五行
+    if z_wx in yong_set:
+        score += 1
+        reasons.append(f"地支{z}（{z_wx}）入喜用")
+    elif z_wx in ji_set:
+        score -= 1
+        reasons.append(f"地支{z}（{z_wx}）犯忌仇")
+    # 地支冲合
+    pos_cn = {"year": "年", "month": "月", "day": "日", "hour": "时"}
+    for pos in ("year", "month", "day", "hour"):
+        pz = pillars[pos][1:]
+        if check_chong(z, pz):
+            weight = -1 if pos in ("day", "month") else -0.5
+            score += weight
+            reasons.append(f"地支{z}冲{pos_cn[pos]}柱{pz}（主变动）")
+        elif check_liu_he(z, pz):
+            reasons.append(f"地支{z}合{pos_cn[pos]}柱{pz}（主聚合）")
+    if score >= 2:
+        level = "吉"
+    elif score <= -2:
+        level = "凶"
+    else:
+        level = "平"
+    return {"level": level, "reason": "；".join(reasons) or "与原局无明显生克冲合，平淡过渡"}
+
+
+# ============================================================
+# 综合论断（性格/事业/财运/婚姻/健康，规则化生成）
+# ============================================================
+WUXING_CHAR = {
+    "金": "刚毅果决、重信守义，有原则；过旺易刚愎，过弱易优柔。",
+    "木": "仁厚向上、有主见善规划；过旺易执拗，过弱易退缩。",
+    "水": "聪慧灵动、善变通多谋略；过旺易漂流，过弱易迷茫。",
+    "火": "热情开朗、积极进取重礼仪；过旺易急躁，过弱易怯懦。",
+    "土": "诚信稳重、包容务实有担当；过旺易固执，过弱易散漫。",
+}
+# 五行偏弱对应的脏腑提示
+WX_HEALTH = {
+    "金": "金弱注意肺、大肠、呼吸道",
+    "木": "木弱注意肝、胆、筋骨",
+    "水": "水弱注意肾、膀胱、泌尿",
+    "火": "火弱注意心、血脉、小肠",
+    "土": "土弱注意脾胃、消化",
+}
+WX_HEALTH_STRONG = {
+    "金": "金过旺注意呼吸系统、皮肤",
+    "木": "木过旺注意肝胆、情绪郁结",
+    "水": "水过旺注意肾水、寒湿",
+    "火": "火过旺注意心火、炎症",
+    "土": "土过旺注意脾胃壅滞",
+}
+
+
+def _synthesize(pillars, day_gan, day_zhi, day_wx, level, pattern_name,
+                wx_count, yong_set, ji_set, gender) -> _Dict[str, str]:
+    # 性格
+    char = WUXING_CHAR.get(day_wx, "")
+    if "食" in pattern_name or "伤" in pattern_name:
+        char += "命带食伤，才华外显、善表达创造。"
+    elif "官" in pattern_name:
+        char += "官星成格，自律严谨、责任心强。"
+    elif "印" in pattern_name or "枭" in pattern_name:
+        char += "印星得力，内秀好学、得长辈荫庇。"
+    elif "财" in pattern_name:
+        char += "财星为用，务实重利、善经营。"
+    char_out = f"日主{day_gan}{day_zhi}（{day_wx}），{level}。{char}"
+
+    # 事业
+    if "官" in pattern_name:
+        career = "官星为用，宜公职、管理、权责之位，利升迁名誉。"
+    elif "印" in pattern_name or "枭" in pattern_name:
+        career = "印星为用，宜文教、学术、研究、文化行业，得师长提携。"
+    elif "财" in pattern_name:
+        career = "财星为用，宜经商、金融、实业经营，善把握财富机遇。"
+    elif "食" in pattern_name or "伤" in pattern_name:
+        career = "食伤为用，宜技术、艺术、教育、自由职业或创业，凭才华立身。"
+    elif "比" in pattern_name or "劫" in pattern_name or "禄" in pattern_name:
+        career = "比劫成格，宜合伙协作、团队打拼，借人力成事。"
+    else:
+        career = "格局鲜明，宜结合所问之事与用神五行择业。"
+    career += f"喜用「{'、'.join(yong_set)}」，可朝其对应行业、方位发展。"
+
+    # 财运
+    cai_wx = [w for w in WX_ALL if KE.get(day_wx) == w]
+    cai_power = sum(wx_count.get(w, 0) for w in cai_wx)
+    if level in ("极旺", "偏旺"):
+        if cai_power >= 1.5:
+            money = "身旺能担财，财星有根，求财得财、宜主动进取；比劫旺者防分财，合同宜明。"
+        else:
+            money = "身旺而财星偏弱，需大运流年引动财地方可得财，宜稳健积累。"
+    elif level in ("极弱", "偏弱"):
+        if cai_power >= 1.5:
+            money = "财旺身弱，财多反累，求财宜稳不宜冒，小富即安、忌大投入；逢印比运助身方可任财。"
+        else:
+            money = "身弱财亦弱，财运平淡，宜以专业能力（食伤）生财，忌投机。"
+    else:
+        money = "中和之命，财运随运而转，顺势理财、不疾不徐。"
+    if any(w in yong_set for w in cai_wx):
+        money += "用神含财，财运为先天所喜，得运更易丰。"
+
+    # 婚姻
+    if gender == "男":
+        spouse_star = "正财（妻星）"
+        spouse_wx = cai_wx
+    else:
+        spouse_star = "正官（夫星）"
+        spouse_wx = [w for w in WX_ALL if KE.get(w) == day_wx]
+    # 夫妻宫（日支）十神：以日支本气藏干论
+    day_zhi_ben = DIZHI_CANG_GAN.get(day_zhi, ("", None, None))[0]
+    day_zhi_shen = _ten_god_name(day_gan, day_zhi_ben) if day_zhi_ben else ""
+    if day_zhi_shen in ("正财", "正官", "正印"):
+        marry = f"日支（夫妻宫）坐{day_zhi_shen}，宫位得正，婚姻基础尚稳。"
+    elif day_zhi_shen in ("比肩", "劫财", "伤官"):
+        marry = f"日支坐{day_zhi_shen}，夫妻宫见争竞/挑剔之象，相处宜多包容沟通。"
+    elif day_zhi_shen in ("七杀", "偏财", "偏印"):
+        marry = f"日支坐{day_zhi_shen}，配偶有个性，关系需磨合。"
+    else:
+        marry = f"日支坐{day_zhi_shen}，夫妻宫平顺。"
+    spouse_power = sum(wx_count.get(w, 0) for w in spouse_wx)
+    if spouse_power >= 1.0:
+        marry += f"{spouse_star}有力，异性缘佳、婚缘可成。"
+    else:
+        marry += f"{spouse_star}偏弱，宜待大运流年引动婚缘。"
+    if "冲" in _yun_chong_day(day_zhi, pillars):
+        marry += "日支逢冲，婚恋易有波折变动。"
+
+    # 健康
+    weak = min(wx_count, key=lambda k: wx_count[k])
+    strong = max(wx_count, key=lambda k: wx_count[k])
+    health = f"{WX_HEALTH.get(weak, '')}；{WX_HEALTH_STRONG.get(strong, '')}。"
+    health += "凡事适度、起居有常，防病胜于治病。"
+
+    return {
+        "结论": char_out,
+        "性格": char,
+        "事业": career,
+        "财运": money,
+        "婚姻": marry,
+        "健康": health,
+    }
+
+
+def _yun_chong_day(day_zhi: str, pillars: _Dict[str, str]) -> str:
+    for pos in ("year", "month", "hour"):
+        if check_chong(day_zhi, pillars[pos][1:]):
+            return f"冲{pos}柱"
+    return ""
+
+
+# ============================================================
 # 主引擎类
 # ============================================================
 class BaziEngine(DivinationEngine):
@@ -484,6 +902,7 @@ class BaziEngine(DivinationEngine):
         # 2. 日主
         day_gan = pillars["day"][:1]
         day_zhi = pillars["day"][1:]
+        day_wx = TIAN_GAN_WUXING.get(day_gan, "")
 
         # 3. 藏干（本中余气）
         cang_gan_map = {pos: _cang_gan(pillars[pos][1:]) for pos in ("year", "month", "day", "hour")}
@@ -536,6 +955,23 @@ class BaziEngine(DivinationEngine):
         # 11. 格局
         pattern = _determine_pattern(pillars, day_gan)
 
+        # 11.5 调候用神 / 十神六亲 / 胎元命宫身宫
+        tiaohuo = _calc_tiaohuo(pillars["month"][1:], day_gan)
+        liuqin = _calc_liuqin(pillars, day_gan)
+        extra_pillars = _calc_extra_pillars(pillars, pillars["year"][:1], pillars["hour"][1:])
+        # 综合论断所需集合
+        yong_set = list(dict.fromkeys(
+            [wangshuai.get("yong", ""), wangshuai.get("xi", ""), wangshuai.get("xian", "")]
+        ))
+        yong_set = [w for w in yong_set if w]
+        ji_set = list(dict.fromkeys([wangshuai.get("ji", ""), wangshuai.get("chou", "")]))
+        ji_set = [w for w in ji_set if w]
+        gender_cn = "男" if gender == "male" else "女"
+        summary = _synthesize(
+            pillars, day_gan, day_zhi, day_wx, wangshuai["level"],
+            pattern["pattern_name"], wx_count_int, yong_set, ji_set, gender_cn,
+        )
+
         # 12. 节气信息
         current_term = get_current_term(dt_birth)
         term_name = current_term.name if current_term else None
@@ -556,6 +992,56 @@ class BaziEngine(DivinationEngine):
             "name": data.get("name", "") or "",
         }
 
+        # 14. 长生十二宫（星运 / 自坐）
+        life_stages: _Dict[str, _Dict[str, str]] = {}
+        for pos in ("year", "month", "day", "hour"):
+            zhi = pillars[pos][1:]
+            stem = pillars[pos][:1]
+            life_stages[pos] = {
+                "xingyun": _twelve_stage(day_gan, zhi),   # 日主在该支的十二长生
+                "zizuo": _twelve_stage(stem, zhi),        # 本柱天干自坐
+            }
+
+        # 15. 神煞（四柱）
+        year_zhi = pillars["year"][1:]
+        shensha: _Dict[str, _List[str]] = {
+            pos: _shensha_list(pillars[pos][:1], pillars[pos][1:], day_gan, year_zhi, day_zhi)
+            for pos in ("year", "month", "day", "hour")
+        }
+
+        # 16. 大运 / 流年 扩展（十神 + 星运 + 神煞 + 吉凶）
+        for dy in dayun_data.get("dayun", []):
+            dz = dy["ganzhi"][1:]
+            dy["ten_god"] = _ten_god_name(day_gan, dy["ganzhi"][:1])
+            dy["life_stage"] = _twelve_stage(day_gan, dz)
+            dy["shensha"] = _shensha_list(dy["ganzhi"][:1], dz, day_gan, year_zhi, day_zhi)
+            dy["level"] = _yun_level(dy["ganzhi"], day_gan, yong_set, ji_set, pillars)["level"]
+            dy["level_reason"] = _yun_level(dy["ganzhi"], day_gan, yong_set, ji_set, pillars)["reason"]
+        for ln in dayun_data.get("liunian", []):
+            lz = ln["ganzhi"][1:]
+            ln["ten_god"] = _ten_god_name(day_gan, ln["ganzhi"][:1])
+            ln["life_stage"] = _twelve_stage(day_gan, lz)
+            ln["shensha"] = _shensha_list(ln["ganzhi"][:1], lz, day_gan, year_zhi, day_zhi)
+            ln["level"] = _yun_level(ln["ganzhi"], day_gan, yong_set, ji_set, pillars)["level"]
+            ln["level_reason"] = _yun_level(ln["ganzhi"], day_gan, yong_set, ji_set, pillars)["reason"]
+
+        # 17. 流月（当前流年所在公历年的 12 个月）
+        liuyue_list: _List[_Dict[str, object]] = []
+        cur_year = datetime.now().year
+        cur_year_gan = get_year_ganzhi(cur_year)[:1]
+        try:
+            for m in range(1, 13):
+                mg = _month_ganzhi(cur_year_gan, m)
+                liuyue_list.append({
+                    "month_idx": m,
+                    "ganzhi": mg,
+                    "ten_god": _ten_god_name(day_gan, mg[:1]),
+                    "life_stage": _twelve_stage(day_gan, mg[1:]),
+                    "shensha": _shensha_list(mg[:1], mg[1:], day_gan, year_zhi, day_zhi),
+                })
+        except Exception:
+            liuyue_list = []
+
         raw = {
             "pillars": pillars,
             "animal": animal,
@@ -570,6 +1056,13 @@ class BaziEngine(DivinationEngine):
             "kong_wang": kong_wang,
             "he_chong": he_chong,
             "pattern": pattern,
+            "life_stages": life_stages,
+            "shensha": shensha,
+            "liuyue": liuyue_list,
+            "tiaohuo": tiaohuo,
+            "liuqin": liuqin,
+            "extra_pillars": extra_pillars,
+            "summary": summary,
             "birth_info": birth_info,
             "question_type": qt,
         }
@@ -582,6 +1075,13 @@ class BaziEngine(DivinationEngine):
                 "pillars": pillars,
                 "cang_gan": cang_gan_map,
                 "shishen": shishen,
+                "life_stages": life_stages,
+                "shensha": shensha,
+                "liuyue": liuyue_list,
+                "tiaohuo": tiaohuo,
+                "liuqin": liuqin,
+                "extra_pillars": extra_pillars,
+                "summary": summary,
                 "dayun": dayun_data.get("dayun", []),
                 "liunian": dayun_data.get("liunian", []),
                 "animal": animal,
@@ -923,6 +1423,18 @@ class BaziEngine(DivinationEngine):
             "pattern": d["pattern"],
             "yong_shen": d["wangshuai"].get("yong_shen", []),
             "ji_shen": d["wangshuai"].get("ji_shen", []),
+            "yong_detail": {
+                "yong": d["wangshuai"].get("yong", ""),
+                "xi": d["wangshuai"].get("xi", ""),
+                "xian": d["wangshuai"].get("xian", ""),
+                "ji": d["wangshuai"].get("ji", ""),
+                "chou": d["wangshuai"].get("chou", ""),
+                "reason": d["wangshuai"].get("yong_reason", ""),
+            },
+            "tiaohuo": d.get("tiaohuo", {}),
+            "liuqin": d.get("liuqin", []),
+            "extra_pillars": d.get("extra_pillars", {}),
+            "summary": d.get("summary", {}),
             # 纳音 + 空亡 + 合冲
             "nayin": d["nayin"],
             "kong_wang": d["kong_wang"],
@@ -933,6 +1445,9 @@ class BaziEngine(DivinationEngine):
             "start_age": du["start_age"],
             "dayun": du["dayun"],
             "liunian": du["liunian"],
+            "liuyue": d.get("liuyue", []),
+            "life_stages": d.get("life_stages", {}),
+            "shensha": d.get("shensha", {}),
             # 出生信息
             "birth_info": d["birth_info"],
         }
@@ -1005,6 +1520,11 @@ class BaziEngine(DivinationEngine):
         ]
         sections.append({"title": "基本信息", "content": "\n".join(x for x in items if x)})
 
+        # 1.5 一句话结论
+        sm = d.get("summary", {})
+        if sm.get("结论"):
+            sections.append({"title": "命局总断", "content": sm["结论"]})
+
         # 2. 四柱命盘（简表）
         pillars = d.get("pillars", {})
         pos_cn = {"year":"年柱","month":"月柱","day":"日柱","hour":"时柱"}
@@ -1024,20 +1544,25 @@ class BaziEngine(DivinationEngine):
                 f"总分 {ws.get('total','?')} → 定性「{ws.get('level','?')}」"
         })
 
-        # 4. 五行 + 喜用忌
+        # 4. 五行 + 喜用忌（含调候、五级用神、理由）
         wc = d.get("wx_count", {})
         yong = d.get("yong_shen", [])
         ji = d.get("ji_shen", [])
-        sections.append({
-            "title": "五行力量 · 喜忌",
-            "content": (
-                f"金{wc.get('金',0):.2f} 木{wc.get('木',0):.2f} 水{wc.get('水',0):.2f} "
-                f"火{wc.get('火',0):.2f} 土{wc.get('土',0):.2f}\n"
-                f"最旺：{'、'.join(d.get('wx_most',[]))}   最弱：{'、'.join(d.get('wx_least',[]))}\n"
-                + (f"喜用：{'、'.join(yong)}\n" if yong else "")
-                + (f"忌仇：{'、'.join(ji)}" if ji else "")
-            ),
-        })
+        yd = d.get("yong_detail", {})
+        th = d.get("tiaohuo", {})
+        wuxing_line = (
+            f"金{wc.get('金',0):.2f} 木{wc.get('木',0):.2f} 水{wc.get('水',0):.2f} "
+            f"火{wc.get('火',0):.2f} 土{wc.get('土',0):.2f}\n"
+            f"最旺：{'、'.join(d.get('wx_most',[]))}   最弱：{'、'.join(d.get('wx_least',[]))}"
+        )
+        lvl_line = (
+            f"五级用神：用神「{yd.get('yong','—')}」  喜神「{yd.get('xi','—')}」  "
+            f"闲神「{yd.get('xian','—')}」  忌神「{yd.get('ji','—')}」  仇神「{yd.get('chou','—')}」"
+        )
+        reason_line = yd.get("reason", "")
+        tiaohuo_line = f"调候用神：「{th.get('shen','—')}」——{th.get('reason','')}" if th.get("shen") else ""
+        content = "\n".join(x for x in [wuxing_line, lvl_line, reason_line, tiaohuo_line] if x)
+        sections.append({"title": "五行力量 · 用神喜忌", "content": content})
 
         # 5. 格局
         pat = d.get("pattern", {})
@@ -1091,6 +1616,50 @@ class BaziEngine(DivinationEngine):
             lines = [f"{x['year']} {x['ganzhi']:<6}（{x['wuxing'][0]}/{x['wuxing'][1]}）" for x in ln]
             sections.append({"title": "近 10 年流年", "content": "\n".join(lines)})
 
+        # 8.5 流月（当前年 12 月）
+        ly = d.get("liuyue", [])
+        if ly:
+            lines = [f"{x['month_idx']}月 {x['ganzhi']:<6}" for x in ly]
+            sections.append({"title": "流月（当前年）", "content": "\n".join(lines)})
+
+        # 8.6 十二长生（星运 / 自坐）
+        ls = d.get("life_stages", {})
+        if ls:
+            pos_cn = {"year": "年柱", "month": "月柱", "day": "日柱", "hour": "时柱"}
+            lines = []
+            for pos in ("year", "month", "day", "hour"):
+                info = ls.get(pos, {})
+                lines.append(f"{pos_cn[pos]}（{pillars.get(pos, '')}）：星运「{info.get('xingyun','')}」 自坐「{info.get('zizuo','')}」")
+            sections.append({"title": "十二长生（星运·自坐）", "content": "\n".join(lines)})
+
+        # 8.7 神煞（四柱）
+        sh = d.get("shensha", {})
+        if sh:
+            pos_cn = {"year": "年柱", "month": "月柱", "day": "日柱", "hour": "时柱"}
+            lines = []
+            for pos in ("year", "month", "day", "hour"):
+                items = sh.get(pos, [])
+                lines.append(f"{pos_cn[pos]}（{pillars.get(pos, '')}）：{'、'.join(items) if items else '—'}")
+            sections.append({"title": "神煞（四柱）", "content": "\n".join(lines)})
+
+        # 8.8 十神六亲
+        lq = d.get("liuqin", [])
+        if lq:
+            lines = []
+            for x in lq:
+                lines.append(f"{x['pos']} {x['ganzhi']}：{x['shishen']}（{x['liuqin']}）· {x['root']}")
+            sections.append({"title": "十神六亲", "content": "\n".join(lines)})
+
+        # 8.9 胎元 / 命宫 / 身宫
+        ep = d.get("extra_pillars", {})
+        if ep:
+            sections.append({
+                "title": "胎元 · 命宫 · 身宫",
+                "content": f"胎元：{ep.get('taiyuan','—')}（受孕之基）\n"
+                           f"命宫：{ep.get('minggong','—')}（先天禀赋·性格根基）\n"
+                           f"身宫：{ep.get('shengong','—')}（后天作为·行运所依）",
+            })
+
         # 9. 纳音
         nayin = d.get("nayin", {})
         if nayin:
@@ -1100,6 +1669,15 @@ class BaziEngine(DivinationEngine):
                     f"年柱 {nayin.get('year','')}\n月柱 {nayin.get('month','')}\n"
                     f"日柱 {nayin.get('day','')}\n时柱 {nayin.get('hour','')}",
             })
+
+        # 9.5 综合论断（性格/事业/财运/婚姻/健康）
+        sm2 = d.get("summary", {})
+        if any(sm2.get(k) for k in ("性格", "事业", "财运", "婚姻", "健康")):
+            lines = []
+            for k in ("性格", "事业", "财运", "婚姻", "健康"):
+                if sm2.get(k):
+                    lines.append(f"【{k}】{sm2[k]}")
+            sections.append({"title": "综合论断", "content": "\n".join(lines)})
 
         # 10. 权限说明
         if permission_level == "free":
@@ -1139,6 +1717,9 @@ class BaziEngine(DivinationEngine):
             "pillars": d.get("pillars", {}),
             "cang_gan": d.get("cang_gan", {}),
             "shishen": d.get("shishen", {}),
+            "life_stages": d.get("life_stages", {}),
+            "shensha": d.get("shensha", {}),
+            "liuyue": d.get("liuyue", []),
             "dayun": (d.get("dayun", {}) or {}).get("dayun", []),
             "liunian": (d.get("dayun", {}) or {}).get("liunian", []),
             "nayin": d.get("nayin", {}),

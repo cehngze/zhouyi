@@ -234,6 +234,23 @@ class DBLearningProgress(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
+class DBLearningActivity(Base):
+    """学习历史/最近访问表
+
+    记录用户最近访问过哪些术数体系（点击进入课程即记一笔），
+    用于课堂页「最近学习」一级导航。user_id=0 表示演示用户。
+    """
+    __tablename__ = "learning_activity"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, nullable=False, index=True)  # 0=演示用户
+    engine_id = Column(String(32), nullable=False, index=True)
+    visit_count = Column(Integer, default=1)      # 累计访问次数
+    last_visited_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
 # ============================================
 # 广场社区模块
 # ============================================

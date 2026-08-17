@@ -10,6 +10,8 @@ import { castEngine } from '@/api/engines';
 import { fetchProfile } from '@/api/profiles';
 import type { CastResult, InputField, ReportSection } from '@/types/engine';
 import type { DivinationRecord } from '@/api/records';
+import BaziResultView from '@/components/bazi/BaziResultView';
+import ZiweiResultView from '@/components/ziwei/ZiweiResultView';
 
 /* 权限等级数字映射（用于判断是否可查看） */
 const PERM_LEVEL: Record<string, number> = {
@@ -52,6 +54,11 @@ const METHOD_FIELD_MAP: Record<string, Record<string, string[]>> = {
     time:   ['year', 'month', 'day', 'hour'],
     number: ['num1', 'num2'],
     manual: ['manual_yao', 'dong_yao'],
+    random: [],
+  },
+  xiaoliuren: {
+    time:   ['calendar_type', 'year', 'month', 'day', 'hour'],
+    number: ['num1', 'num2', 'num3'],
     random: [],
   },
 };
@@ -110,20 +117,43 @@ const MINI_INPUT: Record<string, string | number> = {
 };
 
 /* 零散字段渲染（enum→下拉；方位/问事类型→快捷下拉；其余→文本框/数字框） */
-function ScalarField({ f, value, onChange }: { f: InputField; value: unknown; onChange: (v: unknown) => void }) {
+function ScalarField({ f, value, onChange, inputData, onSiblingChange }: {
+  f: InputField; value: unknown; onChange: (v: unknown) => void;
+  inputData?: Record<string, unknown>; onSiblingChange?: (n: string, v: unknown) => void;
+}) {
   const labelStyle: Record<string, string | number> = { display: 'block', marginBottom: 5, fontSize: 13, color: 'var(--text)', fontWeight: 500 };
   const wrapStyle: Record<string, string | number> = { marginBottom: 12, padding: '0 20px' };
   const req = f.required ? <span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span> : null;
 
   if (f.name === 'fangwei' || f.name === 'question_type') {
     const opts = f.name === 'fangwei' ? FANGWEI_OPTS : QUESTION_OPTS;
+    const qtValue = String(value ?? '');
+    const showCustom = f.name === 'question_type' && qtValue === '其他';
+    const customText = String(inputData?.['question_text'] ?? '');
     return (
       <div style={wrapStyle}>
         <label style={labelStyle}>{f.label || f.name}{req}</label>
-        <select value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} style={FIELD_INPUT}>
+        <select
+          value={qtValue}
+          onChange={(e) => {
+            onChange(e.target.value);
+            // 切走「其他」时清空已填的自定义问题，避免脏数据残留
+            if (e.target.value !== '其他' && onSiblingChange) onSiblingChange('question_text', '');
+          }}
+          style={FIELD_INPUT}
+        >
           <option value="">-- 请选择 --</option>
           {opts.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
+        {showCustom && (
+          <input
+            type="text"
+            value={customText}
+            placeholder="请输入您的问题"
+            onChange={(e) => onSiblingChange && onSiblingChange('question_text', e.target.value)}
+            style={{ ...FIELD_INPUT, marginTop: 10 }}
+          />
+        )}
       </div>
     );
   }
@@ -309,6 +339,86 @@ function BaziForm({ fieldByName, inputData, updateField }: {
       {/* 出生地（选填） */}
       {fieldByName['birth_place'] && (
         <ScalarField f={fieldByName['birth_place']} value={inputData['birth_place']} onChange={(v) => updateField('birth_place', v)} />
+      )}
+    </>
+  );
+}
+
+/* 奇门遁甲专属表单：历法切换(公历/农历) + 年/月/日/时 小框（参考四柱八字样式） + 问事类型 */
+function QimenForm({ fieldByName, inputData, updateField }: {
+  fieldByName: Record<string, InputField>;
+  inputData: Record<string, unknown>;
+  updateField: (n: string, v: unknown) => void;
+}) {
+  const cal = fieldByName['calendar_type'];
+  const gender = fieldByName['gender'];
+  const calVal = (inputData['calendar_type'] as string) || (cal?.default as string) || 'solar';
+  const genVal = (inputData['gender'] as string) || (gender?.default as string) || 'male';
+  const timeFields = (['year', 'month', 'day', 'hour'] as const)
+    .map((n) => fieldByName[n])
+    .filter(Boolean) as InputField[];
+
+  return (
+    <>
+      {/* 姓名（选填，置顶） */}
+      {fieldByName['name'] && (
+        <ScalarField f={fieldByName['name']} value={inputData['name']} onChange={(v) => updateField('name', v)} />
+      )}
+
+      {/* 性别 */}
+      <div style={{ padding: '0 20px 16px' }}>
+        <label style={{ fontSize: 13, color: 'var(--text)', fontWeight: 600, display: 'block', marginBottom: 10 }}>
+          性别<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
+        </label>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          {gender?.options?.map((opt: string) => (
+            <button key={opt} onClick={() => updateField('gender', opt)} style={segBtn(genVal === opt)}>
+              {gender.options_labels?.[opt] || opt}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 起局历法 + 起局时间 */}
+      <div style={{ padding: '0 20px 16px' }}>
+        <label style={{ fontSize: 13, color: 'var(--text)', fontWeight: 600, display: 'block', marginBottom: 10 }}>
+          起局历法
+        </label>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+          {cal?.options?.map((opt: string) => (
+            <button key={opt} onClick={() => updateField('calendar_type', opt)} style={segBtn(calVal === opt)}>
+              {cal.options_labels?.[opt] || opt}
+            </button>
+          ))}
+        </div>
+        <label style={{ display: 'block', marginBottom: 6, fontSize: 13, color: 'var(--text)', fontWeight: 500 }}>
+          起局时间（年 / 月 / 日 / 时）<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
+        </label>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {timeFields.map((f) => (
+            <div style={{ flex: 1 }} key={f.name}>
+              <div style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 3 }}>{SHORT_LABEL[f.name] || f.label}</div>
+              <input
+                type="number"
+                value={String(inputData[f.name] ?? '')}
+                onChange={(e) => updateField(f.name, Number(e.target.value))}
+                style={MINI_INPUT}
+                placeholder={f.label}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 问事类型 */}
+      {fieldByName['question_type'] && (
+        <ScalarField
+          f={fieldByName['question_type']}
+          value={inputData['question_type']}
+          onChange={(v) => updateField('question_type', v)}
+          inputData={inputData}
+          onSiblingChange={updateField}
+        />
       )}
     </>
   );
@@ -560,6 +670,22 @@ export default function CastPanel() {
   const isFacePalm = selectedEngine?.id === 'face_palm';
   /* 风水预测：仅上传图片，后台算法据图分析房屋方位 */
   const isFengshui = selectedEngine?.id === 'fengshui';
+  /* 奇门遁甲：历法切换 + 年/月/日/时 小框（参考四柱八字样式） */
+  const isQimen = selectedEngine?.id === 'qimen';
+
+  /* 方案一：每次「打开面板」即重置会话状态，杜绝跨引擎串味。
+     依赖 castPanelOpen + selectedEngine：
+     - 关闭时（castPanelOpen=false）不执行；
+     - 打开任意引擎（含重开同一引擎）都清空本地结果/输入，进入干净排盘态。
+     该 effect 必须声明在「起卦方式默认」与「档案预填」之前，保证重置先跑、预填后跑。 */
+  useEffect(() => {
+    if (!castPanelOpen) return;
+    setInputData({});
+    setResult(null);
+    setShowInput(true);
+    setSaved(false);
+    setSharePublic(false);
+  }, [castPanelOpen, selectedEngine]);
 
   /* 进入面板时若未选方式，默认取第一个，保证提交时携带 method */
   useEffect(() => {
@@ -589,7 +715,8 @@ export default function CastPanel() {
           pre.gender = p.gender === '女' ? 'female' : p.gender === '男' ? 'male' : p.gender || '';
         }
         if (has('birth_place') && p.birth_place) pre.birth_place = p.birth_place;
-        if (Object.keys(pre).length) setInputData(pre);
+        /* 合并而非覆盖：保留重置后自动选中的起卦方式等字段 */
+        if (Object.keys(pre).length) setInputData((prev) => ({ ...prev, ...pre }));
       })
       .catch(() => {});
     return () => { cancelled = true; };
@@ -601,9 +728,19 @@ export default function CastPanel() {
     setResult(null);
     setSaved(false);
     try {
+      // 问题类型选「其他」时，用用户填写的自定义问题作为问事类型
+      const rawQt = (inputData.question_type as string) || '';
+      const resolvedQt = (rawQt === '其他' && inputData.question_text)
+        ? (inputData.question_text as string)
+        : (rawQt || '运势');
+      const submitData: Record<string, unknown> = { ...inputData };
+      if (rawQt === '其他' && inputData.question_text) {
+        submitData.question_type = inputData.question_text;
+        submitData.question_text = inputData.question_text;
+      }
       const data = await castEngine(selectedEngine.id, {
-        input_data: normalizeLists(inputData),
-        question_type: (inputData.question_type as string) || '运势',
+        input_data: normalizeLists(submitData),
+        question_type: resolvedQt,
         permission_level: userPerm,
       });
       setResult(data);
@@ -635,7 +772,9 @@ export default function CastPanel() {
       result_data: result.result as Record<string, unknown>,
       analysis_data: result.analysis as Record<string, unknown> | undefined,
       report_data: result.report as Record<string, unknown> | undefined,
-      question: (inputData.question_type as string) || '',
+      question: ((inputData.question_type === '其他' && inputData.question_text)
+        ? (inputData.question_text as string)
+        : (inputData.question_type as string)) || '',
       tags: castCustomerId ? '已排盘' : '',
       customer_id: castCustomerId,
       is_public: sharePublic ? 1 : 0,
@@ -671,7 +810,9 @@ export default function CastPanel() {
       {/* 面板 */}
       <div style={{
         position: 'fixed', left: 0, right: 0, bottom: 0, maxHeight: '92vh',
+        maxWidth: '880px', marginLeft: 'auto', marginRight: 'auto',
         background: 'var(--bg)', borderRadius: '20px 20px 0 0',
+        boxShadow: '0 -4px 28px rgba(0,0,0,0.18)',
         padding: '0 0 30px', overflowY: 'auto', zIndex: 2001,
         animation: 'slideUp 0.25s ease',
       }}>
@@ -745,6 +886,8 @@ export default function CastPanel() {
               <FacePalmForm fieldByName={fieldByName} inputData={inputData} updateField={updateField} />
             ) : isFengshui ? (
               <FengshuiForm fieldByName={fieldByName} inputData={inputData} updateField={updateField} />
+            ) : isQimen ? (
+              <QimenForm fieldByName={fieldByName} inputData={inputData} updateField={updateField} />
             ) : isNumber ? (
               <NumberForm fieldByName={fieldByName} inputData={inputData} updateField={updateField} />
             ) : (
@@ -781,6 +924,8 @@ export default function CastPanel() {
                       f={f}
                       value={inputData[f.name]}
                       onChange={(v) => updateField(f.name, v)}
+                      inputData={inputData}
+                      onSiblingChange={updateField}
                     />
                   ))}
               </>
@@ -796,6 +941,11 @@ export default function CastPanel() {
 
         {/* 排盘结果 */}
         {result && (
+          result.engine_id === 'bazi' ? (
+            <BaziResultView result={result} />
+          ) : result.engine_id === 'ziwei' ? (
+            <ZiweiResultView result={result} />
+          ) : (
           <div style={{ padding: '0 16px' }}>
             {/* 综合评分卡（仅当有 composite.score 时显示） */}
             {composite?.score != null && (
@@ -978,6 +1128,7 @@ export default function CastPanel() {
               )}
             </div>
           </div>
+          )
         )}
       </div>
     </>

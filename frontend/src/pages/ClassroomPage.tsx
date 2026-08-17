@@ -1,9 +1,10 @@
 /* ============================================================
-   课堂 Tab — 天玑课堂
-   三级导航：
-     1) 术数体系网格（按分类 Tab）
-     2) 5 大板块课程 + 课时列表（浮层）
-     3) 单课时学习（全屏阅读 + 标记完成）
+   课堂 Tab — 无心课堂
+   顶层栏目：精品课程 / 我的课程（默认 精品课程）
+   精品课程：顶部「类型」导航（全部/视频/音频/电子书）+ 分类级联（大类板块→小类引擎）+ 引擎卡片网格
+   我的课程：最近学习（最多 10 条）+ 进度筛选 + 我的课程网格（所有产生过学习进度的体系）
+   点击引擎方案 A（精品课程跟随「类型」）：电子书→课时列表，视频/音频→占位；
+   我的课程内点击引擎直接进入电子书课时列表
    ============================================================ */
 import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import { useAppStore } from '@/store/appStore';
@@ -84,19 +85,6 @@ function Modal({
 }
 
 /* ---------- 常量 ---------- */
-const SECTIONS: Array<'全部' | '命理术数' | '风水阳宅' | '周易预测'> = [
-  '全部',
-  '命理术数',
-  '周易预测',
-  '风水阳宅',
-];
-
-const SECTION_EMOJI: Record<string, string> = {
-  命理术数: '🎂',
-  周易预测: '🔮',
-  风水阳宅: '🏠',
-};
-
 const COURSE_ICON: Record<string, string> = {
   basic: '📘',
   casting: '🎯',
@@ -104,6 +92,45 @@ const COURSE_ICON: Record<string, string> = {
   cases: '📜',
   practice: '✍️',
 };
+
+const MEDIA_TYPES: Array<{ key: 'all' | 'video' | 'audio' | 'ebook'; label: string; icon: string }> = [
+  { key: 'all', label: '全部', icon: '📚' },
+  { key: 'video', label: '视频', icon: '🎬' },
+  { key: 'audio', label: '音频', icon: '🎧' },
+  { key: 'ebook', label: '电子书', icon: '📖' },
+];
+
+const CATEGORY_FILTERS: Array<{ key: 'all' | 'learning' | 'completed' | 'notstarted'; label: string }> = [
+  { key: 'all', label: '全部' },
+  { key: 'learning', label: '学习中' },
+  { key: 'completed', label: '已学完' },
+  { key: 'notstarted', label: '未开始' },
+];
+
+// 顶层栏目：精品课程 / 我的课程
+const TAB_ITEMS: Array<{ key: 'featured' | 'mine'; label: string; icon: string }> = [
+  { key: 'featured', label: '精品课程', icon: '🏆' },
+  { key: 'mine', label: '我的课程', icon: '📌' },
+];
+
+/** 筛选胶囊按钮统一样式（选中=紫色渐变，未选=卡片底色描边） */
+function pillStyle(active: boolean): CSSProperties {
+  return {
+    flexShrink: 0,
+    padding: '8px 16px',
+    borderRadius: 999,
+    fontSize: 13,
+    fontWeight: active ? 700 : 500,
+    cursor: 'pointer',
+    transition: 'all 0.2s',
+    background: active
+      ? 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))'
+      : 'var(--card-bg)',
+    color: active ? '#fff' : 'var(--text-muted)',
+    boxShadow: 'var(--shadow)',
+    border: active ? 'none' : '1px solid var(--border-color)',
+  };
+}
 
 /* ---------- 小工具：进度条样式 ---------- */
 function ProgressBar({
@@ -147,71 +174,6 @@ function ProgressBar({
   );
 }
 
-/* ============================================================
-   视图 1：术数体系网格（首页）
-   ============================================================ */
-function EngineGridView() {
-  const classroomSection = useAppStore((s) => s.classroomSection);
-  const setClassroomSection = useAppStore((s) => s.setClassroomSection);
-  const classroomEngines = useAppStore((s) => s.getFilteredClassroomEngines());
-  const classroomEnginesLoading = useAppStore((s) => s.classroomEnginesLoading);
-  const openClassroomEngine = useAppStore((s) => s.openClassroomEngine);
-
-  if (classroomEnginesLoading) {
-    return <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载课程中…</div>;
-  }
-
-  return (
-    <div>
-      {/* 分类 Tab */}
-      <div
-        style={{
-          display: 'flex',
-          gap: 6,
-          marginBottom: 14,
-          overflowX: 'auto',
-        }}
-      >
-        {SECTIONS.map((s) => (
-          <div
-            key={s}
-            onClick={() => setClassroomSection(s)}
-            style={{
-              flexShrink: 0,
-              padding: '8px 16px',
-              borderRadius: 999,
-              fontSize: 13,
-              fontWeight: classroomSection === s ? 700 : 500,
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              background:
-                classroomSection === s
-                  ? 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))'
-                  : 'var(--card-bg)',
-              color: classroomSection === s ? '#fff' : 'var(--text-muted)',
-              boxShadow: 'var(--shadow)',
-            }}
-          >
-            {s !== '全部' && SECTION_EMOJI[s] + ' '}
-            {s}
-          </div>
-        ))}
-      </div>
-
-      {/* 引擎网格 */}
-      {classroomEngines.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>暂无课程</div>
-      ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
-          {classroomEngines.map((e) => (
-            <EngineCard key={e.engine_id} engine={e} onClick={() => openClassroomEngine(e)} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* ---------- 引擎卡片 ---------- */
 function EngineCard({ engine, onClick }: { engine: LearningEngine; onClick: () => void }) {
   const prog = engine.progress?.progress ?? 0;
@@ -238,12 +200,11 @@ function EngineCard({ engine, onClick }: { engine: LearningEngine; onClick: () =
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 16px',
-          color: '#fff',
         }}
       >
-        <div style={{ fontSize: 36 }}>{engine.emoji}</div>
+        <div style={{ fontSize: 36, color: 'var(--text)', lineHeight: 1 }}>{engine.emoji}</div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontSize: 11, opacity: 0.85, fontWeight: 600, background: 'rgba(0,0,0,0.2)', padding: '2px 8px', borderRadius: 999 }}>
+          <div style={{ fontSize: 11, opacity: 0.85, fontWeight: 600, background: 'rgba(0,0,0,0.2)', padding: '2px 8px', borderRadius: 999, color: '#fff' }}>
             {engine.level}
           </div>
         </div>
@@ -273,180 +234,8 @@ function EngineCard({ engine, onClick }: { engine: LearningEngine; onClick: () =
 }
 
 /* ============================================================
-   视图 2：课程板块 + 课时列表（浮层）
+   学时列表（电子书课时）
    ============================================================ */
-function EngineCoursePanel() {
-  const engine = useAppStore((s) => s.selectedClassroomEngine);
-  const courses = useAppStore((s) => s.selectedEngineCourses);
-  const loading = useAppStore((s) => s.engineCoursesLoading);
-  const error = useAppStore((s) => s.engineCoursesError);
-  const close = useAppStore((s) => s.closeClassroomEngine);
-  const openLesson = useAppStore((s) => s.openLessonDetail);
-  const openAuthModal = useAppStore((s) => s.openAuthModal);
-  const setActiveTab = useAppStore((s) => s.setActiveTab);
-  const retry = useAppStore((s) => s.openClassroomEngine);
-
-  const [activeCourseId, setActiveCourseId] = useState<string>(courses[0]?.course_id || 'basic');
-
-  useEffect(() => {
-    if (courses.length && !courses.find((c) => c.course_id === activeCourseId)) {
-      setActiveCourseId(courses[0].course_id);
-    }
-  }, [courses]);
-
-  if (!engine) return null;
-
-  if (error) {
-    return (
-      <Modal open onClose={close} width={minWidth()} maxHeight="85vh">
-        <div style={{ padding: '40px 24px', textAlign: 'center' }}>
-          <div style={{ fontSize: 44 }}>{error === 'login' ? '🔐' : error === 'paid' ? '🔒' : '⚠️'}</div>
-          <div style={{ fontSize: 16, fontWeight: 700, margin: '12px 0 6px' }}>
-            {error === 'login' ? '请先登录' : error === 'paid' ? '该板块为付费课程' : '课程加载失败'}
-          </div>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 18 }}>
-            {error === 'login'
-              ? '登录后即可学习付费课程'
-              : error === 'paid'
-                ? '购买后可永久解锁该板块全部学习内容'
-                : '网络异常，请稍后重试'}
-          </div>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
-            {error === 'login' && (
-              <button
-                onClick={() => { close(); openAuthModal('login'); }}
-                style={errorCta}
-              >去登录</button>
-            )}
-            {error === 'paid' && (
-              <button
-                onClick={() => { close(); setActiveTab('usercenter'); }}
-                style={errorCta}
-              >去开通</button>
-            )}
-            {error === 'error' && (
-              <button
-                onClick={() => retry(engine)}
-                style={errorCta}
-              >重试</button>
-            )}
-            <button
-              onClick={close}
-              style={{ ...errorCta, background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text)' }}
-            >关闭</button>
-          </div>
-        </div>
-      </Modal>
-    );
-  }
-
-  const activeCourse = courses.find((c) => c.course_id === activeCourseId) || courses[0];
-  const overallPct = engine.progress?.progress ?? 0;
-
-  return (
-    <Modal
-      open
-      onClose={close}
-      width={minWidth()}
-      maxHeight="85vh"
-    >
-      <div style={{ display: 'flex', flexDirection: 'column', height: '85vh' }}>
-        {/* 头部 Banner */}
-        <div
-          style={{
-            background: engine.cover || 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
-            padding: '20px 24px 16px',
-            color: '#fff',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ fontSize: 48 }}>{engine.emoji}</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 20, fontWeight: 700 }}>{engine.name}</div>
-              <div style={{ fontSize: 12, opacity: 0.9, marginTop: 2 }}>
-                讲师：{engine.teacher}（{engine.teacher_title}） · 从业 {engine.teacher_years} 年
-              </div>
-              <div style={{ marginTop: 8 }}>
-                <ProgressBar value={overallPct} height={7} />
-              </div>
-              <div style={{ fontSize: 11, marginTop: 4, opacity: 0.85 }}>
-                整体进度 {Math.round(overallPct * 100)}% · 已完成 {engine.progress?.completed_lessons ?? 0} / {engine.progress?.total_lessons ?? engine.total_lessons} 课时
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 5 板块子 Tab */}
-        <div
-          style={{
-            display: 'flex',
-            padding: '10px 12px 6px',
-            gap: 6,
-            background: 'var(--bg)',
-            overflowX: 'auto',
-            borderBottom: '1px solid var(--border-color)',
-          }}
-        >
-          {courses.map((c) => {
-            const active = c.course_id === activeCourseId;
-            return (
-              <div
-                key={c.course_id}
-                onClick={() => setActiveCourseId(c.course_id)}
-                style={{
-                  flexShrink: 0,
-                  padding: '8px 14px',
-                  borderRadius: 10,
-                  cursor: 'pointer',
-                  fontWeight: active ? 700 : 500,
-                  fontSize: 13,
-                  transition: 'all 0.2s',
-                  background: active ? 'var(--card-bg)' : 'transparent',
-                  color: active ? 'var(--text)' : 'var(--text-muted)',
-                  boxShadow: active ? 'var(--shadow)' : 'none',
-                }}
-              >
-                {COURSE_ICON[c.course_id]} {c.title}
-                <span style={{ fontSize: 10, marginLeft: 4, color: 'var(--text-light)' }}>
-                  {Math.round(c.progress * 100)}%
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 课时列表 */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '8px 12px 20px' }}>
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
-          ) : activeCourse ? (
-            <LessonList
-              engineId={engine.engine_id}
-              courseId={activeCourse.course_id}
-              courseTitle={activeCourse.title}
-              description={activeCourse.description}
-              lessons={activeCourse.lessons}
-              onOpen={(l) => openLesson(engine.engine_id, activeCourse.course_id, l.id)}
-            />
-          ) : null}
-        </div>
-      </div>
-    </Modal>
-  );
-}
-
-const errorCta: CSSProperties = {
-  padding: '9px 22px',
-  borderRadius: 999,
-  border: 'none',
-  cursor: 'pointer',
-  fontSize: 13,
-  fontWeight: 700,
-  color: '#fff',
-  background: 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
-};
-
-/* ---------- 课时列表 ---------- */
 function LessonList({
   engineId,
   courseId,
@@ -546,6 +335,334 @@ function LessonList({
         </div>
       ))}
     </div>
+  );
+}
+
+/* ============================================================
+   浮层：单体系课程（直接进入电子书课时列表）
+   ============================================================ */
+/* ============================================================
+   引擎详情子页面（替代原浮层）：点击引擎后进入，带返回按钮
+   电子书 / 视频 / 音频 各有详情页（内部媒体 tab 切换）
+   ============================================================ */
+function BackBar({ onBack, title }: { onBack: () => void; title?: string }) {
+  return (
+    <div
+      onClick={onBack}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 6,
+        padding: '6px 2px 12px',
+        cursor: 'pointer',
+        color: 'var(--text-muted)',
+        fontSize: 14,
+        fontWeight: 600,
+      }}
+    >
+      <span style={{ fontSize: 18 }}>‹</span>
+      返回{title ? ` · ${title}` : ''}
+    </div>
+  );
+}
+
+function EngineDetailView({
+  mediaType,
+  onBack,
+}: {
+  mediaType: 'all' | 'video' | 'audio' | 'ebook';
+  onBack: () => void;
+}) {
+  const engine = useAppStore((s) => s.selectedClassroomEngine);
+  const courses = useAppStore((s) => s.selectedEngineCourses);
+  const loading = useAppStore((s) => s.engineCoursesLoading);
+  const error = useAppStore((s) => s.engineCoursesError);
+  const openLesson = useAppStore((s) => s.openLessonDetail);
+  const openAuthModal = useAppStore((s) => s.openAuthModal);
+  const setActiveTab = useAppStore((s) => s.setActiveTab);
+  const retry = useAppStore((s) => s.openClassroomEngine);
+
+  const [activeMedia, setActiveMedia] = useState<'ebook' | 'video' | 'audio'>(
+    mediaType === 'all' || mediaType === undefined ? 'ebook' : mediaType,
+  );
+
+  if (!engine) return null;
+
+  if (error) {
+    return (
+      <div>
+        <BackBar onBack={onBack} />
+        <div style={{ textAlign: 'center', padding: '40px 24px' }}>
+          <div style={{ fontSize: 44 }}>{error === 'login' ? '🔐' : error === 'paid' ? '🔒' : '⚠️'}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, margin: '12px 0 6px' }}>
+            {error === 'login' ? '请先登录' : error === 'paid' ? '该板块为付费课程' : '课程加载失败'}
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 18 }}>
+            {error === 'login'
+              ? '登录后即可学习付费课程'
+              : error === 'paid'
+                ? '购买后可永久解锁该板块全部学习内容'
+                : '网络异常，请稍后重试'}
+          </div>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+            {error === 'login' && (
+              <button onClick={() => { onBack(); openAuthModal('login'); }} style={errorCta}>去登录</button>
+            )}
+            {error === 'paid' && (
+              <button onClick={() => { onBack(); setActiveTab('usercenter'); }} style={errorCta}>去开通</button>
+            )}
+            {error === 'error' && (
+              <button onClick={() => retry(engine)} style={errorCta}>重试</button>
+            )}
+            <button onClick={onBack} style={{ ...errorCta, background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text)' }}>关闭</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const overallPct = engine.progress?.progress ?? 0;
+  const total = engine.progress?.total_lessons ?? engine.total_lessons;
+  const completed = engine.progress?.completed_lessons ?? 0;
+
+  // 当前媒体类型下的课程 + 课时（扁平）
+  const mediaCourses = courses.map((c) => ({
+    ...c,
+    lessons: c.lessons.filter((l) => (l.media_type || 'ebook') === activeMedia),
+  }));
+  const mediaAll = mediaCourses.flatMap((c) => c.lessons);
+  const mediaTotal = mediaAll.length;
+  const mediaCompleted = mediaAll.filter((l) => l.completed).length;
+  const firstIncomplete = mediaAll.find((l) => !l.completed);
+  const startLesson = firstIncomplete || mediaAll[0] || null;
+  const startCourse = startLesson
+    ? mediaCourses.find((c) => c.lessons.some((l) => l.id === startLesson.id))
+    : null;
+
+  const handleStart = () => {
+    if (startLesson && startCourse) {
+      openLesson(engine.engine_id, startCourse.course_id, startLesson.id);
+    }
+  };
+
+  const intro =
+    courses[0]?.description ||
+    `${engine.name}课程由${engine.teacher}（${engine.teacher_title}）精心打造，系统讲解理论体系与现代实践方法。`;
+
+  // 媒体类型 tab：若用户在三级标题栏选择了具体类型（视频/电子书/音频），
+  // 详情页只展示该类型，不再出现其他类型的内容；选「全部」时才展示三种
+  const mediaTabs: Array<{ key: 'ebook' | 'video' | 'audio'; label: string; icon: string }> =
+    mediaType === 'all'
+      ? [
+          { key: 'ebook', label: '电子书', icon: '📖' },
+          { key: 'video', label: '视频', icon: '🎬' },
+          { key: 'audio', label: '音频', icon: '🎧' },
+        ]
+      : [{ key: mediaType, label: mediaType === 'video' ? '视频' : mediaType === 'audio' ? '音频' : '电子书', icon: mediaType === 'video' ? '🎬' : mediaType === 'audio' ? '🎧' : '📖' }];
+
+  const placeholderText =
+    activeMedia === 'ebook' ? '电子书内容正在筹备中，敬请期待'
+      : activeMedia === 'video' ? '视频课程正在筹备中，敬请期待'
+        : '音频课程正在筹备中，敬请期待';
+
+  return (
+    <div>
+      <BackBar onBack={onBack} title={engine.name} />
+
+      {/* 头部信息卡 */}
+      <div
+        style={{
+          background: engine.cover || 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
+          borderRadius: 16,
+          padding: '20px 22px',
+          color: '#fff',
+          marginBottom: 14,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ fontSize: 48 }}>{engine.emoji}</div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 20, fontWeight: 700 }}>{engine.name}</div>
+            <div style={{ fontSize: 12, opacity: 0.9, marginTop: 3 }}>
+              讲师：{engine.teacher}（{engine.teacher_title}） · 从业 {engine.teacher_years} 年
+            </div>
+            <div style={{ marginTop: 10 }}>
+              <ProgressBar value={overallPct} height={7} />
+            </div>
+            <div style={{ fontSize: 11, marginTop: 4, opacity: 0.85 }}>
+              整体进度 {Math.round(overallPct * 100)}% · 已完成 {completed} / {total} 课时
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 统计 + 开始学习 */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 14,
+          background: 'var(--card-bg)',
+          borderRadius: 14,
+          boxShadow: 'var(--shadow)',
+          padding: '12px 16px',
+          marginBottom: 14,
+        }}
+      >
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 12, color: 'var(--text-light)' }}>当前类型总课时</div>
+          <div style={{ fontSize: 18, fontWeight: 700, marginTop: 2 }}>{mediaTotal} 课时 · 已学 {mediaCompleted}</div>
+        </div>
+        <button
+          onClick={handleStart}
+          disabled={!startLesson}
+          style={{
+            ...errorCta,
+            opacity: startLesson ? 1 : 0.5,
+            cursor: startLesson ? 'pointer' : 'not-allowed',
+          }}
+        >
+          {mediaTotal === 0 ? '敬请期待' : firstIncomplete ? '开始学习' : '复习本课程'}
+        </button>
+      </div>
+
+      {/* 课程简介 */}
+      <div
+        style={{
+          background: 'var(--card-bg)',
+          borderRadius: 14,
+          boxShadow: 'var(--shadow)',
+          padding: '14px 16px',
+          marginBottom: 14,
+        }}
+      >
+        <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>课程简介</div>
+        <div style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.8 }}>{intro}</div>
+      </div>
+
+      {/* 媒体类型 tab + 目录 */}
+      <div
+        style={{
+          background: 'var(--card-bg)',
+          borderRadius: 14,
+          boxShadow: 'var(--shadow)',
+          padding: 14,
+        }}
+      >
+        <div style={{ display: 'flex', gap: 6, marginBottom: 12, overflowX: 'auto' }}>
+          {mediaTabs.map((t) => (
+            <div
+              key={t.key}
+              onClick={() => setActiveMedia(t.key)}
+              style={pillStyle(activeMedia === t.key)}
+            >
+              {t.icon} {t.label}
+            </div>
+          ))}
+        </div>
+
+        {loading ? (
+          <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
+        ) : mediaTotal === 0 ? (
+          <div style={{ textAlign: 'center', padding: '32px 14px', color: 'var(--text-light)' }}>
+            <div style={{ fontSize: 34, marginBottom: 8 }}>🛠️</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>{placeholderText}</div>
+          </div>
+        ) : (
+          mediaCourses.map((c) => (
+            <LessonList
+              key={c.course_id}
+              engineId={engine.engine_id}
+              courseId={c.course_id}
+              courseTitle={c.title}
+              description={c.description}
+              lessons={c.lessons}
+              onOpen={(l) => openLesson(engine.engine_id, c.course_id, l.id)}
+            />
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+const errorCta: CSSProperties = {
+  padding: '9px 22px',
+  borderRadius: 999,
+  border: 'none',
+  cursor: 'pointer',
+  fontSize: 13,
+  fontWeight: 700,
+  color: '#fff',
+  background: 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
+};
+
+/* ============================================================
+   维护占位（视频 / 音频）
+   ============================================================ */
+function MaintainingPlaceholder({ mediaType }: { mediaType: 'video' | 'audio' }) {
+  return (
+    <div
+      style={{
+        textAlign: 'center',
+        padding: '32px 14px',
+        color: 'var(--text-light)',
+        background: 'var(--bg)',
+        borderRadius: 10,
+        border: '1px dashed var(--border-color)',
+      }}
+    >
+      <div style={{ fontSize: 34, marginBottom: 8 }}>🛠️</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>内容正在维护中，敬请期待</div>
+      <div style={{ fontSize: 11, marginTop: 4 }}>
+        {mediaType === 'video' ? '视频课程即将上线' : '音频课程即将上线'}
+      </div>
+    </div>
+  );
+}
+
+function PlaceholderView({ mediaType }: { mediaType: 'video' | 'audio' }) {
+  return (
+    <div
+      style={{
+        background: 'var(--card-bg)',
+        borderRadius: 14,
+        boxShadow: 'var(--shadow)',
+        padding: 12,
+      }}
+    >
+      <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ fontSize: 18 }}>{mediaType === 'video' ? '🎬' : '🎧'}</span>
+        {mediaType === 'video' ? '视频课' : '音频课'}
+      </div>
+      <MaintainingPlaceholder mediaType={mediaType} />
+    </div>
+  );
+}
+
+/* 点击引擎（视频/音频类型）弹出的占位面板（方案 A：点击跟随类型） */
+function MediaPlaceholderModal({
+  mediaType,
+  engineName,
+  onClose,
+}: {
+  mediaType: 'video' | 'audio';
+  engineName: string;
+  onClose: () => void;
+}) {
+  return (
+    <Modal open onClose={onClose} width={minWidth()} maxHeight="85vh">
+      <div style={{ padding: '44px 24px', textAlign: 'center' }}>
+        <div style={{ fontSize: 46 }}>{mediaType === 'video' ? '🎬' : '🎧'}</div>
+        <div style={{ fontSize: 17, fontWeight: 700, margin: '14px 0 6px', color: 'var(--text)' }}>
+          {engineName} · {mediaType === 'video' ? '视频课' : '音频课'}
+        </div>
+        <div style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.6 }}>
+          {mediaType === 'video' ? '视频课程正在筹备中，敬请期待' : '音频课程正在筹备中，敬请期待'}
+        </div>
+        <button onClick={onClose} style={{ ...errorCta, marginTop: 22 }}>关闭</button>
+      </div>
+    </Modal>
   );
 }
 
@@ -738,18 +855,211 @@ function navBtn(disabled: boolean): React.CSSProperties {
 }
 
 /* ============================================================
-   主页（天玑课堂）
+   课堂主页（类型导航 + 分类级联 + 网格 + 底部最近学习）
+   ============================================================ */
+/* ============================================================
+   精品课程视图 — 类型导航 + 分类级联 + 引擎卡片网格
+   ============================================================ */
+function FeaturedView() {
+  const mediaType = useAppStore((s) => s.classroomMediaType);
+  const setMediaType = useAppStore((s) => s.setClassroomMediaType);
+  const categoryBig = useAppStore((s) => s.classroomCategoryBig);
+  const categorySmall = useAppStore((s) => s.classroomCategorySmall);
+  const setCategoryBig = useAppStore((s) => s.setClassroomCategoryBig);
+  const setCategorySmall = useAppStore((s) => s.setClassroomCategorySmall);
+  const classroomEngines = useAppStore((s) => s.classroomEngines);
+  const classroomEnginesLoading = useAppStore((s) => s.classroomEnginesLoading);
+  const openClassroomEngine = useAppStore((s) => s.openClassroomEngine);
+  const setClassroomDetailMedia = useAppStore((s) => s.setClassroomDetailMedia);
+  const getClassroomGridEngines = useAppStore((s) => s.getClassroomGridEngines);
+
+  // 大类（板块）列表，来自引擎数据去重，保持后端返回顺序
+  const sections = Array.from(new Set(classroomEngines.map((e) => e.section)));
+  const smallEngines = categoryBig === 'all' ? [] : classroomEngines.filter((e) => e.section === categoryBig);
+
+  const gridEngines = classroomEnginesLoading ? [] : getClassroomGridEngines();
+
+  // 点击引擎：加载课程并进入详情子页面（媒体类型跟随顶部「类型」导航）
+  const handleEngineClick = (engine: LearningEngine) => {
+    openClassroomEngine(engine);
+    setClassroomDetailMedia(mediaType);
+  };
+
+  return (
+    <div>
+      {/* 顶部「类型」导航 */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto' }}>
+        {MEDIA_TYPES.map((m) => (
+          <div key={m.key} onClick={() => setMediaType(m.key)} style={pillStyle(mediaType === m.key)}>
+            {m.icon} {m.label}
+          </div>
+        ))}
+      </div>
+
+      {/* 分类级联：大类（板块） */}
+      <div style={{ display: 'flex', gap: 6, marginBottom: 6, overflowX: 'auto' }}>
+        <div onClick={() => setCategoryBig('all')} style={pillStyle(categoryBig === 'all')}>全部分类</div>
+        {sections.map((sec) => (
+          <div key={sec} onClick={() => setCategoryBig(sec)} style={pillStyle(categoryBig === sec)}>{sec}</div>
+        ))}
+      </div>
+
+      {/* 分类级联：小类（引擎），仅在大类选中后展开 */}
+      {categoryBig !== 'all' && (
+        <div style={{ display: 'flex', gap: 6, marginBottom: 14, overflowX: 'auto' }}>
+          <div onClick={() => setCategorySmall('all')} style={pillStyle(categorySmall === 'all')}>全部</div>
+          {smallEngines.map((e) => (
+            <div key={e.engine_id} onClick={() => setCategorySmall(e.engine_id)} style={pillStyle(categorySmall === e.engine_id)}>{e.name}</div>
+          ))}
+        </div>
+      )}
+
+      {/* 主区：引擎卡片网格（按类型 + 分类过滤） */}
+      {classroomEnginesLoading ? (
+        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
+      ) : gridEngines.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>暂无符合条件的课程</div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
+          {gridEngines.map((e) => (
+            <EngineCard key={e.engine_id} engine={e} onClick={() => handleEngineClick(e)} />
+          ))}
+        </div>
+      )}
+
+      {/* 学习路径建议 */}
+      <div
+        style={{
+          margin: '16px 0 12px',
+          background: 'var(--card-bg)',
+          borderRadius: 14,
+          boxShadow: 'var(--shadow)',
+          padding: '14px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+        }}
+      >
+          <div style={{ fontSize: 32 }}>🎓</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>学习路径建议</div>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
+            新手入门：<b>小六壬 → 周易占卜 → 梅花易数</b><br />
+            命理进阶：<b>四柱八字 → 紫微斗数 → 面相手相</b><br />
+            高层术数：<b>奇门遁甲 → 大六壬</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   我的课程视图 — 最近学习（10条）+ 进度筛选 + 我的课程网格
+   ============================================================ */
+function MineView() {
+  const recentEngines = useAppStore((s) => s.recentEngines);
+  const recentEnginesLoading = useAppStore((s) => s.recentEnginesLoading);
+  const myEngines = useAppStore((s) => s.myEngines);
+  const myEnginesLoading = useAppStore((s) => s.myEnginesLoading);
+  const progressFilter = useAppStore((s) => s.classroomProgressFilter);
+  const setProgressFilter = useAppStore((s) => s.setClassroomProgressFilter);
+  const openClassroomEngine = useAppStore((s) => s.openClassroomEngine);
+  const setClassroomDetailMedia = useAppStore((s) => s.setClassroomDetailMedia);
+  const getFilteredRecentEngines = useAppStore((s) => s.getFilteredRecentEngines);
+  const getFilteredMyEngines = useAppStore((s) => s.getFilteredMyEngines);
+
+  const recentList = recentEnginesLoading ? [] : getFilteredRecentEngines();
+  const myList = myEnginesLoading ? [] : getFilteredMyEngines();
+
+  return (
+    <div>
+      {/* 最近学习（最多 10 条） */}
+      <div style={{ background: 'var(--card-bg)', borderRadius: 14, boxShadow: 'var(--shadow)', padding: 14, marginBottom: 14 }}>
+        <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 18 }}>🕘</span> 最近学习
+          <span style={{ fontSize: 11, color: 'var(--text-light)', fontWeight: 500 }}>（最多 10 条）</span>
+        </div>
+
+        {/* 进度筛选（位于最近学习标题下方，作用于最近学习与我的课程） */}
+        <div style={{ display: 'flex', gap: 6, marginBottom: 12, overflowX: 'auto' }}>
+          {CATEGORY_FILTERS.map((f) => (
+            <div key={f.key} onClick={() => setProgressFilter(f.key)} style={pillStyle(progressFilter === f.key)}>{f.label}</div>
+          ))}
+        </div>
+
+        {recentEnginesLoading ? (
+          <div style={{ textAlign: 'center', padding: 24, color: 'var(--text-light)' }}>加载中…</div>
+        ) : recentList.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--text-light)', fontSize: 13 }}>
+            暂无最近学习记录，去「精品课程」挑选感兴趣的体系开始学习吧
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+            {recentList.map((e) => (
+              <EngineCard key={e.engine_id} engine={e} onClick={() => { openClassroomEngine(e); setClassroomDetailMedia('ebook'); }} />
+            ))}
+          </div>
+        )}
+
+      </div>
+
+      {/* 我的课程（所有产生过学习进度的体系，按进度筛选） */}
+      <div style={{ background: 'var(--card-bg)', borderRadius: 14, boxShadow: 'var(--shadow)', padding: 14 }}>
+        <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 18 }}>📌</span> 我的课程
+          <span style={{ fontSize: 11, color: 'var(--text-light)', fontWeight: 500 }}>（产生过学习进度的体系）</span>
+        </div>
+
+        {myEnginesLoading ? (
+          <div style={{ textAlign: 'center', padding: 24, color: 'var(--text-light)' }}>加载中…</div>
+        ) : myList.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--text-light)', fontSize: 13 }}>
+            还没有产生学习进度的课程，去学习任意课时即可加入我的课程
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+            {myList.map((e) => (
+              <EngineCard key={e.engine_id} engine={e} onClick={() => { openClassroomEngine(e); setClassroomDetailMedia('ebook'); }} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   主页（无心课堂）
    ============================================================ */
 export default function ClassroomPage() {
   const loadClassroomEngines = useAppStore((s) => s.loadClassroomEngines);
-  const classroomEngines = useAppStore((s) => s.classroomEngines);
+  const loadRecentEngines = useAppStore((s) => s.loadRecentEngines);
+  const loadMyEngines = useAppStore((s) => s.loadMyEngines);
+  const classroomTab = useAppStore((s) => s.classroomTab);
+  const setClassroomTab = useAppStore((s) => s.setClassroomTab);
+  const detailMedia = useAppStore((s) => s.classroomDetailMedia);
+  const setClassroomDetailMedia = useAppStore((s) => s.setClassroomDetailMedia);
+  const closeClassroomEngine = useAppStore((s) => s.closeClassroomEngine);
+  const handleExitDetail = () => { setClassroomDetailMedia(null); closeClassroomEngine(); };
   const [showGlossary, setShowGlossary] = useState(false);
 
   useEffect(() => {
-    if (classroomEngines.length === 0) {
+    if (useAppStore.getState().classroomEngines.length === 0) {
       loadClassroomEngines();
     }
+    // 最近学习常驻，进入即加载
+    loadRecentEngines();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // 切到「我的课程」时按需加载我的课程列表
+  useEffect(() => {
+    if (classroomTab === 'mine') {
+      loadMyEngines();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classroomTab]);
 
   return (
     <div>
@@ -765,7 +1075,7 @@ export default function ClassroomPage() {
           borderRadius: '0 0 18px 18px',
         }}
       >
-        <h2 style={{ fontSize: 20, fontWeight: 700 }}>📚 天玑课堂</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 700 }}>📚 无心课堂</h2>
         <p style={{ fontSize: 13, marginTop: 6, opacity: 0.9, margin: 0 }}>老师真传 · 现代实践派 · 13 术数体系全覆盖</p>
         <div
           onClick={() => setShowGlossary(true)}
@@ -787,35 +1097,27 @@ export default function ClassroomPage() {
         </div>
       </div>
 
-      {/* 术数课程（引擎网格视图 1） */}
-      <EngineGridView />
-
-      {/* 百科知识卡片 */}
-      <div
-        style={{
-          margin: '16px 0 12px',
-          background: 'var(--card-bg)',
-          borderRadius: 14,
-          boxShadow: 'var(--shadow)',
-          padding: '14px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-        }}
-      >
-        <div style={{ fontSize: 32 }}>🎓</div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>学习路径建议</div>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
-            新手入门：<b>小六壬 → 周易占卜 → 梅花易数</b><br />
-            命理进阶：<b>四柱八字 → 紫微斗数 → 面相手相</b><br />
-            高层术数：<b>奇门遁甲 → 大六壬</b>
+      {/* 顶层栏目：精品课程 / 我的课程 */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto' }}>
+        {TAB_ITEMS.map((t) => (
+          <div
+            key={t.key}
+            onClick={() => setClassroomTab(t.key)}
+            style={pillStyle(classroomTab === t.key)}
+          >
+            {t.icon} {t.label}
           </div>
-        </div>
+        ))}
       </div>
 
-      {/* 课程板块浮层（视图 2） */}
-      <EngineCoursePanel />
+      {/* 内容区：详情子页面 或 列表视图 */}
+      {detailMedia ? (
+        <EngineDetailView mediaType={detailMedia} onBack={handleExitDetail} />
+      ) : classroomTab === 'featured' ? (
+        <FeaturedView />
+      ) : (
+        <MineView />
+      )}
 
       {/* 课时学习浮层（视图 3） */}
       <LessonViewer />

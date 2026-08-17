@@ -185,70 +185,93 @@ class XiaoliurenEngine(DivinationEngine):
     def get_input_schema(self) -> dict:
         return {
             "fields": [
+                {"name": "method", "type": "enum", "required": True,
+                 "options": ["time", "number", "random"], "default": "time",
+                 "label": "起卦方式",
+                 "options_labels": {"time": "时间起卦", "number": "数字起卦", "random": "随机起卦"},
+                 "description": "小六壬起卦方式（参考梅花易数：时间 / 数字 / 随机）"},
                 {"name": "calendar_type", "type": "enum", "required": False,
-                 "options": ["lunar", "solar"], "default": "solar",
+                 "options": ["solar", "lunar"], "default": "solar",
                  "label": "历法类型",
-                 "options_labels": {"lunar": "农历", "solar": "公历"},
-                 "description": "历法类型(默认公历自动转农历)"},
-                {"name": "lunar_month", "type": "int", "required": False,
-                 "label": "农历月份(1-12)", "description": "农历月份(农历输入时使用)"},
-                {"name": "lunar_day", "type": "int", "required": False,
-                 "label": "农历日期(1-30)", "description": "农历日期(农历输入时使用)"},
+                 "options_labels": {"solar": "公历", "lunar": "农历"},
+                 "description": "时间起卦时：公历自动转农历（默认公历）"},
                 {"name": "year", "type": "int", "required": False,
-                 "label": "年(公历)", "description": "年(公历输入时使用)"},
+                 "label": "年", "description": "时间起卦：年份（公历）"},
                 {"name": "month", "type": "int", "required": False,
-                 "label": "月(公历)", "description": "月(公历输入时使用)"},
+                 "label": "月", "description": "时间起卦：农历/公历月份"},
                 {"name": "day", "type": "int", "required": False,
-                 "label": "日(公历)", "description": "日(公历输入时使用)"},
-                {"name": "hour", "type": "int", "required": True,
-                 "label": "时(0-23)", "description": "出生时(24小时制)"},
-                {"name": "minute", "type": "int", "required": False, "default": 0,
-                 "label": "分", "description": "分"},
-                {"name": "shichen", "type": "int", "required": False,
-                 "label": "时辰序数(子=1...亥=12，可选，优先于hour)",
-                 "description": "时辰序数(子=1...亥=12)"},
+                 "label": "日", "description": "时间起卦：农历/公历日期"},
+                {"name": "hour", "type": "int", "required": False,
+                 "label": "时(0-23)", "description": "时间起卦：出生时(24小时制)"},
+                {"name": "num1", "type": "int", "required": False,
+                 "label": "数字一", "description": "数字起卦：第一数（对应农历月）"},
+                {"name": "num2", "type": "int", "required": False,
+                 "label": "数字二", "description": "数字起卦：第二数（对应农历日）"},
+                {"name": "num3", "type": "int", "required": False,
+                 "label": "数字三", "description": "数字起卦：第三数（对应时辰1-12）"},
                 {"name": "question_type", "type": "str", "required": False,
                  "label": "问事类型", "description": "问事类型(事业/婚姻/财运/健康/出行/求谋/失物/官司)"},
             ]
         }
 
     # ---------------- cast ----------------
+    def _to_lunar(self, year: int, month: int, day: int):
+        """公历转农历，返回 (lunar_month, lunar_day, solar_str)"""
+        solar_str = f"{year}年{month}月{day}日"
+        try:
+            from zhouyi.foundation.calendar_engine.converter import solar_to_lunar
+            lunar = solar_to_lunar(year, month, day)
+            lunar_month = lunar.month
+            lunar_day = lunar.day
+            if hasattr(lunar, "is_leap") and lunar.is_leap:
+                lunar_month = lunar.month  # 闰月仍按当月数
+        except Exception:
+            lunar_month = month
+            lunar_day = day
+        return lunar_month, lunar_day, solar_str
+
     def cast(self, input_data: EngineInput) -> EngineResult:
         data = input_data.data
-        cal_type = data.get("calendar_type", "solar")
+        method = (data.get("method") or "time").strip()
         qt = (data.get("question_type") or input_data.question_type or "").strip()
 
-        # 确定时辰
-        shichen = data.get("shichen")
-        if not shichen:
-            hour = int(data.get("hour", 12))
-            minute = int(data.get("minute", 0))
-            shichen = _hour_to_shichen(hour, minute)
+        # ---- 按起卦方式确定 农历月、农历日、时辰序数、来源说明 ----
+        if method == "number":
+            # 数字起卦：num1→农历月, num2→农历日, num3→时辰(1-12)
+            n1 = int(data.get("num1") or 1)
+            n2 = int(data.get("num2") or 1)
+            n3 = int(data.get("num3") or 1)
+            lunar_month = ((n1 - 1) % 12) + 1
+            lunar_day = ((n2 - 1) % 30) + 1
+            shichen = ((n3 - 1) % 12) + 1
+            input_calendar = "数字起卦"
+            solar_str = f"数字起卦：{n1}、{n2}、{n3}（月{lunar_month}/日{lunar_day}/时辰{shichen}）"
+        elif method == "random":
+            import random
+            year = random.randint(1900, 2100)
+            month = random.randint(1, 12)
+            day = random.randint(1, 28)
+            hour = random.randint(0, 23)
+            lunar_month, lunar_day, solar_str = self._to_lunar(year, month, day)
+            shichen = _hour_to_shichen(hour, 0)
+            input_calendar = "随机起卦"
+            solar_str = f"随机起卦：{year}年{month}月{day}日 时辰{shichen}"
+        else:  # time（默认）
+            cal_type = data.get("calendar_type", "solar")
+            if cal_type == "lunar":
+                lunar_month = int(data.get("month") or 1)
+                lunar_day = int(data.get("day") or 1)
+                solar_str = f"农历{lunar_month}月{lunar_day}日"
+            else:
+                year = int(data.get("year") or datetime.now().year)
+                month = int(data.get("month") or 1)
+                day = int(data.get("day") or 1)
+                lunar_month, lunar_day, solar_str = self._to_lunar(year, month, day)
+            hour = int(data.get("hour") or 12)
+            shichen = _hour_to_shichen(hour, 0)
+            input_calendar = "农历" if cal_type == "lunar" else "公历"
 
-        # 确定农历月日
-        if cal_type == "lunar":
-            lunar_month = int(data.get("lunar_month", 1))
-            lunar_day = int(data.get("lunar_day", 1))
-            solar_str = ""
-        else:
-            # 公历转农历
-            year = int(data.get("year", datetime.now().year))
-            month = int(data.get("month", 1))
-            day = int(data.get("day", 1))
-            solar_str = f"{year}年{month}月{day}日"
-            try:
-                from zhouyi.foundation.calendar_engine.converter import solar_to_lunar
-                lunar = solar_to_lunar(year, month, day)
-                lunar_month = lunar.month
-                lunar_day = lunar.day
-                # 处理闰月: 闰月按当月算
-                if hasattr(lunar, "is_leap") and lunar.is_leap:
-                    lunar_month = lunar.month  # 闰月仍按当月数
-            except Exception:
-                lunar_month = month
-                lunar_day = day
-
-        # 三步数算
+        # ---- 三步数算（共用） ----
         # 第一步: 从大安(1)起，顺数月份数 → 月宫(起因)
         month_gong_idx = _count_gong(1, lunar_month)
         # 第二步: 从月宫起，顺数日数 → 日宫(过程)
@@ -264,7 +287,8 @@ class XiaoliurenEngine(DivinationEngine):
         trend = self._analyze_trend(month_info, day_info, time_info)
 
         raw = {
-            "input_calendar": cal_type,
+            "input_calendar": input_calendar,
+            "method": method,
             "solar_str": solar_str,
             "lunar_month": lunar_month,
             "lunar_day": lunar_day,
@@ -363,8 +387,7 @@ class XiaoliurenEngine(DivinationEngine):
 
         # ---- professional 排盘文本 ----
         prof: _List[str] = []
-        if d.get("solar_str"):
-            prof.append(f"【公历】{d['solar_str']}")
+        prof.append(f"【起卦】{d.get('input_calendar','')}  {d.get('solar_str','')}")
         prof.append(f"【农历】{d['lunar_month']}月{d['lunar_day']}日  {d['shichen_str']}")
         prof.append(f"【问事】{qt or '未指定'}")
         prof.append("")
@@ -525,8 +548,10 @@ class XiaoliurenEngine(DivinationEngine):
 
         # 1. 基本信息
         items = []
-        if d.get("solar_str"):
+        if d.get("input_calendar") == "公历" and d.get("solar_str"):
             items.append(f"公历: {d['solar_str']}")
+        elif d.get("solar_str"):
+            items.append(d["solar_str"])
         items.append(f"农历: {d.get('lunar_month','')}月{d.get('lunar_day','')}日")
         items.append(f"时辰: {d.get('shichen_str','')}")
         if d.get("question_type"):

@@ -42,23 +42,23 @@ import {
 
 const PURPLE = '#6B3FA0';
 const PURPLE2 = '#9B6FD0';
-const GOLD = '#C8983A';
+const GOLD = '#E8C170';
 const DANGER = '#C94040';
 const SUCCESS = '#2EAA6F';
 
 const card: CSSProperties = {
   background: '#fff', borderRadius: 14, padding: 20,
-  boxShadow: '0 2px 12px rgba(0,0,0,0.06)', border: '1px solid #ece9f3',
+  boxShadow: '0 2px 12px rgba(107,63,160,0.08)', border: '1px solid #E8E6EE',
 };
 const btn: CSSProperties = {
   padding: '7px 16px', borderRadius: 8, border: 'none', cursor: 'pointer',
   background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`, color: '#fff', fontWeight: 600, fontSize: 13,
 };
 const input: CSSProperties = {
-  padding: '8px 12px', borderRadius: 8, border: '1px solid #ddd6ea', fontSize: 13, outline: 'none', width: '100%',
+  padding: '8px 12px', borderRadius: 8, border: '1px solid #E8E6EE', fontSize: 13, outline: 'none', width: '100%',
 };
-const th: CSSProperties = { textAlign: 'left', padding: '8px 10px', fontSize: 12, color: '#777', fontWeight: 700 };
-const td: CSSProperties = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid #f2eff8' };
+const th: CSSProperties = { textAlign: 'left', padding: '8px 10px', fontSize: 12, color: '#6B6B7A', fontWeight: 700 };
+const td: CSSProperties = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid #F0F0F4' };
 
 function AdminApp() {
   const [user, setUser] = useState<UserState | null>(null);
@@ -77,7 +77,7 @@ function AdminApp() {
   }, []);
 
   if (!ready) {
-    return <div style={{ textAlign: 'center', padding: 80, color: '#888' }}>加载中…</div>;
+    return <div style={{ textAlign: 'center', padding: 80, color: '#9E9EAD' }}>加载中…</div>;
   }
   if (!user) {
     return <LoginScreen onLogin={setUser} />;
@@ -122,7 +122,7 @@ function LoginScreen({ onLogin }: { onLogin: (u: UserState) => void }) {
         <div style={{ textAlign: 'center', marginBottom: 18 }}>
           <div style={{ fontSize: 40 }}>🛡️</div>
           <div style={{ fontSize: 18, fontWeight: 800, color: PURPLE }}>周易综合术数平台 · 管理后台</div>
-          <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>请使用管理员账号登录</div>
+          <div style={{ fontSize: 12, color: '#9E9EAD', marginTop: 4 }}>请使用管理员账号登录</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <input style={input} placeholder="账号" value={username} onChange={(e) => setUsername(e.target.value)} />
@@ -161,8 +161,8 @@ function Console({ user, onLogout }: { user: UserState; onLogout: () => void }) 
         {tabs.map((t) => (
           <div key={t.key} onClick={() => setTab(t.key)} style={{
             padding: '8px 18px', borderRadius: 18, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-            background: tab === t.key ? PURPLE : '#fff', color: tab === t.key ? '#fff' : '#555',
-            boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+            background: tab === t.key ? PURPLE : '#fff', color: tab === t.key ? '#fff' : '#6B6B7A',
+            boxShadow: '0 1px 4px rgba(107,63,160,0.08)',
           }}>{t.label}</div>
         ))}
       </div>
@@ -191,12 +191,12 @@ function Overview() {
       <div style={card}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 8 }}>👥 用户统计</div>
         <div style={{ fontSize: 28, fontWeight: 800, color: PURPLE }}>{users?.total_users ?? '—'}</div>
-        <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+        <div style={{ fontSize: 12, color: '#9E9EAD', marginTop: 4 }}>
           今日新增 {users?.today_new_users ?? 0} · 近30天活跃 {users?.active_users_30d ?? 0}
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
           {Object.entries(users?.level_distribution || {}).map(([lv, n]) => (
-            <span key={lv} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 10, background: 'rgba(200,152,58,0.12)', color: '#8a6a20' }}>
+            <span key={lv} style={{ fontSize: 11, padding: '2px 8px', borderRadius: 10, background: 'rgba(232,193,112,0.15)', color: '#8a6a20' }}>
               {PERM_LABELS[lv as keyof typeof PERM_LABELS] || lv} {n}
             </span>
           ))}
@@ -205,7 +205,7 @@ function Overview() {
       <div style={card}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 8 }}>💳 付费转化</div>
         <div style={{ fontSize: 28, fontWeight: 800, color: PURPLE }}>¥{(pay?.total_revenue ?? 0).toLocaleString()}</div>
-        <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>
+        <div style={{ fontSize: 12, color: '#9E9EAD', marginTop: 4 }}>
           付费用户 {pay?.paid_users ?? 0} / {pay?.total_users ?? 0} · 转化率 {(pay?.conversion_rate ?? 0).toFixed(1)}%
         </div>
       </div>
@@ -213,11 +213,11 @@ function Overview() {
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 8 }}>🔮 引擎使用排行</div>
         {engines && Object.keys(engines).length > 0 ? (
           Object.entries(engines).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([e, c], i) => (
-            <div key={e} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '4px 0', borderBottom: '1px solid #f4f1fa' }}>
-              <span>{i + 1}. {e}</span><span style={{ color: '#999' }}>{c} 次</span>
+            <div key={e} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '4px 0', borderBottom: '1px solid #F0F0F4' }}>
+              <span>{i + 1}. {e}</span><span style={{ color: '#9E9EAD' }}>{c} 次</span>
             </div>
           ))
-        ) : <div style={{ fontSize: 12, color: '#999' }}>暂无排盘记录</div>}
+        ) : <div style={{ fontSize: 12, color: '#9E9EAD' }}>暂无排盘记录</div>}
       </div>
     </div>
   );
@@ -238,7 +238,7 @@ function Pricing() {
   return (
     <div style={card}>
       <div style={{ fontSize: 15, fontWeight: 800, marginBottom: 6 }}>💰 课程定价管理</div>
-      <div style={{ fontSize: 12, color: '#999', marginBottom: 12 }}>修改后前台课堂价格与购买权限实时生效。</div>
+      <div style={{ fontSize: 12, color: '#9E9EAD', marginBottom: 12 }}>修改后前台课堂价格与购买权限实时生效。</div>
       {msg && <div style={{ fontSize: 13, marginBottom: 10, color: msg.startsWith('✓') ? SUCCESS : DANGER }}>{msg}</div>}
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -250,7 +250,7 @@ function Pricing() {
               <tr key={it.engine_id}>
                 <td style={td}>{it.name}</td>
                 <td style={td}>
-                  <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 10, background: it.is_free ? 'rgba(46,170,111,0.1)' : 'rgba(200,152,58,0.12)', color: it.is_free ? SUCCESS : '#8a6a20' }}>
+                  <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 10, background: it.is_free ? 'rgba(46,170,111,0.12)' : 'rgba(232,193,112,0.15)', color: it.is_free ? SUCCESS : '#8a6a20' }}>
                     {it.is_free ? '免费' : '付费'}
                   </span>
                 </td>
@@ -285,7 +285,7 @@ function Content() {
         {[['ann', '📢 广场公告'], ['famous', '🏛️ 名人库'], ['topic', '💬 广场话题']].map(([k, label]) => (
           <div key={k} onClick={() => setSub(k as typeof sub)} style={{
             padding: '7px 16px', borderRadius: 16, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-            background: sub === k ? PURPLE : '#fff', color: sub === k ? '#fff' : '#555',
+            background: sub === k ? PURPLE : '#fff', color: sub === k ? '#fff' : '#6B6B7A',
           }}>{label}</div>
         ))}
       </div>
@@ -339,7 +339,7 @@ function Announcements() {
               <td style={td}>{a.priority}</td>
               <td style={td}>{a.is_active ? '✅' : '⛔'}</td>
               <td style={td}>
-                <button style={{ ...btn, background: '#f3edfb', color: PURPLE }} onClick={() => { setEditId(a.id); setForm({ ...a }); }}>编辑</button>
+                <button style={{ ...btn, background: '#F5F0FB', color: PURPLE }} onClick={() => { setEditId(a.id); setForm({ ...a }); }}>编辑</button>
                 <button style={{ ...btn, background: '#fdecec', color: DANGER, marginLeft: 6 }} onClick={async () => { if (confirm('确认删除？')) { await apiDeleteAnnouncement(a.id); load(); } }}>删除</button>
               </td>
             </tr>
@@ -388,7 +388,7 @@ function FamousManage() {
               <td style={td}>{f.id}</td><td style={td}>{f.name}</td><td style={td}>{f.gender}</td>
               <td style={td}>{f.birth_date}</td><td style={td}>{f.birth_place}</td><td style={td}>{f.school}</td>
               <td style={td}>
-                <button style={{ ...btn, background: '#f3edfb', color: PURPLE }} onClick={() => { setEditId(f.id!); setForm({ ...f }); }}>编辑</button>
+                <button style={{ ...btn, background: '#F5F0FB', color: PURPLE }} onClick={() => { setEditId(f.id!); setForm({ ...f }); }}>编辑</button>
                 <button style={{ ...btn, background: '#fdecec', color: DANGER, marginLeft: 6 }} onClick={async () => { if (confirm('确认删除？')) { await apiDeleteFamous(f.id!); load(); } }}>删除</button>
               </td>
             </tr>
@@ -550,12 +550,12 @@ function CoursesManage() {
   return (
     <div style={card}>
       <div style={{ fontSize: 15, fontWeight: 800, marginBottom: 6 }}>🎓 课程管理（视频课 / 音频课 / 电子书）</div>
-      <div style={{ fontSize: 12, color: '#999', marginBottom: 12 }}>
+      <div style={{ fontSize: 12, color: '#9E9EAD', marginBottom: 12 }}>
         视频课 = 视频 + 音频 + 文字 + 图片 · 音频课 = 音频 + 文字 + 图片 · 电子书 = 文字 + 图片（可按需自由组合）
       </div>
       {msg && <div style={{ fontSize: 13, marginBottom: 10, color: msg.startsWith('✓') ? SUCCESS : DANGER }}>{msg}</div>}
 
-      <div style={{ background: '#faf9fd', borderRadius: 12, padding: 14, marginBottom: 14 }}>
+      <div style={{ background: '#F5F0FB', borderRadius: 12, padding: 14, marginBottom: 14 }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
           <input style={input} placeholder="课程标题" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           <select style={input} value={form.course_type} onChange={(e) => setForm({ ...form, course_type: e.target.value as MediaCourse['course_type'], parts: [] })}>
@@ -565,7 +565,7 @@ function CoursesManage() {
             <option value="ebook">电子书</option>
           </select>
           <input style={input} type="number" min={0} step={0.01} placeholder="默认 0 元（免费）" value={form.price || ''} onChange={(e) => setForm({ ...form, price: e.target.value === '' ? 0 : Number(e.target.value) })} />
-          <label style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center', color: '#555' }}>
+          <label style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center', color: '#6B6B7A' }}>
             <input type="checkbox" checked={!!form.is_free} onChange={(e) => setForm({ ...form, is_free: e.target.checked ? 1 : 0 })} /> 免费
           </label>
           <input style={{ ...input, gridColumn: '1 / -1' }} placeholder="课程简介" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
@@ -573,9 +573,9 @@ function CoursesManage() {
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '10px 0' }}>
           {(typeParts[form.course_type] || []).map((t) => (
-            <button key={t.kind} style={{ ...btn, background: '#f3edfb', color: PURPLE }} onClick={() => addPart(t.kind)}>{t.label}</button>
+            <button key={t.kind} style={{ ...btn, background: '#F5F0FB', color: PURPLE }} onClick={() => addPart(t.kind)}>{t.label}</button>
           ))}
-          <label style={{ ...btn, background: '#f3edfb', color: PURPLE, display: 'inline-block', cursor: 'pointer' }}>
+          <label style={{ ...btn, background: '#F5F0FB', color: PURPLE, display: 'inline-block', cursor: 'pointer' }}>
             {uploading === 'cover' ? '上传中…' : '🖼 上传封面（可选）'}
             <input type="file" style={{ display: 'none' }} onChange={(e) => uploadCover(e.target.files?.[0])} />
           </label>
@@ -588,7 +588,7 @@ function CoursesManage() {
               <textarea rows={3} style={{ ...input, flex: 1 }} placeholder="文字内容" value={p.content || ''} onChange={(e) => updatePart(idx, { content: e.target.value })} />
             ) : (
               <>
-                <span style={{ flex: 1, fontSize: 12, color: '#888', wordBreak: 'break-all' }}>{p.url || '未上传'}</span>
+                <span style={{ flex: 1, fontSize: 12, color: '#9E9EAD', wordBreak: 'break-all' }}>{p.url || '未上传'}</span>
                 <label style={{ ...btn, display: 'inline-block' }}>
                   {uploading === `part:${idx}` ? '上传中…' : '上传文件'}
                   <input
@@ -606,13 +606,13 @@ function CoursesManage() {
 
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }}>
           {form.cover_url && (
-            <div style={{ fontSize: 12, color: '#888' }}>
+            <div style={{ fontSize: 12, color: '#9E9EAD' }}>
               封面：{coverMeta ? `${coverMeta.name}（${(coverMeta.size / 1024).toFixed(1)} KB）` : '已上传'}
             </div>
           )}
           <button style={btn} onClick={submit}>{editId ? '保存修改' : '保存课程'}</button>
           <button
-            style={{ ...btn, background: '#fff', color: PURPLE, border: '1px solid #ddd6ea' }}
+            style={{ ...btn, background: '#fff', color: PURPLE, border: '1px solid #E8E6EE' }}
             onClick={() => setPreviewOpen(true)}
           >👁 预览前端页面</button>
         </div>
@@ -629,7 +629,7 @@ function CoursesManage() {
               <td style={td}>{c.is_free ? '免费' : `¥${c.price}`}</td>
               <td style={td}>{c.is_active ? '✅ 上架' : '⛔ 下架'}</td>
               <td style={td}>
-                <button style={{ ...btn, background: '#f3edfb', color: PURPLE }} onClick={() => { setEditId(c.id!); setCoverMeta(null); setForm({ ...c, parts: c.parts || [] }); }}>编辑</button>
+                <button style={{ ...btn, background: '#F5F0FB', color: PURPLE }} onClick={() => { setEditId(c.id!); setCoverMeta(null); setForm({ ...c, parts: c.parts || [] }); }}>编辑</button>
                 <button style={{ ...btn, background: '#fdecec', color: DANGER, marginLeft: 6 }} onClick={async () => { if (confirm('确认删除？')) { await apiDeleteCourse(c.id!); load(); } }}>删除</button>
               </td>
             </tr>
@@ -656,7 +656,7 @@ function CoursePreview({ course, onClose }: { course: MediaCourse; onClose: () =
         onClick={(e) => e.stopPropagation()}
         style={{
           width: 'min(500px, 94vw)', height: '100%', background: '#f5f5f7',
-          overflowY: 'auto', boxShadow: '-8px 0 24px rgba(0,0,0,0.18)',
+          overflowY: 'auto', boxShadow: '-8px 0 24px rgba(107,63,160,0.18)',
         }}
       >
         <div style={{
@@ -668,7 +668,7 @@ function CoursePreview({ course, onClose }: { course: MediaCourse; onClose: () =
           <button onClick={onClose} style={{ width: 28, height: 28, borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.18)', color: '#fff', cursor: 'pointer' }}>✕</button>
         </div>
         <div style={{ padding: 16 }}>
-          <div style={{ background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+          <div style={{ background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 2px 12px rgba(107,63,160,0.08)' }}>
             {course.cover_url && (isImage(course.cover_url) ? (
               <img src={course.cover_url} alt="" style={{ width: '100%', display: 'block', maxHeight: 220, objectFit: 'cover' }} />
             ) : (
@@ -682,17 +682,17 @@ function CoursePreview({ course, onClose }: { course: MediaCourse; onClose: () =
                 {p.kind === 'audio' && <div style={{ padding: 10 }}><audio controls preload="metadata" src={p.url} style={{ width: '100%' }} /></div>}
                 {p.kind === 'image' && <img src={p.url} alt="" style={{ width: '100%', display: 'block' }} />}
                 {p.kind === 'html' && <iframe src={p.url} title={course.title} style={{ width: '100%', height: 520, border: 'none', display: 'block', background: '#fff' }} />}
-                {p.kind === 'text' && <div style={{ padding: '12px 16px', fontSize: 14, lineHeight: 1.8, color: '#333', whiteSpace: 'pre-wrap' }}>{p.content}</div>}
+                {p.kind === 'text' && <div style={{ padding: '12px 16px', fontSize: 14, lineHeight: 1.8, color: '#1A1A2E', whiteSpace: 'pre-wrap' }}>{p.content}</div>}
               </div>
             ))}
             <div style={{ padding: '14px 16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ fontSize: 16, fontWeight: 800, flex: 1 }}>{course.title}</div>
-                <span style={{ fontSize: 12, padding: '3px 10px', borderRadius: 999, background: course.is_free ? 'rgba(46,170,111,0.12)' : 'rgba(200,152,58,0.15)', color: course.is_free ? SUCCESS : '#8a6a20' }}>
+                <span style={{ fontSize: 12, padding: '3px 10px', borderRadius: 999, background: course.is_free ? 'rgba(46,170,111,0.12)' : 'rgba(232,193,112,0.15)', color: course.is_free ? SUCCESS : '#8a6a20' }}>
                   {course.is_free ? '免费' : `¥${course.price}`}
                 </span>
               </div>
-              {course.description && <div style={{ fontSize: 13, color: '#777', lineHeight: 1.7, marginTop: 8 }}>{course.description}</div>}
+              {course.description && <div style={{ fontSize: 13, color: '#6B6B7A', lineHeight: 1.7, marginTop: 8 }}>{course.description}</div>}
               {htmlPart && (
                 <a href={htmlPart.url} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 10, padding: '8px 16px', borderRadius: 999, background: `linear-gradient(135deg, ${PURPLE}, ${PURPLE2})`, color: '#fff', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
                   ↗ 全屏打开
@@ -743,7 +743,7 @@ function Users({ currentUserId }: { currentUserId: number }) {
                     value={u.permission_level}
                     disabled={u.id === currentUserId}
                     onChange={(e) => changeRole(u, e.target.value)}
-                    style={{ padding: '5px 8px', borderRadius: 6, border: '1px solid #ddd6ea', fontSize: 12 }}
+                    style={{ padding: '5px 8px', borderRadius: 6, border: '1px solid #E8E6EE', fontSize: 12 }}
                   >
                     {['free', 'paid', 'master', 'admin', 'super_admin'].map((lv) => (
                       <option key={lv} value={lv}>{PERM_LABELS[lv as keyof typeof PERM_LABELS]}</option>
@@ -755,11 +755,11 @@ function Users({ currentUserId }: { currentUserId: number }) {
           </tbody>
         </table>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 12, color: '#888' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 12, color: '#9E9EAD' }}>
         <span>共 {total} 位用户 · 第 {page + 1} 页</span>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button style={{ ...btn, background: '#eee', color: '#555' }} disabled={page === 0} onClick={() => { setPage(page - 1); load(page - 1); }}>上一页</button>
-          <button style={{ ...btn, background: '#eee', color: '#555' }} disabled={(page + 1) * 20 >= total} onClick={() => { setPage(page + 1); load(page + 1); }}>下一页</button>
+          <button style={{ ...btn, background: '#F0F0F4', color: '#6B6B7A' }} disabled={page === 0} onClick={() => { setPage(page - 1); load(page - 1); }}>上一页</button>
+          <button style={{ ...btn, background: '#F0F0F4', color: '#6B6B7A' }} disabled={(page + 1) * 20 >= total} onClick={() => { setPage(page + 1); load(page + 1); }}>下一页</button>
         </div>
       </div>
     </div>

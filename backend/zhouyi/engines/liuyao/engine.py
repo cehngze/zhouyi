@@ -227,15 +227,81 @@ class LiuyaoEngine(DivinationEngine):
                   permission_level: str = "free",
                   question_type: str = "") -> Report:
         content = analysis.professional
+        data = analysis.details
         if permission_level in ("paid", "master", "admin", "super_admin"):
-            content += "\n\n【通俗解读】\n（六爻通俗解读待实现）"
+            content += "\n\n【通俗解读】\n" + self._popular_interpret(data)
         if permission_level in ("master", "admin", "super_admin"):
-            content += "\n\n【教学解析】\n（六爻教学解析待实现）"
+            content += "\n\n【教学解析】\n" + self._educational_interpret(data)
         return Report(
             engine_id=self.id,
             title=f"六爻预测 — {analysis.details.get('ben_gua', '')}",
             content=content, sections=[], permission_level=permission_level,
         )
+
+    # ===== 解读层（规则化生成，不接 LLM） =====
+
+    def _popular_interpret(self, data: dict) -> str:
+        """付费层通俗解读：基于实测排盘数据，给出结构化、口语化的参考论断。"""
+        ben_gua = data.get("ben_gua", "")
+        bian_gua = data.get("bian_gua", "") or "无"
+        dong = data.get("dong_yao", []) or []
+        shi = data.get("shi_yao", 0)
+        ying = data.get("ying_yao", 0)
+        liuqin = data.get("liuqin", []) or []
+        liushen = data.get("liushen", []) or []
+        q_type = data.get("question_type", "") or "未指定"
+
+        yongshen = self._select_yongshen(q_type, liuqin)
+        ys_pos = [item["yao_index"] for item in liuqin if item.get("liuqin") == yongshen]
+        if ys_pos:
+            ys_desc = f"用神「{yongshen}」在本卦中出现 {len(ys_pos)} 处，落于第 {', '.join(str(p + 1) for p in ys_pos)} 爻"
+            shen_at = [liushen[p] for p in ys_pos if p < len(liushen)]
+            if shen_at:
+                ys_desc += f"，临「{'/'.join(shen_at)}」"
+        else:
+            ys_desc = f"用神「{yongshen}」未直接上卦（可查伏神），需结合变卦与世应综合判断"
+
+        dong_desc = "、".join(str(i + 1) for i in dong) if dong else "无"
+
+        lines = [
+            f"您本次占得「{ben_gua}」卦，所问之事（{q_type}）以「{yongshen or '用神待定'}」为核心用神。",
+            f"世爻代表您自己，落于第 {shi + 1} 爻；应爻代表对方或外部环境，落于第 {ying + 1} 爻。",
+            f"动爻在第 {dong_desc} 爻，由此化出变卦「{bian_gua}」，说明事情正在或即将发生转变。",
+            ys_desc + "。",
+            "六神（青龙、朱雀多主吉；白虎、玄武、螣蛇、勾陈主迟滞或隐忧）叠加在动爻与用神之上，可进一步判断吉凶趋势。",
+            "整体以「用神旺衰、世应生克、动变走向」三者合参方得定论，以下排盘仅供直观参考。",
+        ]
+        return "\n".join(lines)
+
+    def _educational_interpret(self, data: dict) -> str:
+        """命理师层教学解析：讲清推算方法，并结合本次实算数据演示。"""
+        ben_gua = data.get("ben_gua", "")
+        bian_gua = data.get("bian_gua", "") or "无"
+        dong = data.get("dong_yao", []) or []
+        najia = data.get("najia", []) or []
+        shi = data.get("shi_yao", 0)
+        ying = data.get("ying_yao", 0)
+        liuqin = data.get("liuqin", []) or []
+        liushen = data.get("liushen", []) or []
+        day_gan = data.get("day_gan", "甲")
+        q_type = data.get("question_type", "") or "未指定"
+
+        najia_str = "；".join(
+            f"第{i + 1}爻 {n.get('gan', '')}{n.get('zhi', '')}" for i, n in enumerate(najia)
+        ) if najia else "（未装卦）"
+        liuqin_str = "，".join(item.get("liuqin", "") for item in liuqin)
+        yongshen = self._select_yongshen(q_type, liuqin)
+        dong_desc = "、".join(str(i + 1) for i in dong) if dong else "无"
+
+        lines = [
+            "一、纳甲装卦：为六爻配上天干地支，是六爻区别于《周易》卦辞占的核心。各爻干支如下——" + najia_str + "。",
+            f"二、定世应：本卦「{ben_gua}」世爻在第 {shi + 1} 爻，应爻在第 {ying + 1} 爻（世为我、应为彼/环境）。",
+            f"三、排六亲：以占问日干「{day_gan}」为我，各爻地支五行与日干论生克——生我者父母、同我者兄弟、我生者子孙、我克者妻财、克我者官鬼。本卦六亲自初爻至上为：{liuqin_str}。",
+            f"四、用神选取：问「{q_type}」取「{yongshen or '需据具体事类定'}」为用神。",
+            f"五、六神参断：自初爻起六神依次为——{'、'.join(liushen)}（青龙、朱雀多主吉；白虎、玄武、螣蛇、勾陈主迟滞或隐忧）。",
+            f"六、动变断法：动爻在第 {dong_desc} 爻，动则变，变卦即事态转化之象；观用神在动变中的进退、世应之间的生克，可断吉凶趋势。",
+        ]
+        return "\n".join(lines)
 
     def render_chart(self, result: EngineResult) -> dict:
         return {"type": "liuyao_svg", "data": result.raw_data}

@@ -21,6 +21,7 @@
   --text-light: #9E9EAD;
   --border: #E8E6EE;
   --border-light: #F0F0F4;
+  --border-color: var(--border);
 
   /* -- Semantic -- */
   --danger: #C94040;

@@ -1,5 +1,5 @@
 /* ============================================================
-   天玑课堂 API — 课程/课时/学习进度
+   无心课堂 API — 课程/课时/学习进度
    ============================================================ */
 import apiClient from './client';
 
@@ -34,6 +34,7 @@ export interface Lesson {
   title: string;
   duration_min: number;
   content: string;
+  media_type?: string;        // 媒体类型：ebook / video / audio
   progress?: number;          // 0.0 ~ 1.0
   completed?: boolean;
   lesson_key?: string;        // "{course_id}:{lesson_index}"
@@ -70,6 +71,12 @@ export interface GlossaryItem {
   def: string;
 }
 
+/** 最近学习条目：在 LearningEngine 基础上附加访问信息 */
+export interface RecentEngine extends LearningEngine {
+  last_visited_at?: string;
+  visit_count?: number;
+}
+
 export interface CaseItem {
   engine_id: string;
   id: string;
@@ -83,6 +90,26 @@ export interface CaseItem {
 /** 列表全部术数体系（带学习进度） */
 export async function listEngines(params?: { section?: string }) {
   const r = await apiClient.get<{ engines: LearningEngine[]; total: number }>('/learning/engines', { params });
+  return r.data;
+}
+
+/** 最近学习：用户最近访问的术数体系（最多 limit 条） */
+export async function getRecentLearning(limit: number = 10) {
+  const r = await apiClient.get<{ engines: RecentEngine[]; total: number }>('/learning/recent', {
+    params: { limit },
+  });
+  return r.data;
+}
+
+/** 我的课程：用户所有产生过学习进度的体系（progress > 0） */
+export async function getMyEngines() {
+  const r = await apiClient.get<{ engines: LearningEngine[]; total: number }>('/learning/my-engines');
+  return r.data;
+}
+
+/** 记录访问某术数体系（用于最近学习） */
+export async function touchLearningActivity(data: { engine_id: string }) {
+  const r = await apiClient.post<{ message: string }>('/learning/activity', data);
   return r.data;
 }
 
