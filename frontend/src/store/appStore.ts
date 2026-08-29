@@ -195,18 +195,18 @@ interface AppState {
 }
 
 const FALLBACK_ENGINES: Engine[] = [
-  { id: 'zhouyi', name: '周易占卜', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: '☯' },
-  { id: 'bazi', name: '四柱八字', priority: 'P0', input_schema: { fields: [] }, section: 'mingli', icon: '🎂' },
-  { id: 'liuyao', name: '六爻预测', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: '🔮' },
-  { id: 'xiaoliuren', name: '小六壬', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: '🎲' },
-  { id: 'meihua', name: '梅花易数', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: '🌸' },
-  { id: 'ziwei', name: '紫微斗数', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: '⭐' },
-  { id: 'qimen', name: '奇门遁甲', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: '🧭' },
-  { id: 'number', name: '数字能量', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: '🔢' },
-  { id: 'name', name: '姓名解析', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: '📝' },
-  { id: 'daliuren', name: '大六壬', priority: 'P1', input_schema: { fields: [] }, section: 'yuce', icon: '🌊' },
-  { id: 'face_palm', name: '面相手相', priority: 'P2', input_schema: { fields: [] }, section: 'mingli', icon: '🖐' },
-  { id: 'fengshui', name: '风水预测', priority: 'P2', input_schema: { fields: [] }, section: 'fengshui', icon: '🏠' },
+  { id: 'zhouyi', name: '周易占卜', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: 'zhouyi' },
+  { id: 'bazi', name: '四柱八字', priority: 'P0', input_schema: { fields: [] }, section: 'mingli', icon: 'bazi' },
+  { id: 'liuyao', name: '六爻预测', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: 'liuyao' },
+  { id: 'xiaoliuren', name: '小六壬', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: 'xiaoliuren' },
+  { id: 'meihua', name: '梅花易数', priority: 'P0', input_schema: { fields: [] }, section: 'yuce', icon: 'meihua' },
+  { id: 'ziwei', name: '紫微斗数', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: 'ziwei' },
+  { id: 'qimen', name: '奇门遁甲', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: 'qimen' },
+  { id: 'number', name: '数字能量', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: 'number' },
+  { id: 'name', name: '姓名解析', priority: 'P1', input_schema: { fields: [] }, section: 'mingli', icon: 'name' },
+  { id: 'daliuren', name: '大六壬', priority: 'P1', input_schema: { fields: [] }, section: 'yuce', icon: 'daliuren' },
+  { id: 'face_palm', name: '面相手相', priority: 'P2', input_schema: { fields: [] }, section: 'mingli', icon: 'face_palm' },
+  { id: 'fengshui', name: '风水预测', priority: 'P2', input_schema: { fields: [] }, section: 'fengshui', icon: 'fengshui' },
 ];
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -237,7 +237,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         return {
           ...e,
           section,
-          icon: ENGINE_ICONS[e.id] || '🔮',
+          icon: ENGINE_ICONS[e.id] || 'compass',
         } as Engine;
       });
       set({ engines, enginesLoading: false });

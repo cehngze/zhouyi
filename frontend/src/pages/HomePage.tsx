@@ -7,6 +7,7 @@ import { useAppStore } from '@/store/appStore';
 import { fetchFamousProfiles, type Profile } from '@/api/profiles';
 import { fetchPublicCases, setRecordPublic, type DivinationRecord } from '@/api/records';
 import { useAuth } from '@/hooks/useAuth';
+import Icon from '@/components/common/Icon';
 import ProfileFormPanel from '@/components/common/ProfileFormPanel';
 
 const SUB_TABS = ['档案列表', '名人库', '云案例'] as const;
@@ -326,7 +327,7 @@ export default function HomePage() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 18 }}>{eng?.icon || '🔮'}</span>
+                      <Icon name={eng?.icon || 'compass'} size={18} color="var(--purple-primary)" />
                       <span style={{ fontSize: 14, fontWeight: 700, flex: 1 }}>
                         {c.question || '未命名案例'}
                       </span>
@@ -545,7 +546,7 @@ export default function HomePage() {
                           padding: '6px 8px', borderRadius: 6,
                           background: 'rgba(107,63,160,0.04)', fontSize: 12,
                         }}>
-                          <span style={{ flexShrink: 0 }}>{eng?.icon || '🔮'}</span>
+                          <span style={{ flexShrink: 0, color: 'var(--purple-primary)', display: 'flex' }}><Icon name={eng?.icon || 'compass'} size={15} /></span>
                           <span style={{ fontWeight: 600, color: 'var(--text)', flexShrink: 0 }}>
                             {eng?.name || r.engine_type}
                           </span>
@@ -571,27 +572,27 @@ export default function HomePage() {
           <div style={{ display: 'flex', margin: '16px 0', gap: 10 }}>
             <button onClick={() => setFormOpen({ mode: 'create' })} style={{
               flex: 1, padding: '10px 0', borderRadius: 10, fontSize: 13, fontWeight: 600,
-              cursor: 'pointer', border: 'none',
+              cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
               background: 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
               color: '#fff',
-            }}>添加</button>
+            }}><Icon name="plus" size={16} color="#fff" />添加</button>
             <button onClick={() => selectedProfileId
               ? setFormOpen({ mode: 'edit', data: selectedProfile })
               : alert('请先选择要修改的档案')} style={{
               flex: 1, padding: '10px 0', borderRadius: 10, fontSize: 13, fontWeight: 600,
-              cursor: 'pointer', border: 'none',
+              cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
               background: 'rgba(107,63,160,0.08)', color: 'var(--purple-primary)',
-            }}>修改</button>
+            }}><Icon name="edit" size={15} />修改</button>
             <button onClick={handleDelete} style={{
               flex: 1, padding: '10px 0', borderRadius: 10, fontSize: 13, fontWeight: 600,
-              cursor: 'pointer', border: 'none',
+              cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
               background: 'rgba(201,64,64,0.1)', color: 'var(--danger)',
-            }}>删除</button>
+            }}><Icon name="trash" size={15} />删除</button>
             <button onClick={handleCast} style={{
               flex: 1, padding: '10px 0', borderRadius: 10, fontSize: 13, fontWeight: 600,
-              cursor: 'pointer', border: 'none',
+              cursor: 'pointer', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
               background: 'var(--gold-light)', color: 'var(--gold-dark)',
-            }}>排盘</button>
+            }}><Icon name="compass" size={15} />排盘</button>
           </div>
         </>
       )}

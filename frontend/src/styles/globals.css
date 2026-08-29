@@ -14,6 +14,14 @@ html, body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1;
+}
+
+/* 数字等宽，提升日期/价格/统计的可读性与对齐感 */
+.tabular-nums, .num {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-num);
 }
 
 #root {

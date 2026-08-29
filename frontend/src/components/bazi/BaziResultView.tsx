@@ -16,12 +16,17 @@ const WX_ORDER = ['金', '木', '水', '火', '土'];
 const POS_LABEL: Record<string, string> = { year: '年柱', month: '月柱', day: '日柱', hour: '时柱' };
 const POS_ORDER = ['year', 'month', 'day', 'hour'];
 
+/* 安全转数组：后端可能返回字符串或数组（如 wangshuai.yong 可能是 '水' 或 ['水','木']） */
+const toArr = (x: any): string[] =>
+  Array.isArray(x) ? x : (x === null || x === undefined || x === '' ? [] : [String(x)]);
+
 type TabKey = 'info' | 'chart' | 'pro' | 'yun';
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'info', label: '基本信息' },
   { key: 'chart', label: '基本命盘' },
   { key: 'pro', label: '专业细盘' },
   { key: 'yun', label: '大运流盘' },
+  { key: 'life', label: '人生解读' },
 ];
 
 /* 通用卡片 */
@@ -317,7 +322,10 @@ export default function BaziResultView({ result }: { result: CastResult }) {
   const pattern: any = raw.pattern || {};
   const hechong: any = raw.he_chong || {};
   const birth: any = raw.birth_info || {};
-  const summary: any = chart.summary || raw.summary || {};
+  const summary: any =
+    chart.summary && Object.keys(chart.summary || {}).length
+      ? chart.summary
+      : (raw.summary || {});
   const liuqin: any[] = chart.liuqin || raw.liuqin || [];
   const extra: any = chart.extra_pillars || raw.extra_pillars || {};
   const tiaohuo: any = chart.tiaohuo || raw.tiaohuo || {};
@@ -346,7 +354,7 @@ export default function BaziResultView({ result }: { result: CastResult }) {
     }}>
       <div style={{ fontSize: 12, opacity: 0.85 }}>命局总断</div>
       <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.6, margin: '6px 0 12px' }}>
-        {summary?.overview || (
+        {summary?.结论 || summary?.overview || (
           pattern?.pattern_name
             ? `${pattern.pattern_name}格局，${wangshuai?.conclusion || '身弱'}，${pattern.reason?.slice(0, 40) || ''}`
             : '八字命盘已生成，详见下方专业分析'
@@ -436,8 +444,8 @@ export default function BaziResultView({ result }: { result: CastResult }) {
         </div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7 }}>
           <div>最旺：{wangshuai?.most || '—'}　最弱：{wangshuai?.least || '—'}</div>
-          {wangshuai?.yong && <div>喜用：{wangshuai.yong.join('、')}</div>}
-          {wangshuai?.ji && <div>忌仇：{wangshuai.ji.join('、')}</div>}
+          {toArr(wangshuai?.yong).length > 0 && <div>喜用：{toArr(wangshuai?.yong).join('、')}</div>}
+          {toArr(wangshuai?.ji).length > 0 && <div>忌仇：{toArr(wangshuai?.ji).join('、')}</div>}
         </div>
       </Card>
 
@@ -488,13 +496,13 @@ export default function BaziResultView({ result }: { result: CastResult }) {
       {/* 命局总断摘要 */}
       <Card title="命局总断">
         <div style={{ fontSize: 13, lineHeight: 1.8, color: 'var(--text)' }}>
-          {summary?.overview || (
+          {summary?.结论 || summary?.overview || (
             <>
               <div>【四柱】{pillars.year}{pillars.month}{pillars.day}{pillars.hour}</div>
               <div>【日主】{dayGan}{dayZhi}（{dayWx}）　【生肖】{animal}</div>
               <div>【格局】{pattern?.pattern_name || '—'} {pattern?.pattern_type ? `（${pattern.pattern_type}）` : ''}</div>
               <div>【旺衰】{wangshuai?.conclusion || '—'}（{wangshuai?.score || '?'}分）</div>
-              {wangshuai?.yong?.length > 0 && <div>【喜用】{wangshuai.yong.join('、')}　【忌仇】{wangshuai.ji?.join('、') || '—'}</div>}
+              {toArr(wangshuai?.yong).length > 0 && <div>【喜用】{toArr(wangshuai?.yong).join('、')}　【忌仇】{toArr(wangshuai?.ji).join('、') || '—'}</div>}
             </>
           )}
         </div>
@@ -542,7 +550,7 @@ export default function BaziResultView({ result }: { result: CastResult }) {
         </div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7 }}>
           <div>最旺：{wangshuai?.most || '—'}　最弱：{wangshuai?.least || '—'}</div>
-          {wangshuai?.yong?.length > 0 && <div>喜用：{wangshuai.yong.join('、')}　忌仇：{wangshuai.ji?.join('、') || '—'}</div>}
+          {toArr(wangshuai?.yong).length > 0 && <div>喜用：{toArr(wangshuai?.yong).join('、')}　忌仇：{toArr(wangshuai?.ji).join('、') || '—'}</div>}
         </div>
       </Card>
 
@@ -621,7 +629,7 @@ export default function BaziResultView({ result }: { result: CastResult }) {
         <Card title="大运">
           <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>
             {raw.dayun?.forward === true ? '顺排' : raw.dayun?.forward === false ? '逆排' : ''}
-            {raw.start_age ? ` · 约 ${raw.start_age} 岁起运` : ''}
+            {dayun[0]?.start_age != null ? ` · 约 ${dayun[0].start_age} 岁起运（精确到分钟）` : ''}
           </div>
           <YunTable rows={dayun} />
         </Card>
@@ -651,6 +659,41 @@ export default function BaziResultView({ result }: { result: CastResult }) {
     </div>
   );
 
+  /* ---------- 人生解读 Tab（性格/事业/财运/婚姻/健康） ---------- */
+  const LifeReadingTab = () => {
+    const items: { key: string; label: string }[] = [
+      { key: '结论', label: '命局总断' },
+      { key: '性格', label: '性格' },
+      { key: '事业', label: '事业' },
+      { key: '财运', label: '财运' },
+      { key: '婚姻', label: '婚姻' },
+      { key: '健康', label: '健康' },
+    ];
+    const hasData = items.some((it) => summary?.[it.key]);
+    if (!hasData) {
+      return (
+        <Card title="人生解读">
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', textAlign: 'center', padding: '20px 0' }}>
+            暂无人生解读数据
+          </div>
+        </Card>
+      );
+    }
+    return (
+      <div>
+        {items.map((it) => {
+          const txt = summary?.[it.key];
+          if (!txt) return null;
+          return (
+            <Card key={it.key} title={it.label}>
+              <div style={{ fontSize: 13, lineHeight: 1.9, color: 'var(--text)' }}>{txt}</div>
+            </Card>
+          );
+        })}
+      </div>
+    );
+  };
+
   /* ======== 渲染 ======== */
   return (
     <div>
@@ -660,6 +703,7 @@ export default function BaziResultView({ result }: { result: CastResult }) {
       {tab === 'chart' && <ChartTab />}
       {tab === 'pro' && <ProTab />}
       {tab === 'yun' && <YunTab />}
+      {tab === 'life' && <LifeReadingTab />}
     </div>
   );
 }

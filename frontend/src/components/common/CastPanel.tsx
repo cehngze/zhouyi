@@ -34,7 +34,7 @@ const LEVEL_STYLE: Record<string, { color: string; bg: string; icon: string }> =
    不在列表中的字段（如 method 自身）单独处理；question_type / day_ganzhi 始终展示。 */
 const METHOD_FIELD_MAP: Record<string, Record<string, string[]>> = {
   meihua: {
-    time:    ['year', 'month', 'day', 'hour'],
+    time:    ['year', 'month', 'day', 'hour', 'minute'],
     number:  ['num1', 'num2', 'num3'],
     baoshu:  ['num1', 'num2', 'num3'],
     fangwei: ['fangwei'],
@@ -44,20 +44,20 @@ const METHOD_FIELD_MAP: Record<string, Record<string, string[]>> = {
   },
   zhouyi: {
     coins:  ['coins_result'],
-    time:   ['year', 'month', 'day', 'hour'],
+    time:   ['year', 'month', 'day', 'hour', 'minute'],
     number: ['num1', 'num2'],
     manual: ['manual_yao', 'dong_yao'],
     random: [],
   },
   liuyao: {
     coins:  ['coins_result'],
-    time:   ['year', 'month', 'day', 'hour'],
+    time:   ['year', 'month', 'day', 'hour', 'minute'],
     number: ['num1', 'num2'],
     manual: ['manual_yao', 'dong_yao'],
     random: [],
   },
   xiaoliuren: {
-    time:   ['calendar_type', 'year', 'month', 'day', 'hour'],
+    time:   ['calendar_type', 'year', 'month', 'day', 'hour', 'minute'],
     number: ['num1', 'num2', 'num3'],
     random: [],
   },
@@ -65,7 +65,7 @@ const METHOD_FIELD_MAP: Record<string, Record<string, string[]>> = {
 
 /* 字段分组：把语义相关的字段合并为一个「专属输入块」 */
 const FIELD_GROUPS: { key: string; names: string[]; kind: 'datetime' | 'numbers' | 'coins' | 'yao' }[] = [
-  { key: 'datetime', names: ['year', 'month', 'day', 'hour'], kind: 'datetime' },
+  { key: 'datetime', names: ['year', 'month', 'day', 'hour', 'minute'], kind: 'datetime' },
   { key: 'numbers',  names: ['num1', 'num2', 'num3'],        kind: 'numbers' },
   { key: 'coins',    names: ['coins_result'],               kind: 'coins' },
   { key: 'yao',      names: ['manual_yao', 'dong_yao'],     kind: 'yao' },
@@ -80,7 +80,7 @@ const QUESTION_OPTS = ['运势', '财运', '婚姻', '事业', '健康', '学业
 
 /* 分组内的短标签 */
 const SHORT_LABEL: Record<string, string> = {
-  year: '年', month: '月', day: '日', hour: '时',
+  year: '年', month: '月', day: '日', hour: '时', minute: '分',
   num1: '数字一', num2: '数字二', num3: '数字三',
 };
 
@@ -175,8 +175,11 @@ function ScalarField({ f, value, onChange, inputData, onSiblingChange }: {
       <label style={labelStyle}>{f.label || f.description || f.name}{req}</label>
       <input
         type={f.type === 'int' ? 'number' : 'text'}
+        min={f.type === 'int' ? rangeOf(f.name).min : undefined}
+        max={f.type === 'int' ? rangeOf(f.name).max : undefined}
         value={String(value ?? f.default ?? '')}
-        onChange={(e) => onChange(f.type === 'int' ? Number(e.target.value) : e.target.value)}
+        onChange={(e) => onChange(f.type === 'int' ? clampInt(f.name, e.target.value) : e.target.value)}
+        onBlur={() => { if (f.type === 'int') clampToMinOnBlur(f.name, value, (v) => onChange(v)); }}
         placeholder={f.description || f.label || ''}
         style={FIELD_INPUT}
       />
@@ -198,17 +201,20 @@ function GroupBlock({ kind, members, fieldByName, inputData, updateField }: {
 
   if (kind === 'datetime' || kind === 'numbers') {
     const items = members.map((n) => fieldByName[n]).filter(Boolean);
-    const title = kind === 'datetime' ? '起卦时间（年 / 月 / 日 / 时）' : '起卦数字';
+    const title = kind === 'datetime' ? '起卦时间（年 / 月 / 日 / 时 / 分）' : '起卦数字';
     return (
       <div style={groupWrap}>
         <label style={titleStyle}>{title}</label>
         <div style={{ display: 'flex', gap: 10 }}>
-          {items.map((f) => (
+          {items.map((f) => {
+            const r = rangeOf(f.name);
+            return (
             <div style={{ flex: 1 }} key={f.name}>
               <div style={subLabel}>{SHORT_LABEL[f.name] || f.label}</div>
-              <input type="number" value={String(inputData[f.name] ?? '')} onChange={(e) => updateField(f.name, Number(e.target.value))} style={MINI_INPUT} placeholder={f.label} />
+              <input type="number" min={r.min} max={r.max} value={String(inputData[f.name] ?? '')} onChange={(e) => updateField(f.name, clampInt(f.name, e.target.value))} onBlur={() => clampToMinOnBlur(f.name, inputData[f.name], (v) => updateField(f.name, v))} style={MINI_INPUT} placeholder={f.label} />
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -280,7 +286,7 @@ function BaziForm({ fieldByName, inputData, updateField }: {
   const gender = fieldByName['gender'];
   const calVal = (inputData['calendar_type'] as string) || (cal?.default as string) || 'solar';
   const genVal = (inputData['gender'] as string) || 'male';
-  const timeFields = (['year', 'month', 'day', 'hour'] as const)
+  const timeFields = (['year', 'month', 'day', 'hour', 'minute'] as const)
     .map((n) => fieldByName[n])
     .filter(Boolean) as InputField[];
 
@@ -318,21 +324,27 @@ function BaziForm({ fieldByName, inputData, updateField }: {
           ))}
         </div>
         <label style={{ display: 'block', marginBottom: 6, fontSize: 13, color: 'var(--text)', fontWeight: 500 }}>
-          出生时间（年 / 月 / 日 / 时）<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
+          出生时间（年 / 月 / 日 / 时 / 分）<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
         </label>
         <div style={{ display: 'flex', gap: 10 }}>
-          {timeFields.map((f) => (
+          {timeFields.map((f) => {
+            const r = rangeOf(f.name);
+            return (
             <div style={{ flex: 1 }} key={f.name}>
               <div style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 3 }}>{SHORT_LABEL[f.name] || f.label}</div>
               <input
                 type="number"
+                min={r.min}
+                max={r.max}
                 value={String(inputData[f.name] ?? '')}
-                onChange={(e) => updateField(f.name, Number(e.target.value))}
+                onChange={(e) => updateField(f.name, clampInt(f.name, e.target.value))}
+                onBlur={() => clampToMinOnBlur(f.name, inputData[f.name], (v) => updateField(f.name, v))}
                 style={MINI_INPUT}
                 placeholder={f.label}
               />
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -354,7 +366,7 @@ function QimenForm({ fieldByName, inputData, updateField }: {
   const gender = fieldByName['gender'];
   const calVal = (inputData['calendar_type'] as string) || (cal?.default as string) || 'solar';
   const genVal = (inputData['gender'] as string) || (gender?.default as string) || 'male';
-  const timeFields = (['year', 'month', 'day', 'hour'] as const)
+  const timeFields = (['year', 'month', 'day', 'hour', 'minute'] as const)
     .map((n) => fieldByName[n])
     .filter(Boolean) as InputField[];
 
@@ -392,21 +404,27 @@ function QimenForm({ fieldByName, inputData, updateField }: {
           ))}
         </div>
         <label style={{ display: 'block', marginBottom: 6, fontSize: 13, color: 'var(--text)', fontWeight: 500 }}>
-          起局时间（年 / 月 / 日 / 时）<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
+          起局时间（年 / 月 / 日 / 时 / 分）<span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>
         </label>
         <div style={{ display: 'flex', gap: 10 }}>
-          {timeFields.map((f) => (
+          {timeFields.map((f) => {
+            const r = rangeOf(f.name);
+            return (
             <div style={{ flex: 1 }} key={f.name}>
               <div style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 3 }}>{SHORT_LABEL[f.name] || f.label}</div>
               <input
                 type="number"
+                min={r.min}
+                max={r.max}
                 value={String(inputData[f.name] ?? '')}
-                onChange={(e) => updateField(f.name, Number(e.target.value))}
+                onChange={(e) => updateField(f.name, clampInt(f.name, e.target.value))}
+                onBlur={() => clampToMinOnBlur(f.name, inputData[f.name], (v) => updateField(f.name, v))}
                 style={MINI_INPUT}
                 placeholder={f.label}
               />
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -536,16 +554,15 @@ function FacePalmForm({ fieldByName, inputData, updateField }: {
             width: '100%', height: 140, border: '1px dashed var(--border)', borderRadius: 12,
             cursor: 'pointer', color: 'var(--text-light)', fontSize: 13,
           }}>
-            📷 点击上传面相 / 手相照片
-            <input type="file" accept="image/*" onChange={onPick} style={{ display: 'none' }} />
-          </label>
+          📷 点击上传面相 / 手相照片
+          <input type="file" accept="image/*" onChange={onPick} style={{ display: 'none' }} />
+        </label>
         )}
       </div>
     </>
   );
 }
 
-/* 风水预测专属表单：仅上传图片，后台算法据图分析房屋方位 */
 function FengshuiForm({ fieldByName, inputData, updateField }: {
   fieldByName: Record<string, InputField>;
   inputData: Record<string, unknown>;
@@ -619,6 +636,110 @@ function ScoreRing({ score, color }: { score: number; color: string }) {
         style={{ transition: 'stroke-dashoffset 1s ease' }}
       />
     </svg>
+  );
+}
+
+/* —— 结果页美化 & 输入校验辅助 —— */
+/* 数字输入字段的合法范围（防止用户填负数 / 越界） */
+const INT_RANGE: Record<string, { min: number; max: number }> = {
+  year:   { min: 1900, max: new Date().getFullYear() },
+  month:  { min: 1,    max: 12 },
+  day:    { min: 1,    max: 31 },
+  hour:   { min: 0,    max: 23 },
+  minute: { min: 0,    max: 59 },
+};
+const DEFAULT_RANGE = { min: 0, max: 999999 };
+function rangeOf(name: string) {
+  return INT_RANGE[name] || DEFAULT_RANGE;
+}
+function clampInt(name: string, raw: string): number | string {
+  if (raw === '' || raw === null || raw === undefined) return '';
+  const { min, max } = rangeOf(name);
+  let n = Number(raw);
+  if (!Number.isFinite(n)) return '';
+  if (n < 0) return Math.max(min, 0); // 负数立即拦截，绝不显示
+  if (n > max) return max;            // 超出上限立即拦截
+  return n;                            // 允许 [0,max] 内自由输入；年份可暂低于下限，失焦时校正
+}
+
+/* 失焦时把低于下限的值校正为下限（如年份 88 → 1900，月份 0 → 1），保证最终无负数/越界 */
+function clampToMinOnBlur(name: string, currentVal: unknown, setVal: (v: number | string) => void) {
+  if (currentVal === '' || currentVal == null) return;
+  const n = typeof currentVal === 'number' ? currentVal : Number(currentVal);
+  if (!Number.isFinite(n)) return;
+  const { min } = rangeOf(name);
+  if (n < min) setVal(min);
+}
+
+/* 任意值 → 可读短文本（用于「排盘数据」卡片） */
+function formatValue(v: unknown): string {
+  if (v === null || v === undefined || v === '') return '—';
+  if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return String(v);
+  if (Array.isArray(v)) {
+    if (v.length === 0) return '—';
+    if (v.every((x) => typeof x !== 'object')) return v.join('、');
+    return `共 ${v.length} 项`;
+  }
+  if (typeof v === 'object') {
+    const parts = Object.entries(v as Record<string, unknown>).map(
+      ([k, val]) => `${k}: ${formatValue(val)}`
+    );
+    const s = parts.join('，');
+    return s.length > 60 ? s.slice(0, 60) + '…' : s;
+  }
+  return String(v);
+}
+
+/* 报告正文：按行渲染，标题/表格/正文分别处理，避免 ASCII 表错位 */
+const CONTENT_HEADING = /^【.+】|^[一二三四五六七八九十]+、|^#{1,4}\s/;
+const CONTENT_TABLE = /[─│┌┐└┘├┤┬┴┼]|^\s*\S+\s{2,}\S+/;
+function ReportBody({ content }: { content: string }) {
+  const lines = content.split('\n');
+  return (
+    <div style={{ fontSize: 13, lineHeight: 1.9, color: 'var(--text)' }}>
+      {lines.map((line, i) => {
+        const text = line.trimEnd();
+        if (text === '') return <div key={i} style={{ height: 8 }} />;
+        if (CONTENT_HEADING.test(text)) {
+          return (
+            <div key={i} style={{ fontSize: 14, fontWeight: 700, color: 'var(--purple-primary)', marginTop: 12, marginBottom: 4 }}>
+              {text}
+            </div>
+          );
+        }
+        if (CONTENT_TABLE.test(text) && !/[\u4e00-\u9fff]/.test(text)) {
+          return (
+            <div key={i} style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: 12, whiteSpace: 'pre', overflowX: 'auto', color: 'var(--text-muted)' }}>
+              {text}
+            </div>
+          );
+        }
+        return <div key={i} style={{ whiteSpace: 'pre-wrap' }}>{text}</div>;
+      })}
+    </div>
+  );
+}
+
+/* 「排盘数据」卡片：把后端 result 结构化数据渲染为网格（跳过元字段） */
+const RESULT_SKIP = new Set(['method', 'question_type', 'calc_path', 'cast_meta', 'input_calendar']);
+function ResultData({ result }: { result: Record<string, unknown> }) {
+  const entries = Object.entries(result).filter(([k]) => !RESULT_SKIP.has(k) && k !== 'composite');
+  if (entries.length === 0) return null;
+  return (
+    <div style={{ background: 'var(--card-bg)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '14px 16px', marginBottom: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+        <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>排盘数据</span>
+        <span style={{ fontSize: 11, color: 'var(--text-light)' }}>· 后端原始推算</span>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8 }}>
+        {entries.map(([k, v]) => (
+          <div key={k} style={{ background: 'var(--bg)', borderRadius: 10, padding: '8px 10px', border: '1px solid var(--border-light)' }}>
+            <div style={{ fontSize: 11, color: 'var(--text-light)', marginBottom: 2, wordBreak: 'break-all' }}>{k}</div>
+            <div style={{ fontSize: 13, color: 'var(--text)', fontWeight: 500, wordBreak: 'break-word' }}>{formatValue(v)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -734,6 +855,16 @@ export default function CastPanel() {
         ? (inputData.question_text as string)
         : (rawQt || '运势');
       const submitData: Record<string, unknown> = { ...inputData };
+      /* 提交前最终净化：所有整型字段钳到合法区间，杜绝负数/越界进入后端 */
+      for (const f of fields) {
+        if (f.type === 'int') {
+          const v = submitData[f.name];
+          if (typeof v === 'number' && Number.isFinite(v)) {
+            const r = rangeOf(f.name);
+            submitData[f.name] = Math.min(r.max, Math.max(r.min, Math.round(v)));
+          }
+        }
+      }
       if (rawQt === '其他' && inputData.question_text) {
         submitData.question_type = inputData.question_text;
         submitData.question_text = inputData.question_text;
@@ -950,8 +1081,9 @@ export default function CastPanel() {
             {/* 综合评分卡（仅当有 composite.score 时显示） */}
             {composite?.score != null && (
               <div style={{
-                background: 'var(--card-bg)', borderRadius: 'var(--radius-lg)',
+                background: 'linear-gradient(135deg, var(--card-bg), var(--purple-bg))', borderRadius: 'var(--radius-lg)',
                 boxShadow: 'var(--shadow)', padding: '18px 16px', marginBottom: 12,
+                border: '1px solid var(--border-light)',
                 display: 'flex', alignItems: 'center', gap: 16,
               }}>
                 {/* 环形进度 */}
@@ -1008,19 +1140,19 @@ export default function CastPanel() {
               </div>
             )}
 
-            {/* 报告正文（content，通常为 ASCII 表格/纯文本） */}
+            {/* 报告正文（content，标题/表格/正文分别渲染，避免 ASCII 表错位） */}
             {result.report.content && (
               <div style={{
                 background: 'var(--card-bg)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)',
-                padding: '12px 14px', marginBottom: 12,
+                padding: '14px 16px', marginBottom: 12,
               }}>
-                <div style={{
-                  whiteSpace: 'pre-wrap', lineHeight: 1.75, fontSize: 13,
-                  color: 'var(--text)', fontFamily: 'var(--font-serif)',
-                }}>
-                  {result.report.content}
-                </div>
+                <ReportBody content={result.report.content} />
               </div>
+            )}
+
+            {/* 排盘数据：后端 result 结构化数据（之前被丢弃，现渲染为卡片网格） */}
+            {result.result && typeof result.result === 'object' && (
+              <ResultData result={result.result as Record<string, unknown>} />
             )}
 
             {/* Sections 卡片列表（权限分层） */}

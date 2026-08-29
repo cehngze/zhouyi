@@ -882,6 +882,7 @@ class BaziEngine(DivinationEngine):
         month = int(data.get("month", 1))
         day = int(data.get("day", 1))
         hour = int(data.get("hour", 12))
+        minute = int(data.get("minute", 0))
         gender = data.get("gender", "male")
         qt = (data.get("question_type") or input_data.question_type or "").strip()
 
@@ -895,8 +896,8 @@ class BaziEngine(DivinationEngine):
                 pass
 
         # 1. 四柱 + 生肖
-        pillars = get_four_pillars(year, month, day, hour, 0)
-        dt_birth = datetime(year, month, day, hour, 0)
+        pillars = get_four_pillars(year, month, day, hour, minute)
+        dt_birth = datetime(year, month, day, hour, minute)
         animal = get_shengxiao(year, dt_birth)
 
         # 2. 日主
@@ -940,7 +941,7 @@ class BaziEngine(DivinationEngine):
 
         # 7. 起运 + 大运 + 流年
         dayun_data = _calc_start_age_and_dayun(
-            pillars, gender, year, month, day, hour, 0,
+            pillars, gender, year, month, day, hour, minute,
         )
 
         # 8. 纳音
@@ -984,7 +985,7 @@ class BaziEngine(DivinationEngine):
             lunar_str = ""
 
         birth_info = {
-            "solar": f"{year}年{month}月{day}日 {hour:02d}:00",
+            "solar": f"{year}年{month}月{day}日 {hour:02d}:{minute:02d}",
             "lunar": lunar_str,
             "term": term_name,
             "gender": "男" if gender == "male" else "女",
@@ -1561,8 +1562,8 @@ class BaziEngine(DivinationEngine):
         )
         reason_line = yd.get("reason", "")
         tiaohuo_line = f"调候用神：「{th.get('shen','—')}」——{th.get('reason','')}" if th.get("shen") else ""
-        content = "\n".join(x for x in [wuxing_line, lvl_line, reason_line, tiaohuo_line] if x)
-        sections.append({"title": "五行力量 · 用神喜忌", "content": content})
+        wuxing_section_content = "\n".join(x for x in [wuxing_line, lvl_line, reason_line, tiaohuo_line] if x)
+        sections.append({"title": "五行力量 · 用神喜忌", "content": wuxing_section_content})
 
         # 5. 格局
         pat = d.get("pattern", {})
@@ -1725,4 +1726,5 @@ class BaziEngine(DivinationEngine):
             "nayin": d.get("nayin", {}),
             "animal": d.get("animal", ""),
             "kong_wang": d.get("kong_wang", ()),
+            "summary": d.get("summary", {}),
         }

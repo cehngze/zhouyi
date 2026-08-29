@@ -98,22 +98,24 @@ SQLALCHEMY_MAX_OVERFLOW = int(os.getenv("SQLALCHEMY_MAX_OVERFLOW", "20"))
 SQLALCHEMY_POOL_RECYCLE = int(os.getenv("SQLALCHEMY_POOL_RECYCLE", "3600"))
 
 # 服务器配置
-HOST = os.getenv("HOST", "0.0.0.0")
+HOST = os.getenv("HOST", "127.0.0.1")
 PORT = int(os.getenv("PORT", 8000))
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 # JWT 配置
-# 生产环境必须通过环境变量 JWT_SECRET_KEY 提供强随机密钥；
-# 仅在 DEBUG 模式下回退到开发密钥（该密钥重启即变化，会使旧 token 失效）。
+# 生产环境建议通过环境变量 JWT_SECRET_KEY 提供固定强随机密钥；
+# 若未设置，则每次启动生成随机密钥（旧令牌立即失效），不使用任何硬编码常量。
+import secrets as _secrets
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 if not JWT_SECRET_KEY:
-    if DEBUG:
-        JWT_SECRET_KEY = "dev-only-insecure-secret-do-not-use-in-production"
-    else:
-        raise RuntimeError("缺少环境变量 JWT_SECRET_KEY，生产环境必须显式配置")
+    JWT_SECRET_KEY = _secrets.token_urlsafe(48)
+    print("[SECURITY] JWT_SECRET_KEY 未显式设置，已生成随机临时密钥（重启即失效，生产请通过环境变量固定）")
 JWT_ALGORITHM = "HS256"
-JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24小时
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 30  # 30 分钟（缩短时效，降低令牌泄露影响）
 JWT_REFRESH_TOKEN_EXPIRE_DAYS = 30
+
+# Swagger/OpenAPI 文档开关（生产默认关闭，避免 API 结构公开）
+DOCS_ENABLED = os.getenv("DOCS_ENABLED", "False").lower() == "true"
 
 # CORS 白名单（逗号分隔，带凭证时不允许通配符）
 CORS_ORIGINS = [

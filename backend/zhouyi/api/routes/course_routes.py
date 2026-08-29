@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from zhouyi.auth.models import User
 from zhouyi.api.routes.admin_routes import require_admin
 from zhouyi.features.courses import media_course_manager
+from zhouyi.config import UPLOAD_MAX_BYTES
 
 router = APIRouter(tags=["courses"])
 
@@ -35,7 +36,14 @@ async def upload_file(
     _: User = Depends(require_admin),
 ):
     """上传课程内容文件（video/audio/ebook/image）"""
-    content = await file.read()
+    max_bytes = UPLOAD_MAX_BYTES.get(kind, 20 * 1024 * 1024)
+    cl = file.headers.get("content-length")
+    if cl and int(cl) > max_bytes:
+        raise HTTPException(status_code=413, detail="文件超过大小限制")
+    # 限制读取上限，避免超大文件占满内存（DoS）
+    content = await file.read(max_bytes + 1)
+    if len(content) > max_bytes:
+        raise HTTPException(status_code=413, detail="文件超过大小限制")
     result = media_course_manager.save_upload(file.filename or "file", content, kind)
     if not result.get("success"):
         raise HTTPException(status_code=400, detail=result.get("message", "上传失败"))

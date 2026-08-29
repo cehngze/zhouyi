@@ -681,7 +681,7 @@ function CoursePreview({ course, onClose }: { course: MediaCourse; onClose: () =
                 {p.kind === 'video' && <video controls preload="metadata" src={p.url} style={{ width: '100%', maxHeight: 260, background: '#000', display: 'block' }} />}
                 {p.kind === 'audio' && <div style={{ padding: 10 }}><audio controls preload="metadata" src={p.url} style={{ width: '100%' }} /></div>}
                 {p.kind === 'image' && <img src={p.url} alt="" style={{ width: '100%', display: 'block' }} />}
-                {p.kind === 'html' && <iframe src={p.url} title={course.title} style={{ width: '100%', height: 520, border: 'none', display: 'block', background: '#fff' }} />}
+                {p.kind === 'html' && <iframe src={p.url} title={course.title} sandbox="allow-scripts" referrerPolicy="no-referrer" style={{ width: '100%', height: 520, border: 'none', display: 'block', background: '#fff' }} />}
                 {p.kind === 'text' && <div style={{ padding: '12px 16px', fontSize: 14, lineHeight: 1.8, color: '#1A1A2E', whiteSpace: 'pre-wrap' }}>{p.content}</div>}
               </div>
             ))}

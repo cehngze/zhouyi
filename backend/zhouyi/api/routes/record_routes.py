@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 from zhouyi.features.records import record_manager
-from zhouyi.auth.authentication import get_optional_user
+from zhouyi.auth.authentication import get_current_user, get_optional_user
 from zhouyi.auth.models import User
 
 router = APIRouter(tags=["records"])
@@ -82,12 +82,12 @@ def search_records(
 @router.post("/records")
 def save_record(
     request: SaveRecordRequest,
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """保存排盘记录"""
     if not request.engine_type:
         raise HTTPException(status_code=400, detail="引擎类型不能为空")
-    user_id = current_user.id if current_user else DEMO_USER_ID
+    user_id = current_user.id
     record_id = record_manager.save(
         user_id=user_id,
         engine_type=request.engine_type,
@@ -108,10 +108,10 @@ def save_record(
 @router.delete("/records/{record_id}")
 def delete_record(
     record_id: int,
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """删除排盘记录"""
-    user_id = current_user.id if current_user else DEMO_USER_ID
+    user_id = current_user.id
     success = record_manager.delete(record_id, user_id)
     if not success:
         raise HTTPException(status_code=404, detail="记录不存在或无权删除")

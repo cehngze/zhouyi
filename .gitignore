@@ -51,3 +51,14 @@ frontend/.vite/
 OCR/
 output/
 tmp/
+
+# 调试 / 测试残留（本地运行生成，含敏感令牌，勿上传）
+backend/login_resp.json
+backend/token.txt
+backend/bazi_admin.json
+backend/bazi_test.json
+backend/ziwei_walkthrough_demo.txt
+backend/zhouyi/engines/ziwei/ziwei_walkthrough.py
+
+# 前端构建备份
+frontend/dist_bak_*/

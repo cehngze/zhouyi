@@ -6,7 +6,7 @@
    - 数据来自 CastResult 的 chart（渲染专用）与 result（分析统计），
      综合论断复用 report.sections（后端已生成的排盘文本）。
    ============================================================ */
-import { useState } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import type { CastResult, ReportSection } from '@/types/engine';
 
 /* ---------- 煞星集合（用于着色，其余辅星作吉星处理） ---------- */
@@ -141,6 +141,41 @@ export default function ZiweiResultView({ result }: { result: CastResult }) {
   const zv = getGong(ziweiZhi);
   const tf = getGong(tianfuZhi);
 
+  /* 焦点宫：用于「三方四正」联动高亮，默认命宫 */
+  const [focusZhi, setFocusZhi] = useState<any>(mingGongZhi);
+  const focusGong: any = getGong(focusZhi);
+  const focusSfz: any = focusGong.sanfang_sizheng || {};
+  const focusZhiIdxSet: Set<number> = new Set(focusSfz.sizheng_zhi_idx || []);
+  const focusBenZhi: any = focusGong.zhi_idx;
+  const focusDuiZhi: any = focusSfz.sizheng_zhi_idx ? focusSfz.sizheng_zhi_idx[3] : undefined;
+  const roleOf = (zhiIdx: any): 'ben' | 'san' | 'dui' | '' => {
+    if (!focusZhiIdxSet.size) return '';
+    if (zhiIdx === focusBenZhi) return 'ben';
+    if (zhiIdx === focusDuiZhi) return 'dui';
+    return 'san';
+  };
+
+  /* 测量每宫中心坐标（提升到此层，进入总览 Tab 时测量一次，切换焦点不重测、不闪烁） */
+  const gridWrapRef = useRef<HTMLDivElement>(null);
+  const [centers, setCenters] = useState<Record<number, { x: number; y: number }>>({});
+  useLayoutEffect(() => {
+    const wrap = gridWrapRef.current;
+    if (!wrap) return;
+    const compute = () => {
+      const base = wrap.getBoundingClientRect();
+      const c: Record<number, { x: number; y: number }> = {};
+      wrap.querySelectorAll<HTMLElement>('[data-zhi-idx]').forEach((el) => {
+        const idx = Number(el.dataset.zhiIdx);
+        const r = el.getBoundingClientRect();
+        c[idx] = { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
+      });
+      setCenters(c);
+    };
+    compute();
+    window.addEventListener('resize', compute);
+    return () => window.removeEventListener('resize', compute);
+  }, [tab]);
+
   /* ---------- 顶部总断 ---------- */
   const ConclusionBanner = () => (
     <div style={{
@@ -159,22 +194,41 @@ export default function ZiweiResultView({ result }: { result: CastResult }) {
     </div>
   );
 
-  /* ---------- 宫格单元 ---------- */
+  /* ---------- 宫格单元（含三方四正高亮 + 紫微帝星） ---------- */
   const PalaceCell = ({ g }: { g: any }) => {
     const zhiIdx = g.zhi_idx;
     const dx = daXian.find((d: any) => String(d.zhi_idx) === String(zhiIdx));
+    const isZiwei = (g.zhuxing || []).includes('紫微');
+    const role = roleOf(zhiIdx);          // '' | 'ben' | 'san' | 'dui'
+    const inFocus = role !== '';
+
+    let border = '1px solid var(--border)';
+    let bg = 'var(--card-bg)';
+    let opacity = 1;
+    let boxShadow = 'none';
+    if (isZiwei) {                        // 紫微：金边帝星，始终突出
+      border = '2px solid var(--gold)';
+      bg = '#FBF6E9';
+    } else if (inFocus) {
+      if (role === 'ben') { border = '2px solid var(--purple-primary)'; bg = 'var(--purple-bg)'; boxShadow = '0 2px 10px rgba(107,63,160,0.18)'; }
+      else if (role === 'dui') { border = '2px solid var(--gold)'; bg = '#FBF6E9'; }
+      else { border = '1.5px dashed var(--purple-secondary)'; bg = '#F5F0FB'; }
+    } else {
+      opacity = 0.58;
+    }
+
     return (
-      <div style={{
+      <div onClick={() => setFocusZhi(zhiIdx)} data-zhi-idx={zhiIdx} style={{
         gridArea: ZHI_AREA[g.zhi] || 'auto',
-        background: g.is_ming ? 'var(--purple-bg)' : g.is_shen ? '#F5F0FB' : 'var(--card-bg)',
-        border: `1px solid ${g.is_ming ? 'var(--purple-primary)' : 'var(--border)'}`,
-        borderRadius: 10, padding: '7px 8px', minHeight: 92,
-        display: 'flex', flexDirection: 'column',
+        background: bg, border, borderRadius: 10, padding: '7px 8px', minHeight: 92,
+        display: 'flex', flexDirection: 'column', cursor: 'pointer',
+        opacity, boxShadow, transition: 'all .15s',
       }}>
-        {/* 宫名 + 地支 + 命/身标记 */}
+        {/* 宫名 + 地支 + 命/身/帝 标记 */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
           <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text)' }}>{g.gong_name}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+            {isZiwei && <span style={{ fontSize: 10, color: '#7A5A12', background: 'var(--gold)', borderRadius: 5, padding: '0 5px', fontWeight: 800 }}>帝</span>}
             {g.is_ming && <span style={{ fontSize: 10, color: '#fff', background: 'var(--purple-primary)', borderRadius: 5, padding: '0 5px', fontWeight: 700 }}>命</span>}
             {g.is_shen && <span style={{ fontSize: 10, color: 'var(--purple-secondary)', background: '#EDE3F7', borderRadius: 5, padding: '0 5px', fontWeight: 700 }}>身</span>}
             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{g.zhi}</span>
@@ -200,13 +254,49 @@ export default function ZiweiResultView({ result }: { result: CastResult }) {
   };
 
   /* ---------- Tab 1：命盘总览 ---------- */
-  const OverviewTab = () => (
+  const OverviewTab = () => {
+    /* 三方四正连线：三方=本宫+三合(三角虚线)，对宫=本宫+6(金色实线直径)
+       centers / gridWrapRef 由父组件测量并提升，避免切换焦点时连线闪烁 */
+    const sfzIdx: number[] = focusSfz.sizheng_zhi_idx || [];
+    const [bIdx, s1Idx, s2Idx, dIdx] = sfzIdx;
+    const lineEls: React.ReactNode[] = [];
+    if (bIdx !== undefined && centers[bIdx]) {
+      const b = centers[bIdx];
+      if (s1Idx !== undefined && s2Idx !== undefined && centers[s1Idx] && centers[s2Idx]) {
+        const s1 = centers[s1Idx], s2 = centers[s2Idx];
+        const tri: React.CSSProperties = { stroke: 'var(--purple-primary)', strokeWidth: 2, strokeDasharray: '6 4', fill: 'none' };
+        lineEls.push(<line key="t1" x1={b.x} y1={b.y} x2={s1.x} y2={s1.y} style={tri} />);
+        lineEls.push(<line key="t2" x1={s1.x} y1={s1.y} x2={s2.x} y2={s2.y} style={tri} />);
+        lineEls.push(<line key="t3" x1={s2.x} y1={s2.y} x2={b.x} y2={b.y} style={tri} />);
+      }
+      if (dIdx !== undefined && centers[dIdx]) {
+        const d = centers[dIdx];
+        lineEls.push(
+          <line key="d1" x1={b.x} y1={b.y} x2={d.x} y2={d.y}
+            style={{ stroke: 'var(--gold)', strokeWidth: 3, strokeLinecap: 'round' }} />
+        );
+      }
+      const dot = (idx: number | undefined, color: string, r = 4.5) => {
+        if (idx === undefined || !centers[idx]) return null;
+        return (
+          <circle key={`c${idx}`} cx={centers[idx]!.x} cy={centers[idx]!.y} r={r}
+            style={{ fill: color, stroke: '#fff', strokeWidth: 1.4 }} />
+        );
+      };
+      lineEls.push(dot(bIdx, 'var(--purple-primary)'));
+      lineEls.push(dot(s1Idx, '#9E7BC8'));
+      lineEls.push(dot(s2Idx, '#9E7BC8'));
+      lineEls.push(dot(dIdx, 'var(--gold)'));
+    }
+
+    return (
     <div>
+      <div ref={gridWrapRef} style={{ position: 'relative', maxWidth: 480, margin: '0 auto' }}>
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
         gridTemplateAreas: `"si wu wei shen" "chen info info you" "mao info info xu" "yin chou zi hai"`,
-        gap: 6, maxWidth: 480, margin: '0 auto',
+        gap: 6,
       }}>
         {Object.values(gongData).map((g: any, i: number) => <PalaceCell key={i} g={g} />)}
         {/* 中央信息卡 */}
@@ -214,6 +304,7 @@ export default function ZiweiResultView({ result }: { result: CastResult }) {
           gridArea: 'info', background: 'linear-gradient(160deg, #F5F0FB, #FBFAFE)',
           border: '1px solid var(--border)', borderRadius: 12, padding: '12px 14px',
           display: 'flex', flexDirection: 'column', justifyContent: 'center',
+          position: 'relative', zIndex: 4,
         }}>
           <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--purple-primary)', textAlign: 'center' }}>{name}</div>
           <div style={{ fontSize: 12, color: 'var(--text-muted)', textAlign: 'center', marginBottom: 8 }}>
@@ -229,11 +320,40 @@ export default function ZiweiResultView({ result }: { result: CastResult }) {
           {birthPlace && <Row label="出生地" value={birthPlace} />}
         </div>
       </div>
+      {/* 三方四正连线叠加层（不拦截点击） */}
+      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 3, overflow: 'visible' }}>
+        {lineEls}
+      </svg>
+      </div>
       <div style={{ fontSize: 11, color: 'var(--text-muted)', textAlign: 'center', marginTop: 8 }}>
         外圈十二宫顺时针排布（巳→午→未→申→酉→戌→亥→子→丑→寅→卯→辰）
       </div>
+      {/* 三方四正 焦点提示 + 图例 */}
+      <div style={{
+        marginTop: 10, padding: '9px 12px', borderRadius: 'var(--radius)',
+        background: 'var(--purple-bg)', border: '1px solid var(--border-light)',
+      }}>
+        <div style={{ fontSize: 12.5, color: 'var(--text)', textAlign: 'center' }}>
+          <b style={{ color: 'var(--purple-primary)' }}>{focusGong.gong_name}</b> 的三方四正：
+          <span style={{ marginLeft: 4 }}>
+            {(focusSfz.sizheng || []).map((n: string, i: number) => (
+              <span key={i} style={{ fontWeight: 700, color: 'var(--purple-primary)' }}>
+                {i > 0 && <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}> · </span>}{n}
+              </span>
+            ))}
+          </span>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', marginTop: 7, fontSize: 11, color: 'var(--text-muted)' }}>
+          <span><span style={{ display: 'inline-block', width: 9, height: 9, border: '2px solid var(--purple-primary)', borderRadius: 2, verticalAlign: 'middle', marginRight: 4 }} />本宫</span>
+          <span><span style={{ display: 'inline-block', width: 9, height: 9, border: '1.5px dashed var(--purple-secondary)', borderRadius: 2, verticalAlign: 'middle', marginRight: 4 }} />三合</span>
+          <span><span style={{ display: 'inline-block', width: 9, height: 9, border: '2px solid var(--gold)', borderRadius: 2, verticalAlign: 'middle', marginRight: 4 }} />对宫</span>
+          <span><span style={{ display: 'inline-block', width: 9, height: 9, border: '2px solid var(--gold)', background: '#FBF6E9', borderRadius: 2, verticalAlign: 'middle', marginRight: 4 }} />紫微·帝星</span>
+          <span style={{ color: 'var(--text-light)' }}>点击任意宫可切换焦点</span>
+        </div>
+      </div>
     </div>
   );
+  };
 
   /* ---------- Tab 2：十二宫详解 ---------- */
   const PalacesTab = () => {

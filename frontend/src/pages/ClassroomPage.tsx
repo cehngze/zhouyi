@@ -10,6 +10,7 @@ import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import { useAppStore } from '@/store/appStore';
 import type { LearningEngine, Course, Lesson } from '@/api/learning';
 import { getLesson as apiGetLesson, getGlossary } from '@/api/learning';
+import { apiFetchMediaCourses, type MediaCourse, type MediaPart } from '@/api/admin';
 
 /* ---------- 通用 Modal 组件（纯 CSS，替代 antd Modal） ---------- */
 function Modal({
@@ -92,6 +93,18 @@ const COURSE_ICON: Record<string, string> = {
   cases: '📜',
   practice: '✍️',
 };
+
+/* 电子书封面渐变占位（无 cover_url 时使用） */
+function coverGradient(seed: number): string {
+  const palettes = [
+    'linear-gradient(135deg, #8B5CF6, #EC4899)',
+    'linear-gradient(135deg, #6D28D9, #DB2777)',
+    'linear-gradient(135deg, #7C3AED, #C026D3)',
+    'linear-gradient(135deg, #5B21B6, #BE185D)',
+    'linear-gradient(135deg, #9333EA, #F472B6)',
+  ];
+  return palettes[seed % palettes.length];
+}
 
 const MEDIA_TYPES: Array<{ key: 'all' | 'video' | 'audio' | 'ebook'; label: string; icon: string }> = [
   { key: 'all', label: '全部', icon: '📚' },
@@ -230,6 +243,250 @@ function EngineCard({ engine, onClick }: { engine: LearningEngine; onClick: () =
         </div>
       </div>
     </div>
+  );
+}
+
+/* ============================================================
+   电子书卡片 / 阅读子页面 / 书库区（调 GET /api/v1/courses）
+   ============================================================ */
+function EbookCard({ book, index, onClick }: { book: MediaCourse; index: number; onClick: () => void }) {
+  const lessonCount = book.parts?.length || 0;
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        background: 'var(--card-bg)',
+        borderRadius: 14,
+        boxShadow: 'var(--shadow)',
+        overflow: 'hidden',
+        cursor: 'pointer',
+        transition: 'transform 0.2s',
+      }}
+    >
+      <div
+        style={{
+          height: 110,
+          background: book.cover_url || coverGradient(index),
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          position: 'relative',
+        }}
+      >
+        <div style={{ fontSize: 42, opacity: book.cover_url ? 1 : 0.9 }}>📖</div>
+        {book.is_free && (
+          <span
+            style={{
+              position: 'absolute',
+              top: 8,
+              left: 8,
+              fontSize: 11,
+              fontWeight: 700,
+              padding: '2px 10px',
+              borderRadius: 999,
+              background: 'rgba(16,185,129,0.92)',
+              color: '#fff',
+            }}
+          >
+            免费
+          </span>
+        )}
+      </div>
+      <div style={{ padding: '10px 12px 12px' }}>
+        <div
+          style={{
+            fontSize: 14,
+            fontWeight: 700,
+            marginBottom: 6,
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+            lineHeight: 1.35,
+            minHeight: 38,
+          }}
+        >
+          {book.title}
+        </div>
+        <div style={{ fontSize: 11, color: 'var(--text-light)' }}>
+          {lessonCount > 0 ? `共 ${lessonCount} 段正文` : '暂无正文'} ·{' '}
+          {book.is_free ? '免费阅读' : `¥${book.price}`}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EbookReaderPage({ book, onBack }: { book: MediaCourse; onBack: () => void }) {
+  const parts: MediaPart[] = book.parts || [];
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        top: 'var(--nav-height)',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 90,
+        background: 'var(--bg)',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {/* 子页面顶部：返回 + 书名 */}
+      <div
+        style={{
+          padding: '12px 16px',
+          background: 'linear-gradient(135deg, var(--purple-primary), var(--purple-secondary))',
+          color: '#fff',
+          flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          boxShadow: '0 2px 10px rgba(107,63,160,0.22)',
+        }}
+      >
+        <button
+          type="button"
+          title="返回"
+          aria-label="返回"
+          onClick={onBack}
+          style={{
+            background: 'rgba(255,255,255,0.18)',
+            border: 'none',
+            color: '#fff',
+            borderRadius: 999,
+            width: 34,
+            height: 34,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            fontSize: 18,
+            flexShrink: 0,
+          }}
+        >
+          ←
+        </button>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {book.title}
+          </div>
+          <div style={{ fontSize: 12, opacity: 0.9, marginTop: 2 }}>
+            共 {parts.length} 段 · {book.is_free ? '免费' : `¥${book.price}`}
+          </div>
+        </div>
+      </div>
+
+      {/* 正文滚动区 */}
+      <div style={{ flex: 1, overflowY: 'auto' }}>
+        <div
+          style={{
+            maxWidth: 'var(--content-max-width)',
+            margin: '0 auto',
+            padding: '18px var(--content-padding) 40px',
+          }}
+        >
+          {parts.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>本书暂无正文内容</div>
+          ) : (
+            parts.map((p, idx) => (
+              <div key={idx} style={{ marginBottom: 20 }}>
+                {p.title ? (
+                  <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginBottom: 6 }}>
+                    {p.title}
+                  </div>
+                ) : null}
+                {p.kind === 'text' || p.kind === 'html' || !p.kind ? (
+                  <div
+                    style={{
+                      fontSize: 14,
+                      lineHeight: 1.9,
+                      color: 'var(--text)',
+                      whiteSpace: 'pre-wrap',
+                      wordBreak: 'break-word',
+                    }}
+                  >
+                    {p.content}
+                  </div>
+                ) : p.kind === 'image' && p.url ? (
+                  <img src={p.url} alt={p.title || '配图'} style={{ maxWidth: '100%', borderRadius: 10 }} />
+                ) : p.kind === 'audio' && p.url ? (
+                  <audio src={p.url} controls style={{ width: '100%' }} />
+                ) : p.kind === 'video' && p.url ? (
+                  <video src={p.url} controls style={{ width: '100%', borderRadius: 10 }} />
+                ) : p.url ? (
+                  <a href={p.url} target="_blank" rel="noreferrer" style={{ color: 'var(--purple-primary)' }}>
+                    {p.title || '打开资源'}
+                  </a>
+                ) : null}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EbookSection() {
+  const [books, setBooks] = useState<MediaCourse[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [reader, setReader] = useState<MediaCourse | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    apiFetchMediaCourses()
+      .then((d) => {
+        if (!alive) return;
+        const list = (d.courses || []).filter((c) => c.course_type === 'ebook');
+        setBooks(list);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setError('加载失败，请稍后重试');
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (loading) {
+    return <div style={{ textAlign: 'center', padding: 50, color: 'var(--text-light)' }}>加载电子书…</div>;
+  }
+  if (error) {
+    return <div style={{ textAlign: 'center', padding: 50, color: 'var(--text-light)' }}>{error}</div>;
+  }
+  if (books.length === 0) {
+    return (
+      <div style={{ textAlign: 'center', padding: '40px 14px', color: 'var(--text-light)' }}>
+        <div style={{ fontSize: 34, marginBottom: 8 }}>📭</div>
+        <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>暂无电子书，去管理后台上传吧</div>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
+        {books.map((b, i) => (
+          <EbookCard key={b.id ?? i} book={b} index={i} onClick={() => setReader(b)} />
+        ))}
+      </div>
+      {reader && <EbookReaderPage book={reader} onBack={() => setReader(null)} />}
+    </>
   );
 }
 
@@ -896,60 +1153,67 @@ function FeaturedView() {
         ))}
       </div>
 
-      {/* 分类级联：大类（板块） */}
-      <div style={{ display: 'flex', gap: 6, marginBottom: 6, overflowX: 'auto' }}>
-        <div onClick={() => setCategoryBig('all')} style={pillStyle(categoryBig === 'all')}>全部分类</div>
-        {sections.map((sec) => (
-          <div key={sec} onClick={() => setCategoryBig(sec)} style={pillStyle(categoryBig === sec)}>{sec}</div>
-        ))}
-      </div>
-
-      {/* 分类级联：小类（引擎），仅在大类选中后展开 */}
-      {categoryBig !== 'all' && (
-        <div style={{ display: 'flex', gap: 6, marginBottom: 14, overflowX: 'auto' }}>
-          <div onClick={() => setCategorySmall('all')} style={pillStyle(categorySmall === 'all')}>全部</div>
-          {smallEngines.map((e) => (
-            <div key={e.engine_id} onClick={() => setCategorySmall(e.engine_id)} style={pillStyle(categorySmall === e.engine_id)}>{e.name}</div>
-          ))}
-        </div>
-      )}
-
-      {/* 主区：引擎卡片网格（按类型 + 分类过滤） */}
-      {classroomEnginesLoading ? (
-        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
-      ) : gridEngines.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>暂无符合条件的课程</div>
+      {mediaType === 'ebook' ? (
+        /* 电子书类型：直接展示已上传的电子书库 */
+        <EbookSection />
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
-          {gridEngines.map((e) => (
-            <EngineCard key={e.engine_id} engine={e} onClick={() => handleEngineClick(e)} />
-          ))}
-        </div>
-      )}
-
-      {/* 学习路径建议 */}
-      <div
-        style={{
-          margin: '16px 0 12px',
-          background: 'var(--card-bg)',
-          borderRadius: 14,
-          boxShadow: 'var(--shadow)',
-          padding: '14px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-        }}
-      >
-          <div style={{ fontSize: 32 }}>🎓</div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>学习路径建议</div>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
-            新手入门：<b>小六壬 → 周易占卜 → 梅花易数</b><br />
-            命理进阶：<b>四柱八字 → 紫微斗数 → 面相手相</b><br />
-            高层术数：<b>奇门遁甲 → 大六壬</b>
+        <>
+          {/* 分类级联：大类（板块） */}
+          <div style={{ display: 'flex', gap: 6, marginBottom: 6, overflowX: 'auto' }}>
+            <div onClick={() => setCategoryBig('all')} style={pillStyle(categoryBig === 'all')}>全部分类</div>
+            {sections.map((sec) => (
+              <div key={sec} onClick={() => setCategoryBig(sec)} style={pillStyle(categoryBig === sec)}>{sec}</div>
+            ))}
           </div>
-        </div>
-      </div>
+
+          {/* 分类级联：小类（引擎），仅在大类选中后展开 */}
+          {categoryBig !== 'all' && (
+            <div style={{ display: 'flex', gap: 6, marginBottom: 14, overflowX: 'auto' }}>
+              <div onClick={() => setCategorySmall('all')} style={pillStyle(categorySmall === 'all')}>全部</div>
+              {smallEngines.map((e) => (
+                <div key={e.engine_id} onClick={() => setCategorySmall(e.engine_id)} style={pillStyle(categorySmall === e.engine_id)}>{e.name}</div>
+              ))}
+            </div>
+          )}
+
+          {/* 主区：引擎卡片网格（按类型 + 分类过滤） */}
+          {classroomEnginesLoading ? (
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
+          ) : gridEngines.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>暂无符合条件的课程</div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
+              {gridEngines.map((e) => (
+                <EngineCard key={e.engine_id} engine={e} onClick={() => handleEngineClick(e)} />
+              ))}
+            </div>
+          )}
+
+          {/* 学习路径建议 */}
+          <div
+            style={{
+              margin: '16px 0 12px',
+              background: 'var(--card-bg)',
+              borderRadius: 14,
+              boxShadow: 'var(--shadow)',
+              padding: '14px 16px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <div style={{ fontSize: 32 }}>🎓</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>学习路径建议</div>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                新手入门：<b>小六壬 → 周易占卜 → 梅花易数</b><br />
+                命理进阶：<b>四柱八字 → 紫微斗数 → 面相手相</b><br />
+                高层术数：<b>奇门遁甲 → 大六壬</b>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

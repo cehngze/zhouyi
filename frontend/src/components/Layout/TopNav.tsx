@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '@/store/appStore';
 import { useAuth } from '@/hooks/useAuth';
 import { PERM_LABELS, type NavTab } from '@/types/engine';
+import Icon from '@/components/common/Icon';
 import AuthModal from '@/components/common/AuthModal';
 
 const TAB_CONFIG: { key: NavTab; label: string }[] = [
@@ -44,13 +45,13 @@ export default function TopNav() {
     alert(`🔍 全局搜索: ${searchKw}\n（后续接入真实搜索接口 /api/v1/search）`);
   };
 
-  const menuItems: { label: string; tab?: NavTab; action?: () => void }[] = [
-    { label: '👤 个人资料', tab: 'usercenter' },
-    { label: '⚡ 我的权限', tab: 'usercenter' },
-    { label: '📝 我的记录', tab: 'home' },
-    { label: '📚 学习进度', tab: 'classroom' },
+  const menuItems: { label: string; icon: string; tab?: NavTab; action?: () => void }[] = [
+    { label: '个人资料', icon: 'user', tab: 'usercenter' },
+    { label: '我的权限', icon: 'shield', tab: 'usercenter' },
+    { label: '我的记录', icon: 'list', tab: 'home' },
+    { label: '学习进度', icon: 'classroom', tab: 'classroom' },
     ...(user?.permission_level === 'admin' || user?.permission_level === 'super_admin'
-      ? [{ label: '🛡️ 管理后台', action: () => window.open('/admin.html', '_blank') }]
+      ? [{ label: '管理后台', icon: 'gear', action: () => window.open('/admin.html', '_blank') }]
       : []),
   ];
 
@@ -88,7 +89,7 @@ export default function TopNav() {
               color: 'var(--purple-primary)', fontSize: 20, fontWeight: 800,
               boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
             }}>☯</div>
-            <span style={{ fontSize: 17, fontWeight: 800, letterSpacing: 1.5, textShadow: '0 1px 3px rgba(0,0,0,0.25)' }}>
+            <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: 2, fontFamily: 'var(--font-display)', textShadow: '0 1px 3px rgba(0,0,0,0.25)' }}>
               周<em style={{ fontStyle: 'normal', color: 'var(--gold)' }}>易</em>综合
             </span>
           </div>
@@ -116,7 +117,9 @@ export default function TopNav() {
             padding: '4px 4px 4px 14px', width: 240, height: 40, flexShrink: 0,
             boxShadow: '0 2px 8px rgba(0,0,0,0.12)', boxSizing: 'border-box',
           }}>
-            <span style={{ fontSize: 14, marginRight: 8, opacity: 0.45 }}>🔍</span>
+            <span style={{ display: 'flex', marginRight: 8, opacity: 0.5, color: 'var(--text)' }}>
+              <Icon name="search" size={15} />
+            </span>
             <input
               type="text" value={searchKw} onChange={(e) => setSearchKw(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -135,8 +138,10 @@ export default function TopNav() {
             <div title="公告" style={{
               width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.12)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 16, cursor: 'pointer',
-            }}>🔔</div>
+              cursor: 'pointer', color: '#fff',
+            }}>
+              <Icon name="bell" size={18} />
+            </div>
 
             {!isLoggedIn ? (
               <div style={{ display: 'flex', gap: 8 }}>
@@ -195,17 +200,19 @@ export default function TopNav() {
                       <div
                         key={item.label}
                         onClick={() => handleMenuClick(item)}
-                        style={{ display: 'flex', alignItems: 'center', padding: '12px 16px', fontSize: 13, cursor: 'pointer', borderBottom: '1px solid #f6f4fa' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', fontSize: 13, cursor: 'pointer', borderBottom: '1px solid #f6f4fa', color: 'var(--text)' }}
                       >
+                        <span style={{ color: 'var(--purple-primary)', display: 'flex' }}><Icon name={item.icon} size={17} /></span>
                         <span style={{ flex: 1 }}>{item.label}</span>
-                        <span style={{ color: 'var(--text-light)' }}>›</span>
+                        <span style={{ color: 'var(--text-light)' }}><Icon name="chevronRight" size={15} /></span>
                       </div>
                     ))}
                     <div
                       onClick={() => { logout(); setDropdownOpen(false); }}
-                      style={{ display: 'flex', alignItems: 'center', padding: '12px 16px', fontSize: 13, cursor: 'pointer', color: 'var(--danger)', borderTop: '4px solid #f4f0fa' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', fontSize: 13, cursor: 'pointer', color: 'var(--danger)', borderTop: '4px solid #f4f0fa' }}
                     >
-                      <span style={{ flex: 1 }}>🚪 退出登录</span>
+                      <span style={{ display: 'flex' }}><Icon name="logout" size={17} /></span>
+                      <span style={{ flex: 1 }}>退出登录</span>
                     </div>
                   </div>
                 )}

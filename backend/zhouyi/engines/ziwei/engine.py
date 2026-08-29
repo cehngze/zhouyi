@@ -382,7 +382,7 @@ class ZiweiEngine(DivinationEngine):
 
         # 2. 时辰 (子=1 ... 亥=12)
         shichen_idx = hour_to_shichen(hour, minute)
-        shichen_zhi = DI_ZHI[(shichen_idx - 1 + 11) % 12] if shichen_idx else "子"
+        shichen_zhi = DI_ZHI[(shichen_idx - 1) % 12] if shichen_idx else "子"
 
         # 3. 命宫身宫（地支宫索引 0-11, 寅=0）
         ming_gong_zhi = calc_ming_gong(lunar_month, shichen_idx)
@@ -443,6 +443,20 @@ class ZiweiEngine(DivinationEngine):
                 "fuxing_shaxing": fs,
                 "sihua": [(s, h) for s, h in sh],
                 "sihua_display": [f"{s}化{h}" for s, h in sh],
+            }
+
+        # 13. 三方四正（纯几何：地支三合 + 六冲，不涉及命理规则）
+        #     三方 = 本宫 + 三合两宫（zhi_idx +4 / +8）；对宫（四正）= 本宫 +6（六冲）
+        for i, gong in gong_data.items():
+            san_idx = [(i + 4) % 12, (i + 8) % 12]
+            dui_idx = (i + 6) % 12
+            sizheng_idx = [i, san_idx[0], san_idx[1], dui_idx]
+            gong["sanfang_sizheng"] = {
+                "ben_gong": gong["gong_name"],
+                "sanfang": [gong_data[s]["gong_name"] for s in san_idx],
+                "duigong": gong_data[dui_idx]["gong_name"],
+                "sizheng": [gong_data[s]["gong_name"] for s in sizheng_idx],
+                "sizheng_zhi_idx": sizheng_idx,
             }
 
         raw = {

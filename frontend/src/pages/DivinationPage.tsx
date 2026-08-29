@@ -5,13 +5,14 @@
 import { useEngines } from '@/hooks/useEngines';
 import { useAppStore } from '@/store/appStore';
 import EngineCard from '@/components/common/EngineCard';
+import Icon from '@/components/common/Icon';
 import { SECTION_MAP, type EngineSection, type Engine } from '@/types/engine';
 
-const SECTION_TABS: { key: EngineSection | 'all'; emoji: string; label: string }[] = [
-  { key: 'all', emoji: '📋', label: '全部' },
-  { key: 'mingli', emoji: '🎴', label: '命理术数' },
-  { key: 'fengshui', emoji: '🏡', label: '风水阳宅' },
-  { key: 'yuce', emoji: '🔮', label: '周易预测' },
+const SECTION_TABS: { key: EngineSection | 'all'; icon: string; label: string }[] = [
+  { key: 'all', icon: 'grid', label: '全部' },
+  { key: 'mingli', icon: 'user', label: '命理术数' },
+  { key: 'fengshui', icon: 'fengshui', label: '风水阳宅' },
+  { key: 'yuce', icon: 'divination', label: '周易预测' },
 ];
 
 export default function DivinationPage() {
@@ -69,7 +70,9 @@ export default function DivinationPage() {
             border: activeSection === tab.key ? '2px solid var(--gold)' : '2px solid transparent',
             transition: 'all 0.25s',
           }}>
-            <div style={{ fontSize: 20 }}>{tab.emoji}</div>
+            <div style={{ display: 'flex', justifyContent: 'center', color: activeSection === tab.key ? 'var(--gold-dark)' : 'var(--purple-primary)' }}>
+              <Icon name={tab.icon} size={20} />
+            </div>
             <div style={{ fontSize: 13, marginTop: 4, fontWeight: 600, color: 'var(--text)' }}>{tab.label}</div>
           </div>
         ))}

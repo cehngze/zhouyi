@@ -99,11 +99,11 @@ export const SECTION_MAP: Record<EngineSection, string[]> = {
   yuce:     ['zhouyi', 'liuyao', 'daliuren', 'xiaoliuren', 'meihua'],
 };
 
-/** 引擎图标映射 */
+/** 引擎图标映射（对应 Icon 组件的名称键） */
 export const ENGINE_ICONS: Record<string, string> = {
-  zhouyi: '☯', bazi: '🎂', ziwei: '⭐', qimen: '🧭',
-  number: '🔢', name: '📝', face_palm: '🖐', fengshui: '🏠',
-  liuyao: '🔮', daliuren: '🌊', xiaoliuren: '🎲', meihua: '🌸',
+  zhouyi: 'zhouyi', bazi: 'bazi', ziwei: 'ziwei', qimen: 'qimen',
+  number: 'number', name: 'name', face_palm: 'face_palm', fengshui: 'fengshui',
+  liuyao: 'liuyao', daliuren: 'daliuren', xiaoliuren: 'xiaoliuren', meihua: 'meihua',
 };
 
 /** 优先级颜色映射 */

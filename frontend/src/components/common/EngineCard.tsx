@@ -2,6 +2,7 @@
    引擎卡片组件
    ============================================================ */
 import type { Engine } from '@/types/engine';
+import Icon from './Icon';
 
 interface EngineCardProps {
   engine: Engine;
@@ -15,6 +16,7 @@ export default function EngineCard({ engine, onClick }: EngineCardProps) {
       boxShadow: 'var(--shadow)', padding: '22px 12px', textAlign: 'center',
       cursor: 'pointer', border: '2px solid transparent',
       transition: 'all 0.2s',
+      display: 'flex', flexDirection: 'column', alignItems: 'center',
     }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-2px)';
@@ -27,8 +29,15 @@ export default function EngineCard({ engine, onClick }: EngineCardProps) {
         e.currentTarget.style.boxShadow = 'var(--shadow)';
       }}
     >
-      <div style={{ fontSize: 38 }}>{engine.icon}</div>
-      <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginTop: 10 }}>{engine.name}</div>
+      <div style={{
+        width: 56, height: 56, borderRadius: '50%',
+        background: 'var(--purple-bg)', color: 'var(--purple-primary)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        marginBottom: 12,
+      }}>
+        <Icon name={engine.icon} size={30} />
+      </div>
+      <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)', marginTop: 2 }}>{engine.name}</div>
     </div>
   );
 }

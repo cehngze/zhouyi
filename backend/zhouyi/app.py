@@ -6,7 +6,7 @@ import sys
 
 from zhouyi.utils.logger import logger
 
-from zhouyi.config import API_TITLE, API_VERSION, DEBUG, HOST, PORT, CORS_ORIGINS
+from zhouyi.config import API_TITLE, API_VERSION, DEBUG, HOST, PORT, CORS_ORIGINS, DOCS_ENABLED
 from zhouyi.engines.registry import engine_registry
 
 
@@ -28,7 +28,7 @@ def init_app():
 
 def create_app():
     """创建 FastAPI 应用"""
-    from fastapi import FastAPI
+    from fastapi import FastAPI, Request
     from fastapi.middleware.cors import CORSMiddleware
 
     init_app()
@@ -37,6 +37,9 @@ def create_app():
         title=API_TITLE,
         version=API_VERSION,
         debug=DEBUG,
+        docs_url="/docs" if DOCS_ENABLED else None,
+        openapi_url="/openapi.json" if DOCS_ENABLED else None,
+        redoc_url=None,
     )
 
     # CORS
@@ -48,18 +51,33 @@ def create_app():
         allow_headers=["*"],
     )
 
+    # 安全响应头（点击劫持/嗅探/ referrer 泄露防护；上传文件以沙箱方式提供，阻断 HTML XSS）
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        resp = await call_next(request)
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "no-referrer")
+        resp.headers.setdefault(
+            "Permissions-Policy", "geolocation=(), microphone=(), camera=()"
+        )
+        if request.url.path.startswith("/uploads"):
+            # 即便误存了 HTML，也以沙箱文档提供，脚本无法执行、无法访问父页
+            resp.headers["Content-Security-Policy"] = "sandbox"
+            resp.headers["X-Content-Type-Options"] = "nosniff"
+        return resp
+
     # 注册路由
     from zhouyi.api.routes import register_routes
     register_routes(app)
 
-    # 根路由：API 健康检查
-    @app.get("/")
-    async def root():
+    # 健康检查（根路径已挂载前端页面）
+    @app.get("/health")
+    async def health():
         return {
             "service": API_TITLE,
             "version": API_VERSION,
             "status": "running",
-            "docs": f"http://{HOST}:{PORT}/docs",
         }
 
     # 生产环境：自动挂载前端构建产物（如果存在）
@@ -73,8 +91,8 @@ def create_app():
     app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
     if os.path.exists(FRONTEND_DIST_DIR):
-        app.mount("/app", StaticFiles(directory=str(FRONTEND_DIST_DIR), html=True), name="frontend")
-        logger.info(f"生产模式：前端已挂载 {FRONTEND_DIST_DIR}")
+        app.mount("/", StaticFiles(directory=str(FRONTEND_DIST_DIR), html=True), name="frontend")
+        logger.info(f"生产模式：前端已挂载到根路径 / {FRONTEND_DIST_DIR}")
 
     return app
 

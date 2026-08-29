@@ -19,7 +19,7 @@ from zhouyi.foundation.database import SessionLocal, DBMediaCourse
 
 COURSE_TYPES = {"video", "audio", "ebook"}
 # 上传文件类型（html/zip 是内容块级别，课程类型仍为三类）
-UPLOAD_KINDS = {"video", "audio", "ebook", "image", "html", "file"}
+UPLOAD_KINDS = {"video", "audio", "ebook", "image", "file"}
 
 # 三种课程允许的内容块：
 # 视频课 = 视频+音频+文字+图片；音频课 = 音频+文字+图片；电子书 = 文字+图片
@@ -37,8 +37,6 @@ class MediaCourseManager:
     def save_upload(self, filename: str, content: bytes, kind: str) -> dict:
         """保存上传文件，返回可访问 URL"""
         kind = kind if kind in UPLOAD_KINDS else "image"
-        if kind == "html":
-            return self._save_html_upload(filename, content)
         ext = Path(filename or "").suffix.lower()
         allowed = UPLOAD_ALLOWED_EXT.get(kind)
         if kind == "file":

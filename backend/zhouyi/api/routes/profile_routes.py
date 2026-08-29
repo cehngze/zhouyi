@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 from zhouyi.features.profiles import profile_manager
-from zhouyi.auth.authentication import get_optional_user
+from zhouyi.auth.authentication import get_current_user, get_optional_user
 from zhouyi.auth.models import User
 
 router = APIRouter(tags=["profiles"])
@@ -94,12 +94,12 @@ def get_profile(
 @router.post("/profiles")
 def create_profile(
     request: CreateProfileRequest,
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """创建档案"""
     if not request.name or not request.name.strip():
         raise HTTPException(status_code=400, detail="姓名不能为空")
-    user_id = current_user.id if current_user else DEMO_USER_ID
+    user_id = current_user.id
     profile_id = profile_manager.create_profile(
         user_id=user_id,
         name=request.name.strip(),
@@ -120,13 +120,13 @@ def create_profile(
 def update_profile(
     profile_id: int,
     request: UpdateProfileRequest,
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """更新档案"""
     data = request.dict(exclude_none=True)
     if not data:
         raise HTTPException(status_code=400, detail="无更新字段")
-    user_id = current_user.id if current_user else DEMO_USER_ID
+    user_id = current_user.id
     success = profile_manager.update_profile(profile_id, user_id, **data)
     if not success:
         raise HTTPException(status_code=404, detail="档案不存在或无权修改")
@@ -136,10 +136,10 @@ def update_profile(
 @router.delete("/profiles/{profile_id}")
 def delete_profile(
     profile_id: int,
-    current_user: Optional[User] = Depends(get_optional_user),
+    current_user: User = Depends(get_current_user),
 ):
     """删除档案"""
-    user_id = current_user.id if current_user else DEMO_USER_ID
+    user_id = current_user.id
     success = profile_manager.delete_profile(profile_id, user_id)
     if not success:
         raise HTTPException(status_code=404, detail="档案不存在或无权删除")

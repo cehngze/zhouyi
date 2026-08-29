@@ -13,6 +13,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Request
 from pydantic import BaseModel
 from typing import Optional
+import re
 
 from zhouyi.auth.authentication import auth_service, get_current_user
 from zhouyi.auth.models import User, PermissionLevel, PERMISSION_MATRIX
@@ -20,6 +21,22 @@ from zhouyi.auth.permissions import permission_checker
 from zhouyi.utils.rate_limit import auth_limiter, client_ip
 
 router = APIRouter(tags=["auth"])
+
+# 弱密码黑名单（常见口令）
+_WEAK_PASSWORDS = {
+    "123456", "12345678", "123456789", "password", "passwd", "admin",
+    "admin123", "root", "qwerty", "abc123", "111111", "zhouyi", "000000",
+}
+
+
+def _check_password_strength(pw: str) -> None:
+    """密码强度校验：≥8 位，且同时含字母与数字，并排除常见弱口令。"""
+    if len(pw) < 8:
+        raise HTTPException(status_code=400, detail="密码至少 8 位")
+    if not re.search(r"[A-Za-z]", pw) or not re.search(r"\d", pw):
+        raise HTTPException(status_code=400, detail="密码需同时包含字母和数字")
+    if pw.lower() in _WEAK_PASSWORDS:
+        raise HTTPException(status_code=400, detail="密码过于常见，请更换")
 
 
 class RegisterRequest(BaseModel):
@@ -64,10 +81,17 @@ def _user_to_dict(user: User) -> dict:
 @router.post("/auth/register")
 def register(request: RegisterRequest, req: Request):
     """用户注册"""
+    ip = client_ip(req)
+    if not auth_limiter.allow(f"register:{ip}"):
+        retry = int(auth_limiter.retry_after(f"register:{ip}"))
+        raise HTTPException(
+            status_code=429,
+            detail=f"操作过于频繁，请 {retry} 秒后再试",
+            headers={"Retry-After": str(retry)},
+        )
     if len(request.username) < 2:
         raise HTTPException(status_code=400, detail="用户名至少 2 个字符")
-    if len(request.password) < 6:
-        raise HTTPException(status_code=400, detail="密码至少 6 个字符")
+    _check_password_strength(request.password)
     user = auth_service.register(
         username=request.username,
         password=request.password,
@@ -75,13 +99,6 @@ def register(request: RegisterRequest, req: Request):
         phone=request.phone,
     )
     if not user:
-        if not auth_limiter.allow(f"register:{client_ip(req)}"):
-            retry = int(auth_limiter.retry_after(f"register:{client_ip(req)}"))
-            raise HTTPException(
-                status_code=429,
-                detail=f"尝试次数过多，请 {retry} 秒后再试",
-                headers={"Retry-After": str(retry)},
-            )
         raise HTTPException(status_code=400, detail="注册失败，用户名/邮箱/手机号已存在")
     return {"message": "注册成功", "user_id": user.id}
 
@@ -89,15 +106,16 @@ def register(request: RegisterRequest, req: Request):
 @router.post("/auth/login")
 def login(request: LoginRequest, req: Request):
     """用户登录"""
+    ip = client_ip(req)
+    if not auth_limiter.allow(f"login:{ip}"):
+        retry = int(auth_limiter.retry_after(f"login:{ip}"))
+        raise HTTPException(
+            status_code=429,
+            detail=f"登录失败次数过多，请 {retry} 秒后再试",
+            headers={"Retry-After": str(retry)},
+        )
     result = auth_service.login(request.username, request.password)
     if not result:
-        if not auth_limiter.allow(f"login:{client_ip(req)}"):
-            retry = int(auth_limiter.retry_after(f"login:{client_ip(req)}"))
-            raise HTTPException(
-                status_code=429,
-                detail=f"登录失败次数过多，请 {retry} 秒后再试",
-                headers={"Retry-After": str(retry)},
-            )
         raise HTTPException(status_code=401, detail="用户名或密码错误")
     return {
         "access_token": result["access_token"],
@@ -153,8 +171,7 @@ def change_password(
     current_user: User = Depends(get_current_user),
 ):
     """修改密码"""
-    if len(request.new_password) < 6:
-        raise HTTPException(status_code=400, detail="新密码至少 6 个字符")
+    _check_password_strength(request.new_password)
     ok = auth_service.change_password(
         user_id=current_user.id,
         old_password=request.old_password,

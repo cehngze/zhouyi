@@ -46,6 +46,12 @@
   --radius-full: 9999px;
 
   /* -- Typography -- */
-  --font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-  --font-serif: "SimSun", "STSong", "Noto Serif SC", serif;
+  --font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+    "Source Han Sans SC", "Noto Sans SC", "Hiragino Sans GB",
+    "Helvetica Neue", Arial, sans-serif;
+  /* 衬线（标题/品牌，用于增强传统气质，不影响正文与配色） */
+  --font-display: "Songti SC", "STSong", "SimSun", "Noto Serif SC",
+    "Source Han Serif SC", "Source Han Sans SC", serif;
+  /* 等宽数字（用于统计、价格、日期等） */
+  --font-num: "DIN Alternate", "Helvetica Neue", var(--font-family);
 }
