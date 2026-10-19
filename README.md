@@ -31,7 +31,7 @@
   cd backend
   $env:MYSQL_HOST='127.0.0.1'; $env:MYSQL_USER='root'
   $env:MYSQL_PASSWORD='你的密码'; $env:MYSQL_DATABASE='zhouyi'
-  ..\..\myenv\python.exe scripts\migrate_sqlite_to_mysql.py
+  python scripts/migrate_sqlite_to_mysql.py
   ```
   迁移完成后切换 `DB_BACKEND=mysql` 重启并验证数据。
 
@@ -83,6 +83,10 @@ zy_project/
 
 ## 快速开始
 
+首次获取代码请先按[开发环境搭建说明](docs/development-environment.md)创建环境并安装依赖。
+推荐 Python 3.11.15（Conda 定义见 `environment.yml`）、Node.js 24.19.0、npm 11.17.0。
+后端完整依赖以 `backend/requirements.txt` 为准；前端使用锁文件安装，不上传本机环境。
+
 ### 后端（API 服务器）
 
 ```bash
@@ -103,7 +107,7 @@ python -m uvicorn zhouyi.app:create_app --factory --host 127.0.0.1 --port 8000
 cd frontend
 
 # 首次运行需安装依赖
-npm install
+npm ci
 
 # 启动开发服务器（端口 5173，自动代理 /api → 8000）
 npm run dev

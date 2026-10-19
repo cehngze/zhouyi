@@ -2,6 +2,9 @@
 
 > 前后端分离架构：后端 FastAPI + 前端 React/Vite
 
+首次搭建请先阅读 [开发环境说明](docs/development-environment.md)，创建并激活 Python 环境。
+推荐 Python 3.11.15、Node.js 24.19.0、npm 11.17.0；不要复制其他电脑的环境目录。
+
 ## 项目结构
 
 ```
@@ -39,7 +42,10 @@ zy_project/
 
 ## 一、启动后端
 
-### 方式1：一键启动（最简单）
+### 方式1：旧版 Windows 一键启动（依赖原目录布局）
+
+`backend/start.bat` 固定使用仓库外的 `myenv` 相对路径，仅适用于原有布局。
+新电脑请优先使用下方已激活环境中的 Python/uvicorn 命令。
 ```bash
 cd backend
 start.bat
@@ -60,8 +66,8 @@ python -m uvicorn zhouyi.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 后端启动后访问：
-- **API 文档**：http://127.0.0.1:8000/docs
-- **健康检查**：http://127.0.0.1:8000/
+- **API 文档**：http://127.0.0.1:8000/docs（需设置 `DOCS_ENABLED=true`）
+- **健康检查**：http://127.0.0.1:8000/health
 
 ---
 
@@ -71,7 +77,7 @@ python -m uvicorn zhouyi.app:create_app --factory --host 127.0.0.1 --port 8000
 cd frontend
 
 # 首次运行需安装依赖
-npm install
+npm ci
 
 # 启动开发服务器
 npm run dev
@@ -95,7 +101,8 @@ cd backend
 python start_server.py
 ```
 
-后端检测到 `frontend/dist/` 存在后会自动挂载到 `/app` 路径。
+后端检测到 `frontend/dist/` 存在后会自动挂载到 `/` 路径。
+当前 TypeScript 检查受既有 `baseUrl` 弃用诊断影响；在该问题另行修复前，不能认为完整生产构建已经通过。
 
 ---
 
@@ -103,7 +110,7 @@ python start_server.py
 
 | 页面 | 开发模式 | 生产模式 |
 |------|---------|---------|
-| **前端页面** | http://localhost:5173 | http://127.0.0.1:8000/app/ |
+| **前端页面** | http://localhost:5173 | http://127.0.0.1:8000/ |
 | **API 文档** | http://localhost:8000/docs | http://127.0.0.1:8000/docs |
 
 ---
@@ -136,6 +143,10 @@ python start_server.py --port 9000
 ### Q: 前端依赖安装失败
 ```bash
 cd frontend
-rm -rf node_modules package-lock.json
-npm install
+node --version
+npm --version
+npm ci
 ```
+
+保留已提交的 `package-lock.json`，不要通过删除锁文件或自动升级依赖来绕过问题。
+网络异常时检查网络与仓库访问权限；版本不匹配时按开发环境说明选择匹配版本。

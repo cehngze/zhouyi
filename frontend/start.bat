@@ -8,16 +8,16 @@ echo ============================================
 echo.
 echo  项目路径: %~dp0
 echo.
-echo  首次运行请先执行: npm install
+echo  首次运行请先执行: npm ci
 echo.
 echo 正在检查依赖...
 echo.
 
 if not exist "node_modules\" (
     echo [警告] node_modules 不存在，正在安装依赖...
-    call npm install
+    call npm ci
     if errorlevel 1 (
-        echo [错误] npm install 失败，请手动执行
+        echo [错误] npm ci 失败，请按开发环境文档检查版本和网络
         pause
         exit /b 1
     )
