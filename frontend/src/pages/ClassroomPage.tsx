@@ -6,6 +6,7 @@
    点击引擎方案 A（精品课程跟随「类型」）：电子书→课时列表，视频/音频→占位；
    我的课程内点击引擎直接进入电子书课时列表
    ============================================================ */
+import Icon from '@/components/common/Icon';
 import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import { useAppStore } from '@/store/appStore';
 import type { LearningEngine, Course, Lesson } from '@/api/learning';
@@ -87,11 +88,11 @@ function Modal({
 
 /* ---------- 常量 ---------- */
 const COURSE_ICON: Record<string, string> = {
-  basic: '📘',
-  casting: '🎯',
-  interpretation: '🧠',
-  cases: '📜',
-  practice: '✍️',
+  basic: 'book',
+  casting: 'compass',
+  interpretation: 'sparkles',
+  cases: 'list',
+  practice: 'edit',
 };
 
 /* 电子书封面渐变占位（无 cover_url 时使用） */
@@ -107,10 +108,10 @@ function coverGradient(seed: number): string {
 }
 
 const MEDIA_TYPES: Array<{ key: 'all' | 'video' | 'audio' | 'ebook'; label: string; icon: string }> = [
-  { key: 'all', label: '全部', icon: '📚' },
-  { key: 'video', label: '视频', icon: '🎬' },
-  { key: 'audio', label: '音频', icon: '🎧' },
-  { key: 'ebook', label: '电子书', icon: '📖' },
+  { key: 'all', label: '全部', icon: 'grid' },
+  { key: 'video', label: '视频', icon: 'video' },
+  { key: 'audio', label: '音频', icon: 'audio' },
+  { key: 'ebook', label: '电子书', icon: 'book' },
 ];
 
 const CATEGORY_FILTERS: Array<{ key: 'all' | 'learning' | 'completed' | 'notstarted'; label: string }> = [
@@ -122,8 +123,8 @@ const CATEGORY_FILTERS: Array<{ key: 'all' | 'learning' | 'completed' | 'notstar
 
 // 顶层栏目：精品课程 / 我的课程
 const TAB_ITEMS: Array<{ key: 'featured' | 'mine'; label: string; icon: string }> = [
-  { key: 'featured', label: '精品课程', icon: '🏆' },
-  { key: 'mine', label: '我的课程', icon: '📌' },
+  { key: 'featured', label: '精品课程', icon: 'trophy' },
+  { key: 'mine', label: '我的课程', icon: 'bookmark' },
 ];
 
 /** 筛选胶囊按钮统一样式（选中=紫色渐变，未选=卡片底色描边） */
@@ -273,7 +274,9 @@ function EbookCard({ book, index, onClick }: { book: MediaCourse; index: number;
           position: 'relative',
         }}
       >
-        <div style={{ fontSize: 42, opacity: book.cover_url ? 1 : 0.9 }}>📖</div>
+        <div style={{ color: 'var(--purple-primary)', opacity: book.cover_url ? 1 : 0.8 }}>
+          <Icon name="book" size={38} strokeWidth={1.3} />
+        </div>
         {book.is_free && (
           <span
             style={{
@@ -473,7 +476,9 @@ function EbookSection() {
   if (books.length === 0) {
     return (
       <div style={{ textAlign: 'center', padding: '40px 14px', color: 'var(--text-light)' }}>
-        <div style={{ fontSize: 34, marginBottom: 8 }}>📭</div>
+        <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+          <Icon name="book" size={32} strokeWidth={1.4} />
+        </div>
         <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>暂无电子书，去管理后台上传吧</div>
       </div>
     );
@@ -520,7 +525,7 @@ function LessonList({
         }}
       >
         <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 4 }}>
-          {COURSE_ICON[courseId]} {courseTitle}
+          <Icon name={COURSE_ICON[courseId]} size={15} /> {courseTitle}
         </div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>{description}</div>
         <div style={{ fontSize: 11, color: 'var(--text-light)', marginTop: 4 }}>
@@ -563,7 +568,7 @@ function LessonList({
               flexShrink: 0,
             }}
           >
-            {l.completed ? '✓' : idx + 1}
+            {l.completed ? <Icon name="check" size={13} /> : idx + 1}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div
@@ -650,7 +655,9 @@ function EngineDetailView({
       <div>
         <BackBar onBack={onBack} />
         <div style={{ textAlign: 'center', padding: '40px 24px' }}>
-          <div style={{ fontSize: 44 }}>{error === 'login' ? '🔐' : error === 'paid' ? '🔒' : '⚠️'}</div>
+          <div style={{ color: 'var(--text-light)' }}>
+            <Icon name={error === 'login' || error === 'paid' ? 'lock' : 'alert'} size={40} strokeWidth={1.4} />
+          </div>
           <div style={{ fontSize: 16, fontWeight: 700, margin: '12px 0 6px' }}>
             {error === 'login' ? '请先登录' : error === 'paid' ? '该板块为付费课程' : '课程加载失败'}
           </div>
@@ -711,11 +718,11 @@ function EngineDetailView({
   const mediaTabs: Array<{ key: 'ebook' | 'video' | 'audio'; label: string; icon: string }> =
     mediaType === 'all'
       ? [
-          { key: 'ebook', label: '电子书', icon: '📖' },
-          { key: 'video', label: '视频', icon: '🎬' },
-          { key: 'audio', label: '音频', icon: '🎧' },
+          { key: 'ebook', label: '电子书', icon: 'book' },
+          { key: 'video', label: '视频', icon: 'video' },
+          { key: 'audio', label: '音频', icon: 'audio' },
         ]
-      : [{ key: mediaType, label: mediaType === 'video' ? '视频' : mediaType === 'audio' ? '音频' : '电子书', icon: mediaType === 'video' ? '🎬' : mediaType === 'audio' ? '🎧' : '📖' }];
+      : [{ key: mediaType, label: mediaType === 'video' ? '视频' : mediaType === 'audio' ? '音频' : '电子书', icon: mediaType === 'video' ? 'video' : mediaType === 'audio' ? 'audio' : 'book' }];
 
   const placeholderText =
     activeMedia === 'ebook' ? '电子书内容正在筹备中，敬请期待'
@@ -813,7 +820,7 @@ function EngineDetailView({
               onClick={() => setActiveMedia(t.key)}
               style={pillStyle(activeMedia === t.key)}
             >
-              {t.icon} {t.label}
+              <Icon name={t.icon} size={14} /> {t.label}
             </div>
           ))}
         </div>
@@ -822,7 +829,9 @@ function EngineDetailView({
           <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-light)' }}>加载中…</div>
         ) : mediaTotal === 0 ? (
           <div style={{ textAlign: 'center', padding: '32px 14px', color: 'var(--text-light)' }}>
-            <div style={{ fontSize: 34, marginBottom: 8 }}>🛠️</div>
+            <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+              <Icon name="gear" size={32} strokeWidth={1.4} />
+            </div>
             <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>{placeholderText}</div>
           </div>
         ) : (
@@ -869,7 +878,9 @@ function MaintainingPlaceholder({ mediaType }: { mediaType: 'video' | 'audio' })
         border: '1px dashed var(--border-color)',
       }}
     >
-      <div style={{ fontSize: 34, marginBottom: 8 }}>🛠️</div>
+      <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+        <Icon name="gear" size={32} strokeWidth={1.4} />
+      </div>
       <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)' }}>内容正在维护中，敬请期待</div>
       <div style={{ fontSize: 11, marginTop: 4 }}>
         {mediaType === 'video' ? '视频课程即将上线' : '音频课程即将上线'}
@@ -889,7 +900,7 @@ function PlaceholderView({ mediaType }: { mediaType: 'video' | 'audio' }) {
       }}
     >
       <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ fontSize: 18 }}>{mediaType === 'video' ? '🎬' : '🎧'}</span>
+        <Icon name={mediaType === 'video' ? 'video' : 'audio'} size={18} />
         {mediaType === 'video' ? '视频课' : '音频课'}
       </div>
       <MaintainingPlaceholder mediaType={mediaType} />
@@ -910,7 +921,9 @@ function MediaPlaceholderModal({
   return (
     <Modal open onClose={onClose} width={minWidth()} maxHeight="85vh">
       <div style={{ padding: '44px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 46 }}>{mediaType === 'video' ? '🎬' : '🎧'}</div>
+        <div style={{ color: 'var(--text-light)' }}>
+          <Icon name={mediaType === 'video' ? 'video' : 'audio'} size={44} strokeWidth={1.3} />
+        </div>
         <div style={{ fontSize: 17, fontWeight: 700, margin: '14px 0 6px', color: 'var(--text)' }}>
           {engineName} · {mediaType === 'video' ? '视频课' : '音频课'}
         </div>
@@ -1007,7 +1020,16 @@ function LessonViewer() {
           </div>
           {!loading && lesson && (
             <div style={{ fontSize: 12, marginTop: 4, opacity: 0.9 }}>
-              预计学习 {lesson.duration_min} 分钟 · {lesson.completed ? '✅ 已完成' : '⏳ 未完成'}
+              预计学习 {lesson.duration_min} 分钟 ·{' '}
+              {lesson.completed ? (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Icon name="check" size={12} />已完成
+                </span>
+              ) : (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Icon name="clock" size={12} />未完成
+                </span>
+              )}
             </div>
           )}
         </div>
@@ -1069,7 +1091,15 @@ function LessonViewer() {
               boxShadow: '0 4px 12px rgba(139, 92, 246, 0.3)',
             }}
           >
-            {submitting ? '提交中…' : lesson?.completed ? '↺ 重新学习' : '✓ 标记为已完成'}
+            {submitting ? '提交中…' : lesson?.completed ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Icon name="refresh" size={14} />重新学习
+              </span>
+            ) : (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Icon name="check" size={14} />标记为已完成
+              </span>
+            )}
           </button>
           <div style={{ flex: 1 }} />
           <button
@@ -1148,7 +1178,7 @@ function FeaturedView() {
       <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto' }}>
         {MEDIA_TYPES.map((m) => (
           <div key={m.key} onClick={() => setMediaType(m.key)} style={pillStyle(mediaType === m.key)}>
-            {m.icon} {m.label}
+            <Icon name={m.icon} size={14} /> {m.label}
           </div>
         ))}
       </div>
@@ -1202,7 +1232,9 @@ function FeaturedView() {
               gap: 12,
             }}
           >
-            <div style={{ fontSize: 32 }}>🎓</div>
+            <div style={{ color: 'var(--gold-dark)' }}>
+              <Icon name="classroom" size={30} strokeWidth={1.5} />
+            </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 2 }}>学习路径建议</div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -1241,7 +1273,7 @@ function MineView() {
       {/* 最近学习（最多 10 条） */}
       <div style={{ background: 'var(--card-bg)', borderRadius: 14, boxShadow: 'var(--shadow)', padding: 14, marginBottom: 14 }}>
         <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 18 }}>🕘</span> 最近学习
+          <Icon name="clock" size={16} /> 最近学习
           <span style={{ fontSize: 11, color: 'var(--text-light)', fontWeight: 500 }}>（最多 10 条）</span>
         </div>
 
@@ -1271,7 +1303,7 @@ function MineView() {
       {/* 我的课程（所有产生过学习进度的体系，按进度筛选） */}
       <div style={{ background: 'var(--card-bg)', borderRadius: 14, boxShadow: 'var(--shadow)', padding: 14 }}>
         <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontSize: 18 }}>📌</span> 我的课程
+          <Icon name="bookmark" size={16} /> 我的课程
           <span style={{ fontSize: 11, color: 'var(--text-light)', fontWeight: 500 }}>（产生过学习进度的体系）</span>
         </div>
 
@@ -1339,7 +1371,9 @@ export default function ClassroomPage() {
           borderRadius: '0 0 18px 18px',
         }}
       >
-        <h2 style={{ fontSize: 20, fontWeight: 700 }}>📚 无心课堂</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7 }}>
+          <Icon name="classroom" size={19} />无心课堂
+        </h2>
         <p style={{ fontSize: 13, marginTop: 6, opacity: 0.9, margin: 0 }}>老师真传 · 现代实践派 · 13 术数体系全覆盖</p>
         <div
           onClick={() => setShowGlossary(true)}
@@ -1357,7 +1391,7 @@ export default function ClassroomPage() {
             backdropFilter: 'blur(4px)',
           }}
         >
-          📖 术语词典
+          <Icon name="book" size={14} /> 术语词典
         </div>
       </div>
 
@@ -1369,7 +1403,7 @@ export default function ClassroomPage() {
             onClick={() => setClassroomTab(t.key)}
             style={pillStyle(classroomTab === t.key)}
           >
-            {t.icon} {t.label}
+            <Icon name={t.icon} size={14} /> {t.label}
           </div>
         ))}
       </div>
@@ -1419,7 +1453,9 @@ function GlossaryModal({ onClose }: { onClose: () => void }) {
             color: '#fff',
           }}
         >
-          <div style={{ fontSize: 18, fontWeight: 700 }}>📖 术数术语词典（{items.length}）</div>
+          <div style={{ fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7 }}>
+            <Icon name="book" size={17} />术数术语词典（{items.length}）
+          </div>
           <input
             value={kw}
             onChange={(e) => setKw(e.target.value)}

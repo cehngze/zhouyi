@@ -300,6 +300,121 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M6 4 L6.7 6.6 L9 7.3 L6.7 8 L6 10.6 L5.3 8 L3 7.3 L5.3 6.6 Z" opacity="0.8" />
     </>
   ),
+
+  /* ---------------- 状态 / 反馈 ---------------- */
+  check: <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5" />,
+  checkCircle: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8 12.5 L11 15.5 L16 9.5" />
+    </>
+  ),
+  cross: <path d="M6 6 L18 18 M18 6 L6 18" />,
+  crossCircle: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9 9 L15 15 M15 9 L9 15" />
+    </>
+  ),
+  alert: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 8 V13.5" />
+      <circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+
+  /* ---------------- 媒体 / 内容类型 ---------------- */
+  video: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M10.5 9.5 L15 12 L10.5 14.5 Z" />
+    </>
+  ),
+  audio: (
+    <>
+      <path d="M4.5 14.5 V11 a2.5 2.5 0 0 1 5 0 V14.5" />
+      <path d="M14.5 14.5 V11 a2.5 2.5 0 0 1 5 0 V14.5" />
+      <path d="M4.5 14.5 H9.5 V17 a2.5 2.5 0 0 1 -5 0 Z" />
+      <path d="M14.5 14.5 H19.5 V17 a2.5 2.5 0 0 1 -5 0 Z" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="M4 17.5 L9.5 12 L13.5 15.5 L16.5 13 L20 16" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8.5 10.5 V8 a3.5 3.5 0 0 1 7 0 V10.5" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21 C12 21 5.5 15 5.5 10.5 A6.5 6.5 0 0 1 18.5 10.5 C18.5 15 12 21 12 21 Z" />
+      <circle cx="12" cy="10.5" r="2.3" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7 V12 L15.5 14" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 20 H20" />
+      <path d="M7.5 20 V13" />
+      <path d="M12 20 V8" />
+      <path d="M16.5 20 V11" />
+    </>
+  ),
+  trophy: (
+    <>
+      <path d="M8 4 H16 V10 A4 4 0 0 1 8 10 Z" />
+      <path d="M8 6 H5.5 A2.5 2.5 0 0 0 8 10" />
+      <path d="M16 6 H18.5 A2.5 2.5 0 0 1 16 10" />
+      <path d="M12 14 V17.5" />
+      <path d="M8.5 20 H15.5" />
+    </>
+  ),
+  fire: (
+    <path d="M12 21 C8 21 5.5 18 5.5 14.5 C5.5 11 8 8.5 11 5 C11.5 8 13 9 14.5 10.5 C16 12 18 13 18 15.5 C18 18.5 15.5 21 12 21 Z" />
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12 C5.5 6.5 18.5 6.5 21.5 12 C18.5 17.5 5.5 17.5 2.5 12 Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4 V15" />
+      <path d="M8 11 L12 15 L16 11" />
+      <path d="M5 19 H19" />
+    </>
+  ),
+  filter: <path d="M4 6 H20 L14.5 12.5 V19 L9.5 16.5 V12.5 Z" />,
+  more: (
+    <>
+      <circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none" />
+    </>
+  ),
+  crown: <path d="M4 17 L5.5 7 L9.5 11 L12 6 L14.5 11 L18.5 7 L20 17 Z" />,
+  phone: (
+    <path d="M6.5 3.5 H10 L11.2 7 L9.4 8.6 A8.4 8.4 0 0 0 15.4 14.6 L17 12.8 L20.5 14 V17.5 A1.6 1.6 0 0 1 18.9 19.1 C11.2 18.7 5.3 12.8 4.9 5.1 A1.6 1.6 0 0 1 6.5 3.5 Z" />
+  ),
+  coin: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 8 V16 M14.5 9.8 C14 9 13 8.5 12 8.5 C10.3 8.5 9.5 9.6 9.5 12 C9.5 14.4 10.3 15.5 12 15.5 C13 15.5 14 15 14.5 14.2" />
+    </>
+  ),
 };
 
 export default function Icon({

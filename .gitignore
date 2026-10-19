@@ -11,6 +11,7 @@ build/
 myenv/
 venv/
 env/
+.venv/
 
 # IDE / Tools
 .idea/
@@ -22,6 +23,8 @@ env/
 
 # 测试
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
@@ -29,11 +32,20 @@ htmlcov/
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
+*.sqlite
 *.sqlite3
 
 # 环境配置
 .env
-.env.local
+.env.*
+!.env.example
+
+# 本地私钥（保留公钥、证书和其他业务资源）
+id_rsa
+id_ed25519
+*.private.key
+*.private.pem
 
 # 日志
 logs/

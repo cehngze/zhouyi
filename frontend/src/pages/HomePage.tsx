@@ -194,7 +194,9 @@ export default function HomePage() {
             <div style={{ padding: '30px 14px', textAlign: 'center', color: 'var(--text-light)', fontSize: 13 }}>加载中...</div>
           ) : famous.length === 0 ? (
             <div style={{ padding: '40px 14px', textAlign: 'center', color: 'var(--text-light)' }}>
-              <div style={{ fontSize: 36, marginBottom: 8 }}>🏛️</div>
+              <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+                <Icon name="users" size={34} strokeWidth={1.4} />
+              </div>
               <div style={{ fontSize: 13 }}>暂无匹配的名人档案</div>
             </div>
           ) : (
@@ -223,11 +225,11 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', margin: '6px 0 2px' }}>
-                      📅 {p.birth_date || '—'}
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', margin: '6px 0 2px', display: 'flex', alignItems: 'center', gap: 5 }}>
+                      <Icon name="calendar" size={13} />{p.birth_date || '—'}
                     </div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>
-                      📍 {p.birth_place || '—'}
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 5 }}>
+                      <Icon name="pin" size={13} />{p.birth_place || '—'}
                     </div>
                     <div style={{
                       fontSize: 11, color: 'var(--text-light)', lineHeight: 1.55,
@@ -258,9 +260,21 @@ export default function HomePage() {
                 }}>用此生辰排盘</button>
               </div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                {famousSelected.birth_date && <div>📅 出生：{famousSelected.birth_date}</div>}
-                {famousSelected.birth_place && <div>📍 出生地：{famousSelected.birth_place}</div>}
-                {famousSelected.notes && <div>📝 {famousSelected.notes}</div>}
+                {famousSelected.birth_date && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="calendar" size={13} />出生：{famousSelected.birth_date}
+                  </div>
+                )}
+                {famousSelected.birth_place && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="pin" size={13} />出生地：{famousSelected.birth_place}
+                  </div>
+                )}
+                {famousSelected.notes && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="edit" size={13} />{famousSelected.notes}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -310,7 +324,9 @@ export default function HomePage() {
             <div style={{ padding: '30px 14px', textAlign: 'center', color: 'var(--text-light)', fontSize: 13 }}>加载中...</div>
           ) : cases.length === 0 ? (
             <div style={{ padding: '40px 14px', textAlign: 'center', color: 'var(--text-light)' }}>
-              <div style={{ fontSize: 36, marginBottom: 8 }}>☁️</div>
+              <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+                <Icon name="message" size={34} strokeWidth={1.4} />
+              </div>
               <div style={{ fontSize: 13 }}>暂无公开案例，快去排盘并分享第一篇吧</div>
             </div>
           ) : (
@@ -364,7 +380,7 @@ export default function HomePage() {
                   <button onClick={() => setCaseDetail(null)} style={{
                     width: 28, height: 28, borderRadius: '50%', border: 'none',
                     background: 'rgba(139,92,246,0.1)', color: 'var(--purple-primary)', cursor: 'pointer',
-                  }}>✕</button>
+                  }}><Icon name="close" size={14} /></button>
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 12 }}>
                   {engines.find((e) => e.id === caseDetail.engine_type)?.name || caseDetail.engine_type}
@@ -454,7 +470,9 @@ export default function HomePage() {
             {/* 空状态 */}
             {!profilesLoading && profiles.length === 0 && (
               <div style={{ padding: '40px 14px', textAlign: 'center' }}>
-                <div style={{ fontSize: 36, marginBottom: 8 }}>📋</div>
+                <div style={{ marginBottom: 10, color: 'var(--text-light)' }}>
+                  <Icon name="list" size={34} strokeWidth={1.4} />
+                </div>
                 <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>
                   暂无档案，点击「添加」创建第一个
                 </div>
@@ -473,7 +491,11 @@ export default function HomePage() {
                   transition: 'background 0.15s',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center' }}>
-                    {isSelected && <span style={{ color: 'var(--purple-primary)' }}>✓</span>}
+                    {isSelected && (
+                      <span style={{ color: 'var(--purple-primary)', display: 'inline-flex' }}>
+                        <Icon name="check" size={14} />
+                      </span>
+                    )}
                   </div>
                   <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>
                     {p.name || '—'}
@@ -517,18 +539,34 @@ export default function HomePage() {
                 </div>
               </div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                {selectedProfile.birth_date && <div>📅 出生：{selectedProfile.birth_date} {selectedProfile.birth_time}</div>}
-                {selectedProfile.birth_place && <div>📍 出生地：{selectedProfile.birth_place}</div>}
-                {selectedProfile.contact && <div>📱 联系：{selectedProfile.contact}</div>}
-                {selectedProfile.notes && <div>📝 备注：{selectedProfile.notes}</div>}
+                {selectedProfile.birth_date && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="calendar" size={13} />出生：{selectedProfile.birth_date} {selectedProfile.birth_time}
+                  </div>
+                )}
+                {selectedProfile.birth_place && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="pin" size={13} />出生地：{selectedProfile.birth_place}
+                  </div>
+                )}
+                {selectedProfile.contact && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="phone" size={13} />联系：{selectedProfile.contact}
+                  </div>
+                )}
+                {selectedProfile.notes && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Icon name="edit" size={13} />备注：{selectedProfile.notes}
+                  </div>
+                )}
               </div>
 
               {/* 关联排盘历史 */}
               <div style={{
                 marginTop: 12, paddingTop: 10, borderTop: '1px dashed var(--border-light)',
               }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--purple-primary)', marginBottom: 6 }}>
-                  📋 排盘历史（{records.length} 条）
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--purple-primary)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <Icon name="clock" size={13} />排盘历史（{records.length} 条）
                 </div>
                 {recordsLoading ? (
                   <div style={{ fontSize: 12, color: 'var(--text-light)', padding: '6px 0' }}>加载中...</div>

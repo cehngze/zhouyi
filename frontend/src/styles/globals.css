@@ -16,7 +16,23 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "kern" 1;
+  /* 中文阅读基线：15px 起、行高 1.65、字距微正（不用英文的负字距） */
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
 }
+
+/* 标题层级：收紧行高，弱化"AI 大标题"观感 */
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--text);
+}
+p { line-height: 1.7; }
+
+/* 小字说明统一降饱和，避免整屏同样重的文字 */
+small, .muted { color: var(--text-muted); }
 
 /* 数字等宽，提升日期/价格/统计的可读性与对齐感 */
 .tabular-nums, .num {
