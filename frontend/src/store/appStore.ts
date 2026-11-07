@@ -726,8 +726,9 @@ export const useAppStore = create<AppState>((set, get) => ({
         set({ plazaPosts: posts, plazaPostDetail: newDetail });
       } else {
         // 评论点赞：直接刷新评论
-        if (get().plazaPostDetail) {
-          await get().loadPostDetailComments(get().plazaPostDetail.id);
+        const currentDetail = get().plazaPostDetail;
+        if (currentDetail) {
+          await get().loadPostDetailComments(currentDetail.id);
         }
       }
       return true;

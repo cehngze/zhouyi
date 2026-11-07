@@ -57,6 +57,7 @@ export interface CastReport {
 
 /** 排盘结果 */
 export interface CastResult {
+  analysis?: Record<string, unknown>;
   engine_id: string;
   engine_name: string;
   result: Record<string, unknown>;

@@ -54,30 +54,9 @@ def check_environment():
 
 
 def start_server(port=8000):
-    """启动 FastAPI 服务器"""
-    ok, py_exe = check_environment()
-    if not ok:
-        print("\n请先安装缺失的依赖再启动。")
-        return
-
-    print()
-    print("  正在启动 API 服务器...")
-    print(f"  API根路径: http://127.0.0.1:{port}/")
-    print(f"  API文档:   http://127.0.0.1:{port}/docs")
-    print(f"  前端开发:   cd ../frontend && npm run dev")
-    print()
-    print("  按 Ctrl+C 停止服务器")
-    print("-" * 50)
-    print()
-
-    import uvicorn
-    uvicorn.run(
-        "zhouyi.app:create_app",
-        factory=True,
-        host="127.0.0.1",
-        port=port,
-        log_level="info",
-    )
+    # 统一启动器共享随机内部凭据，并负责两个常驻服务的生命周期。
+    from start_local import main
+    raise SystemExit(main(['--port', str(port)]))
 
 
 def run_tests():

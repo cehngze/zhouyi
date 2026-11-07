@@ -88,6 +88,16 @@ def save_record(
     if not request.engine_type:
         raise HTTPException(status_code=400, detail="引擎类型不能为空")
     user_id = current_user.id
+    if request.engine_type == 'ziwei' and request.customer_id is not None:
+        # 新紫微保存复用公共记录，但不能借传入ID关联其他用户的私有档案。
+        # 名人库(user_id=0且有明确标签)是既有共享数据，仍允许合法关联。
+        from zhouyi.foundation.database import SessionLocal, DBCustomer
+        with SessionLocal() as db:
+            customer = db.get(DBCustomer, request.customer_id)
+            owned = customer is not None and customer.user_id == user_id
+            shared = customer is not None and customer.user_id == 0 and '名人库' in (customer.tags or '')
+            if not (owned or shared):
+                raise HTTPException(status_code=403, detail='档案不存在或无权关联')
     record_id = record_manager.save(
         user_id=user_id,
         engine_type=request.engine_type,

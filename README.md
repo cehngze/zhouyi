@@ -87,6 +87,13 @@ zy_project/
 推荐 Python 3.11.15（Conda 定义见 `environment.yml`）、Node.js 24.19.0、npm 11.17.0。
 后端完整依赖以 `backend/requirements.txt` 为准；前端使用锁文件安装，不上传本机环境。
 
+紫微斗数候选迁移采用原生 TypeScript 内部计算服务；需先按
+[迁移说明](docs/ziwei-source-replacement.md)及[服务运行指南](services/ziwei/README.md)
+安装 `services/ziwei` 依赖，再在已激活的 Python 环境执行 `python backend/start_local.py`。
+统一启动器自动生成不落盘的随机内部凭据，常驻启动 Node 与 FastAPI，并在退出时清理自己启动的子进程。
+手工分开启动只用于调试，需自行设置相同凭据。
+其他术数不依赖此服务；服务不可用时紫微明确报错，不回退旧简化算法。
+
 ### 后端（API 服务器）
 
 ```bash
@@ -94,7 +101,7 @@ zy_project/
 cd backend
 python start_server.py
 
-# 方式2：直接启动
+# 方式2：仅启动 API（其他术数可独立使用，紫微仍需内部服务）
 cd backend
 python -m uvicorn zhouyi.app:create_app --factory --host 127.0.0.1 --port 8000
 

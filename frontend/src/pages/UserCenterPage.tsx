@@ -59,7 +59,8 @@ const PERM_ICONS: Record<string, string> = {
 };
 
 export default function UserCenterPage() {
-  const { user, isLoggedIn, setUser, logout } = useAuth();
+  const { user, isLoggedIn, logout } = useAuth();
+  const setUser = useAppStore(s => s.setUser);
   const { setActiveTab } = useAppStore();
   const [permInfo, setPermInfo] = useState<PermissionInfo | null>(null);
   const [payPlans, setPayPlans] = useState<PaymentPlans | null>(null);

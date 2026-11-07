@@ -67,9 +67,18 @@ def cast(
     # 从 token 用户获取权限等级，未登录则 free
     perm_level = current_user.permission_level.value if current_user else "free"
 
-    result = engine.run(
-        input_data=request.input_data,
-        permission_level=perm_level,
-        question_type=request.question_type,
-    )
+    try:
+        result = engine.run(
+            input_data=request.input_data,
+            permission_level=perm_level,
+            question_type=request.question_type,
+        )
+    except ValueError as exc:
+        if engine_id != 'ziwei':
+            raise
+        raise HTTPException(status_code=422, detail='ZIWEI_INVALID_INPUT') from exc
+    except RuntimeError as exc:
+        if engine_id != 'ziwei':
+            raise
+        raise HTTPException(status_code=503, detail='ZIWEI_SERVICE_UNAVAILABLE') from exc
     return result

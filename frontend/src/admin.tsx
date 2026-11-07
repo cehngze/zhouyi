@@ -527,7 +527,7 @@ function CoursesManage() {
     if (parts.length === 0) { setMsg('✗ 请至少添加一个内容块'); return; }
     if (parts.some((p) => p.kind !== 'text' && !(p as { url?: string }).url)) { setMsg('✗ 有内容块尚未上传文件'); return; }
     if (parts.some((p) => p.kind === 'text' && !((p as { content?: string }).content || '').trim())) { setMsg('✗ 有文字块内容为空'); return; }
-    const payload = { ...form, parts, is_free: form.is_free ? 1 : 0 };
+    const payload = { ...form, course_type: form.course_type, parts: parts as NonNullable<MediaCourse['parts']>, is_free: form.is_free ? 1 : 0 };
     if (editId) await apiUpdateCourse(editId, payload);
     else await apiCreateCourse(payload);
     setEditId(null);

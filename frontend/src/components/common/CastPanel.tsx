@@ -11,6 +11,7 @@ import { fetchProfile } from '@/api/profiles';
 import type { CastResult, InputField, ReportSection } from '@/types/engine';
 import type { DivinationRecord } from '@/api/records';
 import BaziResultView from '@/components/bazi/BaziResultView';
+import ZiweiWorkspace from '@/components/ziwei/ZiweiWorkspace';
 import ZiweiResultView from '@/components/ziwei/ZiweiResultView';
 
 /* 权限等级数字映射（用于判断是否可查看） */
@@ -902,7 +903,7 @@ export default function CastPanel() {
       input_data: inputData,
       result_data: result.result as Record<string, unknown>,
       analysis_data: result.analysis as Record<string, unknown> | undefined,
-      report_data: result.report as Record<string, unknown> | undefined,
+      report_data: result.report as unknown as Record<string, unknown> | undefined,
       question: ((inputData.question_type === '其他' && inputData.question_text)
         ? (inputData.question_text as string)
         : (inputData.question_type as string)) || '',
@@ -930,6 +931,7 @@ export default function CastPanel() {
   const userPermNum = PERM_LEVEL[userPerm] ?? 0;
 
   if (!castPanelOpen || !selectedEngine) return null;
+  if (selectedEngine.id === 'ziwei') return <ZiweiWorkspace key={castCustomerId ?? 'standalone'} customerId={castCustomerId} onClose={closeCastPanel} />;
 
   return (
     <>
