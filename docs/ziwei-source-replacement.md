@@ -34,7 +34,7 @@ InsightPanel 公开界面已复用，但来源组件调用的 /api/interpret 服
 
 ## 安装、启动和验证
 
-Node服务的 Windows 安装、内部认证、端口及测试命令详见 `services/ziwei/README.md`。在独立终端启动服务后，再按项目已有方式启动 FastAPI 和 Vite。内部认证值只保存在本机进程环境，不提交到配置或测试报告。
+Node服务的 Windows 安装、内部认证、端口及测试命令详见 `services/ziwei/README.md`。推荐在根目录执行 `python backend/start_local.py`，或在 backend 目录执行原有 `python start_server.py` / Windows start.bat；它们统一管理一个常驻 Node 和一个 FastAPI，自动生成仅进程内共享的随机凭据。另一个终端启动 Vite。`--check-only` 可先检查解释器、依赖及端口；占用或启动失败明确报错，不杀死现有服务。手工 Node/Python 分开启动仅用于高级调试，不是默认开发步骤。
 
 ```powershell
 cd services/ziwei
@@ -60,3 +60,7 @@ npm run build
 `services/ziwei/browser-smoke.cjs` 使用实际 Chromium/Edge 浏览器依次完成落地页导航、公历排盘、重新排盘、农历二月三十排盘。运行前需安装 Playwright JavaScript 包，并准备本机 Chromium/Edge；用进程变量 `PLAYWRIGHT_MODULE` 指向可解析的 Playwright 包、`BROWSER_EXECUTABLE` 指向浏览器、`PYTHON_EXE` 指向后端 Python。没有指定浏览器路径时，使用 Playwright 已安装的浏览器。不要将这些本机路径写入提交。
 
 从仓库根目录执行 `node services/ziwei/browser-smoke.cjs`。该脚本占用独立端口 18766/18000/15173，自动生成临时内部凭据，数据库和上传目录放在系统临时目录（可用 ZIWEI_TEST_OUTPUT 指向已有的专用审计目录），在 finally 结束自己启动的进程。已有进程占用这些端口时先选择独立测试环境，不要终止不属于测试的服务。输出 result.json 及公历、农历截图，均不加入源码提交。
+
+## 后续整改范围
+
+当前版本在原迁移提交9703006上补回紫微记录保存、客户关联和公开设置，并增加统一启动器；未重迁来源核心算法。真实功能入口与未实现能力见 [覆盖矩阵](ziwei-feature-coverage.md)，不能把复制了源文件等同于全部网站功能已迁移。

@@ -2,7 +2,13 @@
 
 源码：cehngze/ziwei-doushu，提交 ff9a1470ebe652e57b9d690f5d01db9a04f47aae。源码许可证见 SOURCE-LICENSE（MIT）。核心源码保留原样；patterns.ts 仅去掉 Next.js 专属 server-only 标记。没有迁移非商业授权课程资料、私有断语库或 AI 服务。
 
-Windows，在此目录运行 `npm ci`。在本机生成至少32字符的随机内部凭据，使用两个终端进程的 `ZIWEI_INTERNAL_TOKEN` 环境变量设置相同值（不要输出或提交该值），再运行 `npm start`。保持该终端运行，再在同样持有凭据的第二终端正常启动 Python 后端。服务只监听 127.0.0.1:8766；可用进程环境变量 ZIWEI_PORT 改端口，Python 后端使用相同值。不要把此端口反向代理到公网。凭据缺失服务拒绝启动；Python也明确拒绝计算，不回退。
+Windows推荐统一启动：先激活项目Python环境，在本目录运行 `npm ci` 安装依赖；回到仓库根目录执行 `python backend/start_local.py`。启动器检查解释器、依赖和两个端口，自动生成只在父子进程环境中的随机强凭据，先等待Node鉴权健康检查，再等待FastAPI健康检查。所有服务仅监听环回地址；任一子服务异常或正常Ctrl+C时，只清理本次启动的子进程。不会停止、复用或接管已有占用端口服务。
+
+可指定 `--port 8000 --ziwei-port 8766`；`--check-only`仅检查不启动。原 `python backend/start_server.py --port 9000` 和激活环境后的 `backend/start.bat` 现在也转入统一受控启动。当前Python解释器由激活环境决定，不再硬编码原机器myenv位置。API-only调试仍可使用原uvicorn命令，但未另启动Node时紫微计算明确503，其他模块保持可用。
+
+仅高级调试需要手动双终端：生成至少32字符随机值，给两个终端相同 `ZIWEI_INTERNAL_TOKEN` 环境变量，再分别 `npm start` 和启动API，手工管理生命周期，不输出或提交凭据。端口可用 `ZIWEI_PORT` 同步设置。不要将内部端口反向代理到公网。缺凭据服务拒绝启动，Python也明确拒绝计算，不回退。
+
+`python -B services/ziwei/launcher-test.py` 从仓库根目录验证正常生命周期、占用端口保留、真实API启动失败清理及注入KeyboardInterrupt异常清理。Windows OS级Ctrl+C广播未自动化验证；强制杀死启动器、断电或系统崩溃不保证执行finally，不作此承诺。
 
 从仓库根目录运行 `python -B services/ziwei/integration-test.py`：测试自动生成仅进程内的随机凭据、启动随机端口服务、使用内存SQLite，完成真实Python适配/FastAPI端点、错误状态、认证与并发流派隔离断言，并在finally停止它自己启动的服务。
 

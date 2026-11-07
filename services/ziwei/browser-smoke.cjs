@@ -8,7 +8,9 @@ const children=[];let browser;
 function spawn(exe,args,cwd,name){const log=fs.openSync(path.join(run,name+'.log'),'w');const p=cp.spawn(exe,args,{cwd,env,stdio:['ignore',log,log],windowsHide:true});children.push(p);return p;}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function ready(url){for(let i=0;i<100;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(1000),headers:url.includes(':18766/')?{Authorization:'Bearer '+token}:{}});if(r.ok)return;}catch{}await sleep(200);}throw Error('Service not ready: '+url);}
+async function requireFree(port){await new Promise((resolve,reject)=>{const server=require('node:net').createServer();server.once('error',()=>reject(new Error('Test port already occupied; existing service untouched: '+port)));server.listen({host:'127.0.0.1',port,exclusive:true},()=>server.close(resolve));});}
 (async()=>{try{
+ await Promise.all([18766,18000,15173].map(requireFree));
 spawn(process.execPath,['--import','tsx','server.ts'],path.join(root,'services/ziwei'),'node');
 const py=`import sys;from pathlib import Path;sys.path.insert(0,${JSON.stringify(root+'/backend')});from zhouyi import config;config.UPLOAD_DIR=Path(${JSON.stringify(run+'/uploads')});config.FRONTEND_DIST_DIR=Path(${JSON.stringify(run+'/missing-dist')});from zhouyi.app import create_app;import uvicorn;uvicorn.run(create_app(),host='127.0.0.1',port=18000,log_level='warning')`;
 spawn(process.env.PYTHON_EXE || 'python',['-B','-c',py],root,'api');

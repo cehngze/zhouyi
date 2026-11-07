@@ -931,7 +931,7 @@ export default function CastPanel() {
   const userPermNum = PERM_LEVEL[userPerm] ?? 0;
 
   if (!castPanelOpen || !selectedEngine) return null;
-  if (selectedEngine.id === 'ziwei') return <ZiweiWorkspace onClose={closeCastPanel} />;
+  if (selectedEngine.id === 'ziwei') return <ZiweiWorkspace key={castCustomerId ?? 'standalone'} customerId={castCustomerId} onClose={closeCastPanel} />;
 
   return (
     <>

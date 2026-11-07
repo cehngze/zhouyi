@@ -191,6 +191,13 @@
       "upstreamSha256": "f16fad9b3c9152cdaa9a847b9eb3241e56b5fb9be65e950f43b4da00f374ff37",
       "migratedSha256": "154f67ac6d48bf9dfd6945f55c2063cbe84cacf49bfe116a078645ec5bc55828",
       "unchanged": false
+    },
+    {
+      "source": "lib/ziwei/share.ts",
+      "target": "services/ziwei/lib/ziwei/share.ts",
+      "upstreamSha256": "706b4b751eae4d99a9435fc673ba4925cf183f4656d682d5785c36997ef5f260",
+      "migratedSha256": "706b4b751eae4d99a9435fc673ba4925cf183f4656d682d5785c36997ef5f260",
+      "unchanged": true
     }
   ]
 }
