@@ -27,6 +27,7 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
   const [leap, setLeap] = useState(false);
   const [brightness, setBrightness] = useState('default');
   const [lateZishi, setLateZishi] = useState('next-day');
+  const [unknownTime, setUnknownTime] = useState(false);
   const [leapMonth, setLeapMonth] = useState('split');
   const [initialData, setInitialData] = useState<Partial<BirthFormState>>({});
   const [profileLoading, setProfileLoading] = useState(customerId != null);
@@ -49,7 +50,7 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
     setSharePublic(false); setError(''); setSaveError('');
     setCalendar('solar'); setLeap(false);
     submitted.current = null; submittedCustomer.current = null;
-    setInitialData({}); setBirthPlace('');
+    setInitialData({}); setBirthPlace(''); setUnknownTime(false);
     setProfileError(false);
     if (customerId == null) { setProfileLoading(false); return; }
     input.current = null;
@@ -57,7 +58,8 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
     setProfileLoading(true);
     fetchProfile(customerId).then(profile => {
       if (cancelled) return;
-      setInitialData(profileToZiweiBirth(profile));
+      const birth = profileToZiweiBirth(profile);
+      setInitialData(birth); setUnknownTime(birth.unknownTime === true);
       setBirthPlace(profile.birth_place || '');
     }).catch(() => { if (!cancelled) { setProfileError(true); setError('档案读取失败，已暂停排盘，请关闭后重新进入。'); } })
       .finally(() => { if (!cancelled) setProfileLoading(false); });
@@ -127,10 +129,11 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
       <label>历法<select value={calendar} onChange={e => setCalendar(e.target.value)}><option value="solar">公历</option><option value="lunar">农历</option></select></label>
       {calendar === 'lunar' && <label><input type="checkbox" checked={leap} onChange={e => setLeap(e.target.checked)} />闰月</label>}
       <label>亮度流派<select value={brightness} onChange={e => setBrightness(e.target.value)}>{['default','QS','XD1','ZZ','XD2'].map(v => <option key={v}>{v}</option>)}</select></label>
-      <label>晚子时<select value={lateZishi} onChange={e => setLateZishi(e.target.value)}><option value="next-day">视为次日</option><option value="current-day">视为当日</option><option value="all-current">日时均当日</option><option value="day-cur-time-next">日当日、时次日</option></select></label>
+      <label>晚子时<select disabled={unknownTime} value={lateZishi} onChange={e => setLateZishi(e.target.value)}><option value="next-day">视为次日</option><option value="current-day">视为当日</option><option value="all-current">日时均当日</option><option value="day-cur-time-next">日当日、时次日</option></select></label>
+      {unknownTime && <p role="status">未知出生时间按照子时假设排盘，不应用晚子时日期偏移。</p>}
       <label>闰月规则<select value={leapMonth} onChange={e => setLeapMonth(e.target.value)}><option value="split">十五日分半</option><option value="prev-month">归本月</option><option value="next-month">归下月</option></select></label>
       <label>出生地点<input aria-label="出生地点备注" value={birthPlace} onChange={e => setBirthPlace(e.target.value)} /></label>
-      {profileLoading ? <p role="status">正在读取关联档案…</p> : profileError ? <p>无法加载此档案，排盘已暂停。</p> : <BirthForm calendarType={calendar as 'solar' | 'lunar'} initialData={initialData} loading={busy} onFormSave={value => { input.current = value; }} onSubmit={() => void submit()} />}
+      {profileLoading ? <p role="status">正在读取关联档案…</p> : profileError ? <p>无法加载此档案，排盘已暂停。</p> : <BirthForm calendarType={calendar as 'solar' | 'lunar'} initialData={initialData} loading={busy} onFormSave={value => { input.current = value; setUnknownTime(value.unknownTime); }} onSubmit={() => void submit()} />}
     </>}
   </div>;
 }

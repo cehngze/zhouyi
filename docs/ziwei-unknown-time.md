@@ -57,3 +57,16 @@
 ## 边界
 
 这是假设命盘，不表示已确定真实时辰；不做自动校时。未知时拒绝钟表修正和时区字段，不能与海外时钟修正组合。高级运限、DST产品入口及未迁移内容保持覆盖矩阵原状态。现有4项high依赖告警、Starlette/httpx弃用及上一轮已记录的测试进程归属不确定性未擅自处理。统一启动器未改，本轮未重复Windows Ctrl+C测试，前轮实际OS信号证据仍见ziwei-final-acceptance.md。仅更新开发分支和PR，不合并main、不部署。
+
+
+## 最终UI收尾：晚子时选择器
+
+基线c0d51c4371bfbd727e6676b8590fe9bebcee81e3。Workspace通过BirthForm既有onFormSave同步unknownTime，未知时间禁用晚子时选择器，并显示“未知出生时间按照子时假设排盘，不应用晚子时日期偏移。”。不会重置lateZishi，切回已知时间恢复原值和交互；客户档案初始未知时间同样禁用。school_config数据结构不变。BirthForm、Node服务及algorithm.ts均无需修改。
+
+本轮实际命令与结果：
+
+- frontend：`npm run test:ziwei-ui`，86断言通过；`npm run build`，TypeScript检查与520模块生产构建通过。
+- 根：`node services/ziwei/browser-business.cjs`，真实Edge8用例105断言通过。已知可用、未知禁用及提示、反复切换后保留current-day并恢复可用、未知hour=0排盘和保存成功，历史提示及原业务流程继续通过。证据位于脚本输出的临时目录，不提交凭据或数据库。首轮新增定位器使用过严的exact标签匹配超时，修正为既有标签定位后重跑通过，无算法改动。
+- services/ziwei：原`node --import tsx source-differential.test.ts <source-root>`，600组独立来源差分通过；`node --import tsx unknown-time.test.ts <source-root>`，160组独立未知时间完整命盘对比及52项检查通过。运行前依原文设置NODE_PATH。
+
+本轮仅4文件：frontend/src/components/ziwei/ZiweiWorkspace.tsx、frontend/scripts/test-ziwei-ui.mjs、services/ziwei/browser-business.cjs、本文档。现有依赖告警等边界不变。不合并main、不部署，PR保持Draft。

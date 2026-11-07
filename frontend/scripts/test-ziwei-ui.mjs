@@ -30,7 +30,8 @@ try {
   const workspace = renderToStaticMarkup(React.createElement(Workspace, { onClose() {} }));
   assert.match(workspace, /公历/);
   assert.match(workspace, /农历/);
-  assert.match(workspace, /晚子时/);
+  assert.match(workspace, /晚子时<select(?![^>]*disabled)[^>]*>/);
+  assert.doesNotMatch(workspace, /未知出生时间按照子时假设排盘，不应用晚子时日期偏移/);
   assert.match(workspace, /闰月规则/);
   assert.match(workspace, /关闭紫微排盘/);
   assert.doesNotMatch(workspace, /value="origin-month"/);
@@ -109,7 +110,7 @@ try {
   assert.match(unknownForm, /子时（23:00—01:00）假设排盘/);
   assert.match(unknownForm, /select disabled/);
   assert.doesNotMatch(unknownForm, /type="submit" disabled/);
-  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 85 assertions (including 9 gender mapping/render cases and standalone confirmation)');
+  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 86 assertions (including 9 gender mapping/render cases and standalone confirmation)');
 } finally {
   await vite.close();
 }
