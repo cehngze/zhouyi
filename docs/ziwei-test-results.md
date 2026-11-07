@@ -59,3 +59,8 @@
 可复现脚本：[真实业务浏览器](../services/ziwei/browser-business.cjs)、[原始浏览器](../services/ziwei/browser-smoke.cjs)、[记录API](../services/ziwei/records-test.py)、[启动生命周期](../services/ziwei/launcher-test.py)、[独立来源差分](../services/ziwei/source-differential.test.ts)。
 
 功能是否有UI/API/库函数入口及未迁移范围，以[真实功能覆盖矩阵](ziwei-feature-coverage.md)为准。本轮没有修改来源核心算法或重迁旧代码，没有部署或合并main。
+
+
+## 最终小范围整改复验
+
+后续性别确认和真实Win32 Ctrl+C验证以[最终整改报告](ziwei-final-acceptance.md)为准。前述“OS级信号未验证”是上一轮历史状态，本轮已完成独立真实控制台CTRL_C_EVENT测试；并未宣称人工键盘、窗口关闭或OS强杀均已覆盖。

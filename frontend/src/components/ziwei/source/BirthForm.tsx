@@ -17,7 +17,7 @@ export interface BirthFormState {
   province: string;
   city: string;
   longitude: number;
-  gender: 'male' | 'female';
+  gender: 'male' | 'female' | '';
 }
 
 interface BirthFormProps {
@@ -63,7 +63,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     province: initialData?.province ?? '',
     city: initialData?.city ?? '',
     longitude: initialData?.longitude ?? 120,
-    gender: initialData?.gender ?? 'male',
+    gender: initialData?.gender === 'male' || initialData?.gender === 'female' ? initialData.gender : '',
   });
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -97,7 +97,9 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
   const m = parseInt(form.month) || 0;
   const d = parseInt(form.day) || 0;
 
+  const genderConfirmed = form.gender === 'male' || form.gender === 'female';
   const errors = {
+    gender: genderConfirmed ? '' : '请选择并确认性别后排盘',
     year: !form.year ? '请选择出生年份'
       : y < 1900 || y > 2026 ? '年份范围：1900–2026'
       : '',
@@ -115,7 +117,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     !!form.year && !!form.month && !!form.day && !errors.year && !errors.month && !errors.day,
     !!form.province && !!form.city,
     form.unknownTime || (!!form.clockHour && !!form.clockMinute),
-    true, // 性别有默认值
+    genderConfirmed,
   ];
   const completedSteps = steps.filter(Boolean).length;
 
@@ -146,7 +148,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     e.preventDefault();
     setSubmitAttempted(true);
     setTouched({ year: true, month: true, day: true });
-    if (hasError) return;
+    if (hasError || (form.gender !== 'male' && form.gender !== 'female')) return;
     onFormSave?.({ ...form });
     onSubmit({ year: y, month: m, day: d, hour: branch, gender: form.gender, name: form.name || undefined, province: form.province || undefined, city: form.city || undefined, longitude: form.province ? form.longitude : undefined });
   };
@@ -408,6 +410,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               <motion.button
                 key={g}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setForm({ ...form, gender: g })}
                 whileTap={{ scale: 0.97 }}
                 style={{
@@ -429,6 +432,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
           })}
         </div>
       </div>
+
+      {!genderConfirmed && <p role="alert" style={{ color: errorClr }}>请选择并确认性别后排盘</p>}
 
       {/* ── 确认信息 Summary Chip ── */}
       <AnimatePresence>
@@ -460,7 +465,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
       {/* ── 提交按钮 ── */}
       {!hideSubmit && <motion.button
         type="submit"
-        disabled={loading}
+        disabled={loading || !genderConfirmed}
         whileHover={loading ? {} : { scale: 1.01 }}
         whileTap={loading ? {} : { scale: 0.98 }}
         style={{

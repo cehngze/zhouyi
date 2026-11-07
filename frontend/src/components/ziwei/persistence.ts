@@ -17,7 +17,8 @@ export function profileToZiweiBirth(profile: Profile): Partial<BirthFormState> {
   return {
     name: profile.name, year, month: month ? String(Number(month)) : '', day: day ? String(Number(day)) : '',
     ...(match ? { clockHour: String(Number(match[1])), clockMinute: String(Number(match[2])), unknownTime: false } : { unknownTime: true }),
-    gender: profile.gender === '女' || profile.gender === 'female' ? 'female' : 'male',
+    gender: profile.gender === '女' || profile.gender === 'female' ? 'female'
+      : profile.gender === '男' || profile.gender === 'male' ? 'male' : '',
     ...(selected ? { province: selected.province.name, city: selected.city.name, longitude: selected.city.longitude } : {}),
   };
 }

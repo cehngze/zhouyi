@@ -8,7 +8,7 @@ Windows推荐统一启动：先激活项目Python环境，在本目录运行 `np
 
 仅高级调试需要手动双终端：生成至少32字符随机值，给两个终端相同 `ZIWEI_INTERNAL_TOKEN` 环境变量，再分别 `npm start` 和启动API，手工管理生命周期，不输出或提交凭据。端口可用 `ZIWEI_PORT` 同步设置。不要将内部端口反向代理到公网。缺凭据服务拒绝启动，Python也明确拒绝计算，不回退。
 
-`python -B services/ziwei/launcher-test.py` 从仓库根目录验证正常生命周期、占用端口保留、真实API启动失败清理及注入KeyboardInterrupt异常清理。Windows OS级Ctrl+C广播未自动化验证；强制杀死启动器、断电或系统崩溃不保证执行finally，不作此承诺。
+`python -B services/ziwei/launcher-test.py` 从仓库根目录验证正常生命周期、占用端口保留、真实API启动失败清理及注入KeyboardInterrupt异常清理。另运行 `python -B services/ziwei/windows-console-test.py`，在独立真实Windows控制台中发送OS级CTRL_C_EVENT并验证排盘、子进程退出和端口释放；不是异常注入，也不等于人工键盘/Windows Terminal关闭测试。强制杀死启动器、断电或系统崩溃不保证执行finally，不作此承诺。
 
 从仓库根目录运行 `python -B services/ziwei/integration-test.py`：测试自动生成仅进程内的随机凭据、启动随机端口服务、使用内存SQLite，完成真实Python适配/FastAPI端点、错误状态、认证与并发流派隔离断言，并在finally停止它自己启动的服务。
 

@@ -72,6 +72,7 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
     if (profileLoading || profileError) return;
     if (!input.current) return;
     const f = input.current;
+    if (f.gender !== 'male' && f.gender !== 'female') { setError('请选择并确认性别后排盘'); return; }
     if (f.unknownTime) { setError('完整排盘需要已知出生时间，请填写时间。'); return; }
     const epoch = ++requestEpoch.current;
     const activeCustomerId = customerId;

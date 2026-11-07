@@ -69,7 +69,23 @@ try {
   assert.equal(privateRecord.customer_id, null);
   assert.equal(privateRecord.is_public, 0);
   assert.throws(() => makeZiweiRecord({ result: {} }, {}, null, false), /缺少来源命盘/);
-  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 38 assertions');
+  for (const gender of ['', undefined, null, 'unknown', '其他']) {
+    const mapped = profileToZiweiBirth({ name: 'missing-gender', gender });
+    assert.equal(mapped.gender, '');
+    const html = renderToStaticMarkup(React.createElement(BirthForm, { onSubmit() { throw Error('Must not submit'); }, initialData: { ...mapped, year: '1990', month: '5', day: '9' } }));
+    assert.match(html, /请选择并确认性别后排盘/);
+    assert.match(html, /type="submit" disabled/);
+    assert.doesNotMatch(html, /aria-pressed="true"/);
+  }
+  for (const [gender, expected] of [['男','male'],['male','male'],['女','female'],['female','female']]) {
+    const mapped = profileToZiweiBirth({ name: 'known-gender', gender });
+    assert.equal(mapped.gender, expected);
+    const html = renderToStaticMarkup(React.createElement(BirthForm, { onSubmit() {}, initialData: mapped }));
+    assert.match(html, /aria-pressed="true"/);
+    assert.doesNotMatch(html, /请选择并确认性别后排盘/);
+  }
+  assert.match(empty, /type="submit" disabled/);
+  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 71 assertions (including 9 gender mapping/render cases and standalone confirmation)');
 } finally {
   await vite.close();
 }

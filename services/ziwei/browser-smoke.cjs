@@ -25,7 +25,7 @@ async function choose(optionText,value){await panel.locator('select').filter({ha
 await panel.getByPlaceholder('请输入姓名').fill('迁移验收样例');
 await choose('年份','1990');await choose('月份','5');await choose('日期','15');
 const responseWait=page.waitForResponse(r=>r.url().includes('/engines/ziwei/cast')&&r.request().method()==='POST');
-await panel.locator('button[type=submit]').click();const response=await responseWait;assert.equal(response.status(),200);const data=await response.json();assert.equal(data.result.source_chart.palaces.length,12);assert.match(data.result.algorithm_source,/ff9a147/);await panel.getByText('重新排盘',{exact:true}).waitFor();
+if(await panel.locator('[aria-pressed=true]').count()===0)await panel.getByRole('button',{name:'♂ 男',exact:true}).click();await panel.locator('button[type=submit]').click();const response=await responseWait;assert.equal(response.status(),200);const data=await response.json();assert.equal(data.result.source_chart.palaces.length,12);assert.match(data.result.algorithm_source,/ff9a147/);await panel.getByText('重新排盘',{exact:true}).waitFor();
 // 来源命盘逐宫入场动画结束后再做宫位交互与截图，避免把中间帧作为视觉证据。
 await page.waitForTimeout(1200);
 assert.equal(await panel.locator('.absolute').first().evaluate(e=>getComputedStyle(e).position),'absolute');
@@ -34,7 +34,7 @@ await panel.getByText('夫妻',{exact:true}).first().click();
 assert.match(await panel.locator('section h3').textContent(),/夫妻/);
 await page.screenshot({path:path.join(run,'solar-chart.png'),fullPage:true});
 await panel.getByText('重新排盘',{exact:true}).click();await panel.locator('select').first().selectOption('lunar');await choose('年份','2024');await choose('月份','2');await choose('日期','30');
-const lunarWait=page.waitForResponse(r=>r.url().includes('/engines/ziwei/cast')&&r.request().method()==='POST');await panel.locator('button[type=submit]').click();const lunarResponse=await lunarWait;assert.equal(lunarResponse.status(),200);const lunar=await lunarResponse.json();assert.equal(lunar.result.source_chart.palaces.length,12);await panel.getByText('重新排盘',{exact:true}).waitFor();assert.deepEqual(errors,[]);await page.waitForTimeout(1200);await page.screenshot({path:path.join(run,'lunar-chart.png'),fullPage:true});
+const lunarWait=page.waitForResponse(r=>r.url().includes('/engines/ziwei/cast')&&r.request().method()==='POST');if(await panel.locator('[aria-pressed=true]').count()===0)await panel.getByRole('button',{name:'♂ 男',exact:true}).click();await panel.locator('button[type=submit]').click();const lunarResponse=await lunarWait;assert.equal(lunarResponse.status(),200);const lunar=await lunarResponse.json();assert.equal(lunar.result.source_chart.palaces.length,12);await panel.getByText('重新排盘',{exact:true}).waitFor();assert.deepEqual(errors,[]);await page.waitForTimeout(1200);await page.screenshot({path:path.join(run,'lunar-chart.png'),fullPage:true});
 assert.deepEqual(unavailableAiRequests,[]);
 const result={status:'PASS',cases:2,assertions:10,browser:'headless Microsoft Edge',flow:'Actual landing/navigation/forms → Vite proxy → FastAPI → authenticated Node service → native chart; palace interaction, scoped styles, no unavailable AI calls',evidence:run};fs.writeFileSync(path.join(run,'result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }catch(e){console.error(e.stack);console.error('EVIDENCE '+run);process.exitCode=1;}finally{if(browser)await browser.close();for(const p of children)p.kill();}})();
