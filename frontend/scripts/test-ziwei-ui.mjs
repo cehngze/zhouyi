@@ -85,7 +85,31 @@ try {
     assert.doesNotMatch(html, /请选择并确认性别后排盘/);
   }
   assert.match(empty, /type="submit" disabled/);
-  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 71 assertions (including 9 gender mapping/render cases and standalone confirmation)');
+  const { hasZiHourAssumption, ZI_HOUR_NOTICE } = await vite.ssrLoadModule('/src/components/ziwei/persistence.ts');
+  const { calculate } = await vite.ssrLoadModule('/@fs/' + new URL('../../services/ziwei/server.ts', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const unknownInput = { year: 1990, month: 5, day: 15, gender: 'female', unknown_time: true, time_assumption: 'zi-hour', calendar_type: 'solar', is_leap_month: false, school_config: { brightnessSchool: 'QS', lateZishi: 'next-day', leapMonth: 'split' } };
+  const unknownChart = calculate(unknownInput);
+  const unknownResponse = { result: { source_chart: unknownChart } };
+  const unknownRecord = makeZiweiRecord(unknownResponse, unknownInput, 37, true);
+  assert.deepEqual(unknownRecord.input_data, unknownInput);
+  assert.equal(unknownRecord.customer_id, 37);
+  assert.equal(unknownRecord.is_public, 1);
+  assert.equal('hour' in unknownRecord.input_data, false);
+  assert.equal('minute' in unknownRecord.input_data, false);
+  assert.equal(hasZiHourAssumption(unknownRecord.result_data.source_chart), true);
+  assert.equal(hasZiHourAssumption({}), false);
+  assert.throws(() => makeZiweiRecord(unknownResponse, { ...unknownInput, hour: 0 }, null, false), /虚构钟表时间/);
+  assert.throws(() => makeZiweiRecord({ result: { source_chart: {} } }, unknownInput, null, false), /缺少子时假设/);
+  const history = renderToStaticMarkup(React.createElement(SourceResult, { result: { result: unknownRecord.result_data } }));
+  assert.ok(history.includes(ZI_HOUR_NOTICE));
+  const knownChart = calculate({ year: 1990, month: 5, day: 15, hour: 8, gender: 'female' });
+  const knownHistory = renderToStaticMarkup(React.createElement(SourceResult, { result: { result: { source_chart: knownChart } } }));
+  assert.equal(knownHistory.includes(ZI_HOUR_NOTICE), false);
+  const unknownForm = renderToStaticMarkup(React.createElement(BirthForm, { onSubmit() {}, initialData: { year: '1990', month: '5', day: '15', gender: 'female', unknownTime: true } }));
+  assert.match(unknownForm, /子时（23:00—01:00）假设排盘/);
+  assert.match(unknownForm, /select disabled/);
+  assert.doesNotMatch(unknownForm, /type="submit" disabled/);
+  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 85 assertions (including 9 gender mapping/render cases and standalone confirmation)');
 } finally {
   await vite.close();
 }

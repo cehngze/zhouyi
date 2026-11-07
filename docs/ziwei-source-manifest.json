@@ -140,7 +140,7 @@
       "source": "components/BirthForm.tsx",
       "target": "frontend/src/components/ziwei/source/BirthForm.tsx",
       "upstreamSha256": "79545182ba4c1dad29f9522b2760a8d6ecaad11a50d697e89b8f296c3f62a44d",
-      "migratedSha256": "45518368ed4086c37479a2d3ee6c712fc4f877a8e5147657888a8219690649ee",
+      "migratedSha256": "2a1971cc7deb34ee374bc3012fdcc5309b8dc32cebe14824bd3774f2e8f7682a",
       "unchanged": false
     },
     {

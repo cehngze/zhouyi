@@ -7,6 +7,7 @@
 | 能力 | 来源证据 | 目标实际状态及入口 | 限制 |
 | --- | --- | --- | --- |
 | 基础命盘、命身宫、十二宫、十四主星/辅煞、五行局 | algorithm.ts/types.ts | **UI**：术数→紫微，BirthForm→公共cast API→来源ChartBoard/PalaceCell | 不使用旧Python算法；原始钟表时与来源时辰索引分别校验 |
+| 未知出生时间子时假设 | 来源BirthForm unknownTime→地支0 | **UI**：勾选后禁用钟表输入、使用hour索引0；记录及历史显示明确假设提示 | 日期不作晚子偏移，农历仍换算；无真实钟表时间，不做真太阳时或钟表平移 |
 | 公历、农历与闰月输入 | lunar-solar.ts及来源表单 | **UI**：历法与闰月开关；后端严格验证真实日期 | 农历二月三十不能按公历规则提前拒绝 |
 | 晚子规则、闰月口径 | true-solar-time.ts/school-config.ts/algorithm opts | **UI**：独立晚子和闰月选项 | 只声明实际接通规则，不以配置类型存在推定实现 |
 | 星曜亮度流派 | setBrightnessSchool/school-data.ts | **UI**：default/QS/XD1/ZZ/XD2 | 每请求同步设置和恢复；并发隔离有断言 |
@@ -38,3 +39,5 @@
 库函数需要在服务目录通过 TypeScript 导入 `lib/ziwei/sihua`、`yunxian-context`、`shier-shen` 或 `dst-cn`，使用 `node --import tsx` 运行。`library-api.test.ts` 和来源回归脚本提供可复现调用实例；它们不是一个新增公开网络服务。
 
 后续每次扩展必须同步更新本表与对应真实测试。仅复制文件、SSR渲染或编译成功，都不能提升为已完成端到端功能。
+
+未知时间接口、独立来源对比与历史展示证据见[子时假设整改报告](ziwei-unknown-time.md)。

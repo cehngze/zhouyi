@@ -11,6 +11,7 @@
     "server.ts",
     "lib/ziwei/**/*.ts",
     "components/BirthForm.ts",
-    "scripts/regression/**/*.ts"
+    "scripts/regression/**/*.ts",
+    "unknown-time.test.ts"
   ]
 }

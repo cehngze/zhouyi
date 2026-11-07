@@ -127,7 +127,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
     ? [
         `${y}年${m}月${d}日`,
         form.city || (form.province ? form.province : ''),
-        form.unknownTime ? '时辰不详' : `${SHICHEN_NAMES[branch]}时`,
+        form.unknownTime ? '子时假设（出生时间不详）' : `${SHICHEN_NAMES[branch]}时`,
         form.gender === 'male' ? '男' : '女',
       ].filter(Boolean).join(' · ')
     : '';
@@ -354,6 +354,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
         <div style={{ borderRadius: '14px', padding: '12px', background: panelBg, border: `1px solid ${panelBorder}`, opacity: form.unknownTime ? 0.45 : 1, pointerEvents: form.unknownTime ? 'none' : 'auto', transition: 'opacity 0.2s' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
             <select
+              disabled={form.unknownTime}
               value={form.clockHour}
               onChange={e => setForm({ ...form, clockHour: e.target.value })}
               style={inputStyle}
@@ -363,6 +364,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               ))}
             </select>
             <select
+              disabled={form.unknownTime}
               value={form.clockMinute}
               onChange={e => setForm({ ...form, clockMinute: e.target.value })}
               style={inputStyle}
@@ -372,7 +374,8 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               ))}
             </select>
           </div>
-          {/* 真太阳时结果 */}
+          {/* 已知时间才展示真太阳时；假设不等于实际午夜。 */}
+          {!form.unknownTime && <>
           <div style={{ textAlign: 'center', padding: '4px 0' }}>
             <span style={{ fontSize: '10px', color: isDark ? 'rgba(170,195,220,0.75)' : 'rgba(140,100,20,0.5)' }}>真太阳时 → </span>
             <span style={{ fontSize: '15px', color: goldText, fontWeight: 600, letterSpacing: '0.08em' }}>
@@ -384,6 +387,7 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
               </span>
             )}
           </div>
+          </>}
         </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: '7px', marginTop: '8px', cursor: 'pointer' }}>
           <input
@@ -393,10 +397,12 @@ export default function BirthForm({ onSubmit, loading, initialData, onFormSave, 
             style={{ width: '14px', height: '14px', borderRadius: '4px', cursor: 'pointer' }}
           />
           <span style={{ fontSize: '10px', color: isDark ? 'rgba(165,185,210,0.7)' : 'rgba(140,100,20,0.45)' }}>
-            不知道出生时间，以子时（23:00–01:00）起盘
+            不知道出生时间，按照子时（23:00—01:00）假设排盘
           </span>
         </label>
       </div>
+
+      {form.unknownTime && <p role="status">出生时间不详，按照子时（23:00—01:00）假设排盘；不进行真太阳时校正。</p>}
 
       {/* ── 性别 ── */}
       <div style={{ marginBottom: '20px' }}>

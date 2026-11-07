@@ -21,3 +21,8 @@ POST /chart，Content-Type application/json，最多16KiB。输入 year/month/da
 school_config仅支持来源公开实现中可验证的brightnessSchool、leapMonth、lateZishi。其他配置不同于来源默认值时拒绝，不伪造不存在的school-patches功能。钟表预处理复用来源true-solar-time/lunar-solar；不自动猜测夏令时，原始钟表应由用户确认是否已转换成标准时间。明确设置clock_adjust_minutes（整数、绝对值不超过180）可调用来源clock-adjust平移，跨日必须手动确认原始日期而不是自动猜测；utc_offset_minutes可指定出生地标准时区分钟偏移。
 
 来源含全局亮度状态，服务的设置、同步计算、finally恢复之间没有await，避免并发请求的流派污染。请求和响应不写出生信息日志。模式识别保留来源规则，不表示断语已作专业审定。
+
+
+未知出生时间：请求使用 `unknown_time: true, time_assumption: "zi-hour"`，必须省略hour/minute/clockHour/clockMinute/clock_adjust_minutes/utc_offset_minutes及source_birth；矛盾字段直接拒绝，不静默把钟表当0。经度可保留合法范围资料，但不参与未知时辰计算。原始日期只作正常历法转换，不作lateZishi日期偏移，直接生成BirthInfo.hour=0。响应附unknown_time/time_assumption，且无虚构origInput。已知时间路径不变；unknown_time为非布尔、假设值不合法或只有假设而无true均拒绝。
+
+在服务目录设置NODE_PATH后执行 `node --import tsx unknown-time.test.ts <source-root>`，独立对照来源generateChart(hour:0)，不是迁移算法自比；原source-differential.test.ts的600组逻辑不改。详细契约与测试见docs/ziwei-unknown-time.md。

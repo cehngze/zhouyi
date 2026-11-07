@@ -1,3 +1,4 @@
+import { hasZiHourAssumption, ZI_HOUR_NOTICE } from './persistence';
 import type { CastResult } from '@/types/engine';
 import type { ZiweiChart } from './source/lib/types';
 import ChartBoard from './source/ChartBoard';
@@ -10,5 +11,5 @@ import './source-utilities.css';
 export default function SourceResult({ result }: { result: CastResult }) {
   const [palace, setPalace] = useState<Palace | null>(null);
   const chart = result.result.source_chart as ZiweiChart | undefined;
-  return chart?.palaces ? <div className="ziwei-source"><ChartBoard chart={chart} onPalaceSelect={setPalace} /><InsightPanel chart={chart} selectedPalace={palace} /></div> : <p>旧记录不含来源命盘，请重新排盘。</p>;
+  return chart?.palaces ? <div className="ziwei-source">{hasZiHourAssumption(chart) && <p role="status">{ZI_HOUR_NOTICE}</p>}<ChartBoard chart={chart} onPalaceSelect={setPalace} /><InsightPanel chart={chart} selectedPalace={palace} /></div> : <p>旧记录不含来源命盘，请重新排盘。</p>;
 }

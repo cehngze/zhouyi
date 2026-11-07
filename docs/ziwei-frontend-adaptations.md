@@ -62,3 +62,8 @@ npm run build
 ## 最终验收前性别确认修复
 
 BirthFormState允许空性别，仅表单状态可为空；原生命盘BirthInfo及核心算法类型未改。档案只将男/male、女/female映射为已知性别，其他值保留未确认。独立入口也无隐式默认，使用原有男女按钮点选即可继续。表单禁用提交、handleSubmit及Workspace提交前校验，防止Enter/程序触发绕过；已知档案正常预填。来源BirthForm为界面适配，manifest仅更新目标哈希，来源哈希未变。验收见[最终小范围整改](ziwei-final-acceptance.md)。
+
+
+## 未知时间子时假设
+
+保留来源unknownTime→原生hour索引0规则。BirthForm明确禁用钟表下拉并显示假设，不再显示假真太阳时结果；Workspace以unknown_time/time_assumption提交且不发送hour/minute。来源算法文件不改；仅界面BirthForm目标指纹更新。SourceResult按source_chart持久化标识显示假设，Workspace增加只读紫微历史查看入口，缺少来源结构的旧记录仍提示重排。详见ziwei-unknown-time.md。

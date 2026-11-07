@@ -25,6 +25,10 @@ export function profileToZiweiBirth(profile: Profile): Partial<BirthFormState> {
 
 /** 使用既有记录 API 数据结构；完整保留来源命盘和此次实际提交输入，而非易变表单状态。 */
 export function makeZiweiRecord(response: CastResult, submitted: Record<string, unknown>, customerId: number | null, isPublic: boolean): DivinationRecord {
+  if (submitted.unknown_time === true) {
+    if (submitted.time_assumption !== 'zi-hour' || !hasZiHourAssumption(response.result.source_chart)) throw new Error('未知时间命盘缺少子时假设标识');
+    for (const key of ['hour', 'minute', 'clockHour', 'clockMinute']) if (key in submitted) throw new Error('未知时间不得保存虚构钟表时间');
+  }
   if (!response.result.source_chart) throw new Error('记录缺少来源命盘');
   return {
     engine_type: 'ziwei', customer_id: customerId, input_data: structuredClone(submitted),
@@ -32,4 +36,13 @@ export function makeZiweiRecord(response: CastResult, submitted: Record<string, 
     report_data: response.report as unknown as Record<string, unknown>,
     tags: customerId != null ? '已排盘' : '', question: '', is_public: isPublic ? 1 : 0,
   };
+}
+
+
+export const ZI_HOUR_NOTICE = "出生时间不详，本命盘按照子时（23:00—01:00）假设排盘。";
+
+/** 命盘元数据随完整source_chart保存，因此历史展示不依赖当前表单。 */
+export function hasZiHourAssumption(chart: unknown): boolean {
+  return !!chart && typeof chart === "object" && "unknown_time" in chart && chart.unknown_time === true
+    && "time_assumption" in chart && chart.time_assumption === "zi-hour";
 }

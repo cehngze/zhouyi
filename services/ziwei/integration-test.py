@@ -52,6 +52,13 @@ try:
         assert_check(exc.code == 401)
     base = {'year':1990,'month':5,'day':15,'hour':10,'gender':'male'}
     engine = ZiweiEngine()
+    unknown = {'year':1990,'month':5,'day':15,'gender':'female','unknown_time':True,'time_assumption':'zi-hour'}
+    assumed = engine.run(unknown)['result']['source_chart']
+    assert_check(assumed['birthInfo']['hour'] == 0)
+    assert_check(assumed['unknown_time'] is True and assumed['time_assumption'] == 'zi-hour')
+    assert_check('origInput' not in assumed['birthInfo'])
+    native = engine.run({'source_birth':{'year':1990,'month':5,'day':15,'hour':0,'gender':'female','name':''}})['result']['source_chart']
+    assert_check({k:v for k,v in assumed.items() if k not in ('unknown_time','time_assumption')} == native)
     result = engine.run(base)
     chart = result['result']['source_chart']
     assert_check(len(chart['palaces']) == 12)
@@ -79,6 +86,12 @@ try:
     app = FastAPI()
     app.include_router(router, prefix='/api/v1')
     with TestClient(app) as client:
+        response=client.post('/api/v1/engines/ziwei/cast',json={'engine_id':'ziwei','input_data':unknown})
+        assert_check(response.status_code==200)
+        assert_check(response.json()['result']['source_chart']==assumed)
+        for patch in [{'unknown_time':'true'}, {'time_assumption':'midnight'}, {'hour':0}, {'clock_adjust_minutes':60}]:
+            response=client.post('/api/v1/engines/ziwei/cast',json={'engine_id':'ziwei','input_data':dict(unknown,**patch)})
+            assert_check(response.status_code==422)
         response=client.post('/api/v1/engines/ziwei/cast',json={'engine_id':'ziwei','input_data':base,'permission_level':'super_admin'})
         assert_check(response.status_code==200)
         assert_check(len(response.json()['result']['source_chart']['palaces'])==12)
