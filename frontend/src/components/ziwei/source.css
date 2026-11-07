@@ -1,0 +1,4 @@
+.ziwei-source { --t-bg: #fff; --t-surface: #f8f6fc; --t-card: #f8f6fc; --t-border: #ded7e8; --t-text: #241a30; --t-muted: #766d80; --t-faint: #8c8298; --t-gold: #956c28; color: var(--t-text); box-shadow: 0 0 0 100vmax #0008; }
+.ziwei-source input,.ziwei-source select { padding: 8px; border: 1px solid var(--t-border); border-radius: 6px; color: var(--t-text); background: white; }
+.ziwei-source button { padding: 8px 12px; border: 1px solid var(--t-border); border-radius: 6px; }
+.ziwei-source h2,.ziwei-source h3 { margin: 12px 0; }

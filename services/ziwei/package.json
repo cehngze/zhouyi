@@ -1,0 +1,1 @@
+{"name":"zhouyi-ziwei-service","private":true,"type":"module","scripts":{"start":"tsx server.ts","test":"node run-regression.mjs","typecheck":"tsc --noEmit"},"dependencies":{"iztro":"2.6.1","lunar-javascript":"1.7.7","tsx":"4.23.15"},"devDependencies":{"typescript":"5.9.3","@types/node":"24.13.3"}}

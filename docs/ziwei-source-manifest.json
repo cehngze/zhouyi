@@ -1,0 +1,196 @@
+{
+  "repository": "https://github.com/cehngze/ziwei-doushu",
+  "commit": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+  "license": "MIT",
+  "entries": [
+    {
+      "source": "lib/ziwei/algorithm.ts",
+      "target": "services/ziwei/lib/ziwei/algorithm.ts",
+      "upstreamSha256": "18a85a569c6ef942db8b02d2a0dca035bca0f13a369b0088aec1e3f513309d15",
+      "migratedSha256": "18a85a569c6ef942db8b02d2a0dca035bca0f13a369b0088aec1e3f513309d15",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/cities.ts",
+      "target": "services/ziwei/lib/ziwei/cities.ts",
+      "upstreamSha256": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9",
+      "migratedSha256": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/clock-adjust.ts",
+      "target": "services/ziwei/lib/ziwei/clock-adjust.ts",
+      "upstreamSha256": "776f199c477ca2efbfdf2517866db50ca420faad358bc9987c47f3fec7b2ba2f",
+      "migratedSha256": "776f199c477ca2efbfdf2517866db50ca420faad358bc9987c47f3fec7b2ba2f",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/constants.ts",
+      "target": "services/ziwei/lib/ziwei/constants.ts",
+      "upstreamSha256": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+      "migratedSha256": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/db-analysis.ts",
+      "target": "services/ziwei/lib/ziwei/db-analysis.ts",
+      "upstreamSha256": "636daecb042d1ad0120602ac2edc1839f15a8e022a68358e20697b2a3a96cc1a",
+      "migratedSha256": "636daecb042d1ad0120602ac2edc1839f15a8e022a68358e20697b2a3a96cc1a",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/dst-cn.ts",
+      "target": "services/ziwei/lib/ziwei/dst-cn.ts",
+      "upstreamSha256": "06b39645faa1a625614cb31cc19c604092abd32bfbed55caa0d40437c9bf8b84",
+      "migratedSha256": "06b39645faa1a625614cb31cc19c604092abd32bfbed55caa0d40437c9bf8b84",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/famous.ts",
+      "target": "services/ziwei/lib/ziwei/famous.ts",
+      "upstreamSha256": "1d135a2772761c6cfa7a8368042210e6704addbf55db9c479d1034c49c2b3a38",
+      "migratedSha256": "1d135a2772761c6cfa7a8368042210e6704addbf55db9c479d1034c49c2b3a38",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/heming-knowledge.ts",
+      "target": "services/ziwei/lib/ziwei/heming-knowledge.ts",
+      "upstreamSha256": "f82c88881771775720dadedd3f92276e0db31e56a7921ba8adf6648e51d7d179",
+      "migratedSha256": "f82c88881771775720dadedd3f92276e0db31e56a7921ba8adf6648e51d7d179",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/lunar-javascript.d.ts",
+      "target": "services/ziwei/lib/ziwei/lunar-javascript.d.ts",
+      "upstreamSha256": "507e9f20c4dc835dacede0354271500582d22071fd65d9a7e6c5396cdc58861d",
+      "migratedSha256": "507e9f20c4dc835dacede0354271500582d22071fd65d9a7e6c5396cdc58861d",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/lunar-solar.ts",
+      "target": "services/ziwei/lib/ziwei/lunar-solar.ts",
+      "upstreamSha256": "5fdebda6ab16aa96b8cfc2efe2311e5bf2f4d5af130780d0a853a014a60474f0",
+      "migratedSha256": "5fdebda6ab16aa96b8cfc2efe2311e5bf2f4d5af130780d0a853a014a60474f0",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/patterns.ts",
+      "target": "services/ziwei/lib/ziwei/patterns.ts",
+      "upstreamSha256": "dfc6bb04c312258b14396c1c138200fe2c370466a732676b2027dbfa7eb7fb8a",
+      "migratedSha256": "3e8f2f24d4fa512c3627266461b0feae04d4975290051404962fe995c5016ab9",
+      "unchanged": false
+    },
+    {
+      "source": "lib/ziwei/school-config.ts",
+      "target": "services/ziwei/lib/ziwei/school-config.ts",
+      "upstreamSha256": "6fa2e06dd2332201e29c5dbdec1951639268d408fbf59a67c35858ec6d5b198b",
+      "migratedSha256": "6fa2e06dd2332201e29c5dbdec1951639268d408fbf59a67c35858ec6d5b198b",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/school-data.ts",
+      "target": "services/ziwei/lib/ziwei/school-data.ts",
+      "upstreamSha256": "029dc0b4491eecbcefa47002bae9bd2745260ff92d4f9765bd50ed8e4f851bd1",
+      "migratedSha256": "029dc0b4491eecbcefa47002bae9bd2745260ff92d4f9765bd50ed8e4f851bd1",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/school-tables.generated.ts",
+      "target": "services/ziwei/lib/ziwei/school-tables.generated.ts",
+      "upstreamSha256": "182a255d0121cd4f5f692ad2b29780c3fa36f3e1861768062c3b89b31fca196c",
+      "migratedSha256": "182a255d0121cd4f5f692ad2b29780c3fa36f3e1861768062c3b89b31fca196c",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/shier-shen.ts",
+      "target": "services/ziwei/lib/ziwei/shier-shen.ts",
+      "upstreamSha256": "1ea6c4d27298ea776f8ddac5212ca41c9832f1eccc8450d2cb109080d9ae0b0e",
+      "migratedSha256": "1ea6c4d27298ea776f8ddac5212ca41c9832f1eccc8450d2cb109080d9ae0b0e",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/sihua.ts",
+      "target": "services/ziwei/lib/ziwei/sihua.ts",
+      "upstreamSha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf",
+      "migratedSha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/true-solar-time.ts",
+      "target": "services/ziwei/lib/ziwei/true-solar-time.ts",
+      "upstreamSha256": "a8aead8de5eb62db55eb10fa3a0e4d264e96ca483752d2127f5391609a0dcddf",
+      "migratedSha256": "a8aead8de5eb62db55eb10fa3a0e4d264e96ca483752d2127f5391609a0dcddf",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/types.ts",
+      "target": "services/ziwei/lib/ziwei/types.ts",
+      "upstreamSha256": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+      "migratedSha256": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/yunxian-context.ts",
+      "target": "services/ziwei/lib/ziwei/yunxian-context.ts",
+      "upstreamSha256": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b",
+      "migratedSha256": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b",
+      "unchanged": true
+    },
+    {
+      "source": "components/BirthForm.tsx",
+      "target": "frontend/src/components/ziwei/source/BirthForm.tsx",
+      "upstreamSha256": "79545182ba4c1dad29f9522b2760a8d6ecaad11a50d697e89b8f296c3f62a44d",
+      "migratedSha256": "5f23d20663cd85283b766daf1ca375a4dcc7f7627eb0c026ce861df88443b413",
+      "unchanged": false
+    },
+    {
+      "source": "components/ChartBoard.tsx",
+      "target": "frontend/src/components/ziwei/source/ChartBoard.tsx",
+      "upstreamSha256": "7b895f7cd26f196607c778484501d505651f32b75ff088170ef2a745cd8ebce0",
+      "migratedSha256": "24fcd4837f3b28b323480b81279bdc20a0d0706b814e714b44615633884ed952",
+      "unchanged": false
+    },
+    {
+      "source": "components/PalaceCell.tsx",
+      "target": "frontend/src/components/ziwei/source/PalaceCell.tsx",
+      "upstreamSha256": "b8f0f1920728599c64ced8ed7650cb084996fbb267e28a5fae29901b2b637754",
+      "migratedSha256": "ecbeac93fb00368baa8ae813939a0ac03c23cbc97b0e2cd91024d00667219986",
+      "unchanged": false
+    },
+    {
+      "source": "components/TimeNav.tsx",
+      "target": "frontend/src/components/ziwei/source/TimeNav.tsx",
+      "upstreamSha256": "6a4eb6ba506b83a1eb8371ce9e443ada4efe9a39e74fd4c7e087e5de3f0d84ab",
+      "migratedSha256": "e55ba4a015c45310a807cdef9e7e4f3a32f4c8db90b457d37d743fa80204ef2e",
+      "unchanged": false
+    },
+    {
+      "source": "lib/ziwei/cities.ts",
+      "target": "frontend/src/components/ziwei/source/lib/cities.ts",
+      "upstreamSha256": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9",
+      "migratedSha256": "b7e4f21774e7a48f5bd9bddc14b3b5eecf79c35a6be6de416f6ee141c98829d9",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/constants.ts",
+      "target": "frontend/src/components/ziwei/source/lib/constants.ts",
+      "upstreamSha256": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+      "migratedSha256": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+      "unchanged": true
+    },
+    {
+      "source": "lib/ziwei/types.ts",
+      "target": "frontend/src/components/ziwei/source/lib/types.ts",
+      "upstreamSha256": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+      "migratedSha256": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+      "unchanged": true
+    },
+    {
+      "source": "components/InsightPanel.tsx",
+      "target": "frontend/src/components/ziwei/source/InsightPanel.tsx",
+      "upstreamSha256": "f16fad9b3c9152cdaa9a847b9eb3241e56b5fb9be65e950f43b4da00f374ff37",
+      "migratedSha256": "154f67ac6d48bf9dfd6945f55c2063cbe84cacf49bfe116a078645ec5bc55828",
+      "unchanged": false
+    }
+  ]
+}

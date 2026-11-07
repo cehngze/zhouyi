@@ -20,7 +20,7 @@ const POS_ORDER = ['year', 'month', 'day', 'hour'];
 const toArr = (x: any): string[] =>
   Array.isArray(x) ? x : (x === null || x === undefined || x === '' ? [] : [String(x)]);
 
-type TabKey = 'info' | 'chart' | 'pro' | 'yun';
+type TabKey = 'info' | 'chart' | 'pro' | 'yun' | 'life';
 const TABS: { key: TabKey; label: string }[] = [
   { key: 'info', label: '基本信息' },
   { key: 'chart', label: '基本命盘' },

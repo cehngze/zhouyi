@@ -16,7 +16,7 @@ import PlazaPage from '@/pages/PlazaPage';
 import UserCenterPage from '@/pages/UserCenterPage';
 import AdminPage from '@/pages/AdminPage';
 
-const PAGE_MAP: Record<string, () => JSX.Element> = {
+const PAGE_MAP: Record<string, () => React.ReactElement> = {
   home: HomePage,
   classroom: ClassroomPage,
   divination: DivinationPage,
