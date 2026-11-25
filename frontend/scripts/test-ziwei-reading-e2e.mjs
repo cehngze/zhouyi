@@ -73,6 +73,19 @@ try {
   browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE, headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
   page.setDefaultTimeout(120000);
+  // Edge 调试协议有时无法回读已关闭的事件流。在测试页面复制响应，
+  // 既能核验真实 SSE 帧，也能让工作台照常消费原始流。
+  await page.addInitScript(() => {
+    const fetchFromNetwork = window.fetch.bind(window);
+    window.testReadingFrames = [];
+    window.fetch = async (...args) => {
+      const result = await fetchFromNetwork(...args);
+      if (result.url.endsWith('/messages') && result.headers.get('Content-Type')?.includes('text/event-stream')) {
+        window.testReadingFrames.push(result.clone().text());
+      }
+      return result;
+    };
+  });
   const pageErrors = [];
   page.on('pageerror', e => pageErrors.push(e.message));
   const password = randomBytes(18).toString('hex'), username = 'reading_' + Date.now();
@@ -140,11 +153,12 @@ try {
       break;
     }
     assert.equal(r.status(), 200);
-    const body = await r.text();
+    await page.waitForFunction(i => window.testReadingFrames.length > i, successfulTurns);
+    const body = await page.evaluate(i => window.testReadingFrames[i], successfulTurns);
     assert.match(body, /event: delta/);
     assert.match(body, /event: done/);
     assert.doesNotMatch(body, /event: error/);
-    await workbench.getByText('DeepSeek · complete', { exact: true }).first().waitFor();
+    await workbench.getByText('DeepSeek · complete', { exact: true }).nth(successfulTurns).waitFor();
     if (synthetic) {
       assert.ok(body.includes('历史回答 ' + successfulTurns + ' 条'));
       assert.match(body, /"total_tokens":\s*33/);
