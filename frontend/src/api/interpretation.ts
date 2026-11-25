@@ -69,7 +69,7 @@ export interface RuleSet {
   rules: Rule[];
   version: string;
   palace_analysis: PalaceAnalysis[];
-  si_hua: {palace:string;star:string;si_hua:string;source_stem:string|null;source:string;rule_ids:string[]}[];
+  si_hua: {palace:string;star:string;si_hua:string;source_stem:string|null;source:string;rule_ids:string[];san_fang_branches:number[]}[];
 }
 export interface PalaceAnalysis {
   name:string; branch:number; branch_name:string; stem_name:string; is_ming:boolean; is_shen:boolean;

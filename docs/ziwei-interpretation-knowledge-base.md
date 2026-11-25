@@ -1,5 +1,14 @@
 # 紫微古籍检索与格局证据
 
+## 第二阶段检索与元数据
+
+固定三卷底本仍为2,034个单元、89个篇章或子篇。新增 edition、verification_status 和 sihua_tags，原始文字保留。检索新增 sihua、edition 参数，与 star、palace、pattern、空格组合关键词共同使用；edition 接受修订号或document_id。结果可回溯固定版本链接与同篇全部段落。
+
+本轮38个星曜、宫位、四化和格局检索全部有结果，每条返回原文均直接核对仓库内固定底本文字。另验证组合筛选、异名、版本过滤和未命中。宫位分析可按实际宫星、四化和规则名称请求古籍关联；词项命中本身不构成传统断语成立证明。
+
+三份上游选编的75段原文保持独立隔离。骨髓赋通过已有三卷本的原篇提供，避免重复入库。公开资料研究未取得可直接放行的《全集》独立转录底本，本轮没有新增未经核清来源的内容。
+
+
 工作台按命盘事实查询本机 SQLite。检索返回古籍的实际文字、篇名、段落编号、转录修订和来源链接。规则面板读取原生 TypeScript 识别器的输出。规则中的书名与古籍检索中的逐段引文分别标识。
 
 ## 底本与选编审计
@@ -29,7 +38,7 @@ $env:PYTHONPATH = 'backend'
 ..\myenv\python.exe -m unittest discover -s backend/tests/features -p test_ziwei_knowledge_rules.py -v
 ~~~
 
-后端鉴权接口沿用工作台公共前缀 /api/ziwei/interpretation。GET /knowledge?q=紫微%20天府 以空格组合检索词，支持 star、palace、pattern 精确过滤以及 limit。每段须匹配全部检索词。单字分词搭配 FTS5 短语匹配，支持两字星名，按是否命中专章、正文及 BM25 排序。宫名异称和星名尾字“星”按固定词表处理。杀破狼也能查到《问破军所主若何》同时论破军、贪狼、七杀的真实段落；“杀破狼”在该处是现代检索标签。关闭 FTS5 的 SQLite 返回 engine=sqlite-substring，并使用子串匹配与频次排序。索引不可访问时报服务不可用，区别于 no_results。
+后端鉴权接口沿用工作台公共前缀 /api/v1/ziwei/interpretation。GET /knowledge?q=紫微%20天府 以空格组合检索词，支持 star、palace、pattern 精确过滤以及 limit。每段须匹配全部检索词。单字分词搭配 FTS5 短语匹配，支持两字星名，按是否命中专章、正文及 BM25 排序。宫名异称和星名尾字“星”按固定词表处理。杀破狼也能查到《问破军所主若何》同时论破军、贪狼、七杀的真实段落；“杀破狼”在该处是现代检索标签。关闭 FTS5 的 SQLite 返回 engine=sqlite-substring，并使用子串匹配与频次排序。索引不可访问时报服务不可用，区别于 no_results。
 
 GET /knowledge/{source_id} 返回该条目在当前底本中的章节上下文。条目携带 document_id、chapter_id、paragraph_id、original_text、normalized_text、星曜/宫位/格局/主题标签、source、license、version 及可选选编交叉定位。书目版本决定编号的解释，保存报告时应一并保留版本。
 

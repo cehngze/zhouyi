@@ -1,5 +1,14 @@
 # v4.0 年度解读数据合同
 
+## 第二阶段全年审计
+
+audit_ziwei_years.py 按年度复用外部5GiB缓存，每年核对年包摘要和 zstd -t --long=27，再遍历全部记录并验证完整日期×时辰×性别集合。完成年度原子写入 structure-YYYY.json，恢复时再次核验压缩件摘要。77年674,976盘、8,774,688篇全部结构PASS，完整结果见[年度审计](ziwei-annual-audit-report.md)。
+
+audit-year-compatibility.cjs 固定核对公开提交0e39b5c的Git blob，每年25个均匀日期×12时辰×男女，共600个整盘样本。附加 --all-main-stars 可逐键验证命宫首主星。当前完成1950—1961的7,200样本。部署依赖 lunar-typescript 1.8.7 与历史lock的1.8.6区别单列，生产引擎c25dd495未执行。
+
+结构PASS不会触发内容放行。1990沿用原P0-03过滤，其余76年仍返回出生键及隔离状态。
+
+
 ## 来源与本地准备
 
 源数据覆盖 1950—2026 年、公历真实日期、子起 0 的十二时辰和两种性别。MANIFEST 记录内容版本 `ca268829f7a9`、网站生成引擎 `c25dd495`。公开历史提交 `0e39b5c9a17e707291f20ef3cc125b3e885351d4` 用于排盘对照，两者须分别记录。[v4.0 发布](https://github.com/Renhuai123/ziwei-doushu/releases/tag/v4.0-13d)

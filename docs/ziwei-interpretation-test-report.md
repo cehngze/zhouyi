@@ -1,5 +1,63 @@
 # 紫微智能解读 MVP 验收记录
 
+## 第二阶段非 AI 验收
+
+本地功能结论为 LOCAL PASS，包含登录、真实排盘、十三维查询、十二宫逐宫选择、星曜与四化、三方四正、格局条件、古籍原文和上下文、知识关联、报告生成下载及历史恢复。整体年度审计任务为PARTIAL PASS，完整算法和剩余年度版权扫描仍待继续。
+
+| 检查 | 实测 |
+|---|---|
+| 全年结构 | 77/77年，674,976盘、8,774,688篇，缺失组合/重复/无效记录/JSON错误均为0，77份zstd测试退出码均为0 |
+| 恢复 | 相同版本复跑77年，逐个核对压缩摘要后全部复用完成结果；小型全年度fixture另测删除一条组合应FAIL |
+| 公开源码对照 | 1950—1961各600盘，共7,200盘。两端命宫首主星不符0，122,304个亮度字段差异，其余A/C/D/E差异0，亮度差异均属于既定九星 |
+| 版权扩展 | 1950全量3,855,553段，定位清单与分类合计逐条核对相等，压缩派生清单133,419,042字节；正文仍隔离 |
+| 古籍 | 38组检索与原文字面核对通过，版本/四化/星曜组合过滤及无结果通过 |
+| 后端本地专项 | 11项通过，涵盖结构恢复、宫位事实、知识、缓存及授权边界 |
+| 既有会话与报告 | 5项兼容性单元测试通过，其既有本地测试传输与本轮非AI浏览器验收分别记录 |
+| Node | 类型检查和全部现有回归通过，含四化专项及768个完整性样本 |
+| 前端 | tsc与Vite生产构建通过，524模块；现有组件、SSE分块与断线回归保留并通过 |
+| Edge | 最终验收证据 ziwei-reading-elwa6C，LOCAL PASS。十二宫逐一比较实际星数，古籍关联返回底本，下载Markdown与保存内容完全相同 |
+| 模型冻结 | 本轮无真实供应商调用。Edge后端外部socket连接被测试守卫阻断，零尝试，浏览器无DeepSeek或/messages请求；未配置提问按钮禁用 |
+
+首次Edge测试发现星曜点击被空的可选回调吞掉，修复后完整重跑通过。用户已有的独立环境准备报告保留在本地，原工作区和.env受哈希保护。
+
+全部年度逐年统计、依赖差异及未完成项见[全年份审计报告](ziwei-annual-audit-report.md)与[机器统计](ziwei-annual-audit-summary.json)。本次数据原件和课程正文均在仓库外。
+
+
+
+### 第二阶段文件清单
+
+```text
+backend/scripts/audit_ziwei_years.py
+backend/scripts/render_ziwei_audit_report.py
+backend/tests/features/test_ziwei_annual_audit.py
+backend/tests/features/test_ziwei_local_analysis.py
+backend/zhouyi/api/routes/ziwei_interpretation.py
+backend/zhouyi/features/ziwei_ai/report.py
+backend/zhouyi/features/ziwei_knowledge.py
+backend/zhouyi/features/ziwei_rules.py
+docs/ziwei-annual-audit-report.md
+docs/ziwei-annual-audit-summary.json
+docs/ziwei-interpretation-architecture.md
+docs/ziwei-interpretation-data-contract.md
+docs/ziwei-interpretation-knowledge-base.md
+docs/ziwei-interpretation-license-notes.md
+docs/ziwei-interpretation-operations.md
+docs/ziwei-interpretation-test-report.md
+frontend/scripts/test-ziwei-local-e2e.mjs
+frontend/scripts/ziwei_local_network_guard.py
+frontend/src/api/interpretation.ts
+frontend/src/components/ziwei/PalacePanel.tsx
+frontend/src/components/ziwei/ReadingPanels.tsx
+frontend/src/components/ziwei/source/ChartBoard.tsx
+frontend/src/components/ziwei/source/InsightPanel.tsx
+frontend/src/components/ziwei/source/PalaceCell.tsx
+services/ziwei/audit-year-compatibility.cjs
+```
+
+## 第一阶段历史验收记录
+
+以下保留第一阶段当时的环境与验收证据。
+
 **PARTIAL PASS。** 后端进程、Windows 用户和系统环境均未发现 DeepSeek 密钥，项目也没有本地 .env。官方模型列表探测在配置检查处返回“后端尚未配置 DEEPSEEK_API_KEY”。本轮没有取得供应商侧的成功回答、真实 token 用量或计费证据。
 
 ## 数据与原生服务

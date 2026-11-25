@@ -29,6 +29,8 @@ class LocalAnalysisTests(unittest.TestCase):
             both = kb.search_knowledge("紫微 天府", star="天府", edition="7913704")["results"]
             self.assertTrue(both)
             self.assertTrue(all(p["source_revision"] == "7913704" and "天府" in p["star_tags"] for p in both))
+            self.assertTrue(kb.search_knowledge("紫微", star="紫微星")["results"])
+            self.assertTrue(kb.search_knowledge("夫妻", palace="妻宫")["results"])
             hua = kb.search_knowledge("化禄", sihua="化禄")["results"]
             self.assertTrue(hua)
             self.assertTrue(all("化禄" in p["sihua_tags"] for p in hua))

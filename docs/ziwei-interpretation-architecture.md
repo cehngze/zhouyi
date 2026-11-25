@@ -1,5 +1,14 @@
 # 紫微智能解读 MVP
 
+## 第二阶段本地分析
+
+保存命盘后，工作台提供十二宫结构与生年四化事实。每宫列出宫干支、星曜类别、亮度、命身宫标记、三方四正、大限和关联格局。星曜同宫关系仅描述位置事实。GET /api/v1/ziwei/interpretation/records/{id}/palaces/{branch}/evidence 根据实际宫星、四化及格局名称检索已核底本，以 keyword_match 标识词项关联。
+
+GET /api/v1/ziwei/interpretation/ai-status 只返回 configured 布尔值。未配置时显示说明并禁用提问，点击命盘宫位进入本地分析。现有模型客户端保留。
+
+报告快照补入十二宫结构、生年四化、生成时间及实际检索到的原文。无成功 AI 回答时只保留相应状态说明。
+
+
 工作台使用 FastAPI 的 `/api/v1/ziwei/interpretation`。登录、JWT 和命盘记录沿用原系统。保存后的命盘记录 ID 贯穿查询、规则分析、会话和报告。计算继续由本地 Node 服务执行，默认 QS；解读数据的 XD2/split 单独注明。
 
 | 操作 | 读取 | 产物 |

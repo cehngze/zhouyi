@@ -64,7 +64,11 @@ export function RulesPanel({ id }: {
   if (!data.value)
     return <LoadState {...data} />;
   return <div><p className="reading-note">格局规则版本 {data.value.version}</p>
-    <h3>生年四化</h3>{data.value.si_hua.map((s,i)=><p key={i}>{s.source} · {s.source_stem || '天干未定'} · {s.star}化{s.si_hua} · {s.palace}</p>)}
+    <h3>生年四化</h3>{data.value.si_hua.map((s,i)=><div key={i}>
+      <p>{s.source} · {s.source_stem || '天干未定'} · {s.star}化{s.si_hua} · {s.palace}</p>
+      <p>三方四正 {s.san_fang_branches.map(b=>data.value?.palace_analysis.find(p=>p.branch===b)?.name).join('、')}</p>
+      <p>关联格局 {data.value?.rules.filter(r=>s.rule_ids.includes(r.rule_id)).map(r=>r.rule_name).join('、') || '未检出'}</p>
+    </div>)}
     {!data.value.rules.length && <p>本盘未检出成立的格局。</p>}
     {data.value.rules.map(r => <details key={r.rule_id}><summary>{r.rule_name}</summary>
       <p>{r.conclusion}</p><dl className="reading-meta">

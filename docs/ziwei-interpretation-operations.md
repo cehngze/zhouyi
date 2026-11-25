@@ -1,9 +1,35 @@
 # Windows 本地运行与验收
 
+## 第二阶段运行与审计
+
+本轮工作区为 E:\project\zhouyi\zy\zy_project-mvp，沿用上级myenv解释器。无需密钥即可登录、排盘、保存并使用本地工作台。点击宫位进入事实和古籍关联，报告页可保存和导出Markdown。
+
+从该工作区执行以下命令。审计产物均在外部数据目录 annual-audit。长时年度审计会占用缓存写锁，安排在维护窗口执行。
+
+~~~powershell
+..\myenv\python.exe -X utf8 -B backend/scripts/audit_ziwei_years.py
+..\myenv\python.exe -X utf8 -B backend/scripts/audit_ziwei_years.py --start 1950 --end 1950 --copyright
+..\myenv\python.exe -X utf8 -B backend/scripts/render_ziwei_audit_report.py
+~~~
+
+版权定位清单采用gzip，每个年度中断后重新执行该年。结构审计和算法对照以已完成年度恢复；修改结构规则时更新其显式版本。原始1990年和77个压缩包不会被缓存淘汰。
+
+完整算法对照先准备指定提交的源码及官方Git tree JSON至annual-audit，再从本机服务依赖解析历史模块，工具逐一核对源文件Git blob。
+
+~~~powershell
+$env:NODE_PATH=(Resolve-Path services/ziwei/node_modules).Path
+node services/ziwei/audit-year-compatibility.cjs E:/project/zhouyi/reference/ziwei-interp-v4/annual-audit E:/project/zhouyi/reference/ziwei-interp-v4/annual-audit/public-source/ziwei-doushu-0e39b5c9a17e707291f20ef3cc125b3e885351d4
+~~~
+
+加 --all-main-stars 将逐年重算全部出生键，结果与600样本模式分别保存。当前工具复用部署依赖；历史lock的精确依赖环境仍待另行复现。
+
+非AI浏览器入口为 node frontend/scripts/test-ziwei-local-e2e.mjs，需提供已有PLAYWRIGHT_MODULE、BROWSER_EXECUTABLE、PYTHON_EXE。该脚本使用临时SQLite和合成出生资料，将测试后端密钥置空并拒绝外部socket连接，不改本地.env。
+
+
 在项目根目录打开 PowerShell。本机已有虚拟环境位于上一级的 myenv，Node 依赖沿用 services/ziwei 和 frontend 的锁文件。
 
 ```powershell
-Set-Location 'E:\project\zhouyi\zy\zy_project'
+Set-Location 'E:\project\zhouyi\zy\zy_project-mvp'
 ..\myenv\python.exe backend\start_local.py --check-only
 Push-Location frontend
 npm run build
