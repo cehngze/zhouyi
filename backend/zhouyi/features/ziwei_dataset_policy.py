@@ -15,7 +15,7 @@ QUOTES_HASH = "cc72cc7d574bc82245acee868f880a941e4193fe61942b433ffcf401a61b0485"
 INSPECTION = "ziwei-doushu-ff9a1470ebe652e57b9d690f5d01db9a04f47aae"
 BLANK = re.compile(r"\n[^\S\n]*\n(?:[^\S\n]*\n)*")
 COURSE = re.compile(r"倪|天纪|逐字|课程|课堂|老师|同[集讲]|第.{0,6}[集讲课]|\bp\d+\b|\d{1,2}[:：]\d{2}", re.I)
-PENDING = re.compile(r"待[核考查]|查无|未核|无可靠|不详|不明|未经|未公开|传统口诀|流派传承|师传|版权|授权|商用|"
+PENDING = re.compile(r"待[核考查]|查无|未核|无可靠|不详|不明|未经|未公开|口诀|传承|出处|师传|近代|现代|口传|评注|转引|版权|授权|商用|"
                      r"cc\s*by[- ](?:nc|nd)|翻译|现代整理|校勘|引[自用]|据传|讲义|原话|断法|据说|转述", re.I)
 CLASSIC = re.compile(r"全书|全集|骨髓赋|太微赋|诸星问答|古籍|古书")
 QUOTE_SIGNS = re.compile("[「」『』“”‘’\"《》〈〉]")

@@ -1,5 +1,4 @@
 """v4.0 年度数据查询。原生排盘决定出生键；Python 只做文件定位和内部预览筛选。"""
-from collections import Counter
 from contextlib import closing
 from datetime import date
 from functools import lru_cache
@@ -130,10 +129,14 @@ def _decompress(archive, target):
 
 
 def _read(root, year, key, limit):
+    if root.resolve().is_relative_to(Path(__file__).resolve().parents[3]):
+        raise DataError("configuration_error", "年度缓存必须位于项目仓库之外。")
     item = manifest(root)[year]
     archive = root / f"year-{year}.jsonl.zst"
     _verified(archive, _signature(archive), item["sha256"])
     cache = root / ".zhouyi-v4-cache"
+    if cache.is_symlink() or cache.resolve().parent != root.resolve():
+        raise DataError("configuration_error", "年度缓存目录不可重定向。")
     cache.mkdir(exist_ok=True)
     # SQLite 写事务串行化跨进程构建、随机读取与淘汰，避免正在读取的年度被删除。
     with closing(sqlite3.connect(cache / "offsets-v1.sqlite3", timeout=300)) as db:
@@ -196,7 +199,10 @@ def _read(root, year, key, limit):
 def lookup_chart(source_chart, school_config=None):
     """查询持久化原生命盘。调用方负责认证和记录所有权。"""
     school = school_config or {}
-    b = source_chart.get("birthInfo", {})
+    source_chart = source_chart if isinstance(source_chart, dict) else {}
+    b = source_chart.get("birthInfo") or {}
+    if not isinstance(b, dict):
+        b = {}
     current = school.get("brightnessSchool", "default")
     leap = b.get("leapMonthPolicy", school.get("leapMonth", "split"))
     current = "QS" if current == "default" else current
