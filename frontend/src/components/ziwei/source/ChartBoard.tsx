@@ -110,6 +110,7 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
         <h2 className="text-sm tracking-[0.25em] font-medium" style={{ color: 'var(--t-gold)' }}>
           {chart.birthInfo.name ? `${chart.birthInfo.name} · ` : ''}紫微斗数命盘
         </h2>
+        <p className="reading-note">排盘公历 {chart.birthInfo.year} 年 {chart.birthInfo.month} 月 {chart.birthInfo.day} 日 · {BRANCHES[chart.birthInfo.hour]}时 · {chart.birthInfo.gender === 'male' ? '男' : '女'}</p>
       </motion.div>
 
       {/* 4x4 命盘网格（含 SVG 叠加层） */}

@@ -2,3 +2,23 @@
 .ziwei-source input,.ziwei-source select { padding: 8px; border: 1px solid var(--t-border); border-radius: 6px; color: var(--t-text); background: white; }
 .ziwei-source button { padding: 8px 12px; border: 1px solid var(--t-border); border-radius: 6px; }
 .ziwei-source h2,.ziwei-source h3 { margin: 12px 0; }
+
+.ziwei-source .reading-workbench { margin: 20px auto; max-width: 1100px; padding: clamp(12px,3vw,28px); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 12px; }
+.reading-title,.reading-actions,.reading-tabs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.reading-title { justify-content:space-between; }
+.reading-title span,.reading-note,.reading-excerpt small { color:#64596a; font-size:0.88rem; overflow-wrap:anywhere; }
+.reading-tabs { padding:8px 0 14px; margin-bottom:16px; border-bottom:1px solid var(--t-border); }
+.ziwei-source .reading-workbench button { cursor:pointer; background:white; }
+.ziwei-source .reading-workbench button[aria-pressed="true"] { background:#3d3045; color:white; border-color:#3d3045; }
+.ziwei-source .reading-workbench button:disabled { opacity:.55; cursor:default; }
+.reading-columns { display:grid; grid-template-columns:minmax(98px,150px) minmax(0,1fr); gap:clamp(12px,3vw,32px); }
+.reading-columns nav { display:flex; flex-direction:column; gap:4px; align-self:start; }
+.reading-meta { display:grid; grid-template-columns:auto 1fr; gap:5px 14px; margin:12px 0; font-size:.9rem; }
+.reading-meta dt { font-weight:600; }.reading-meta dd { margin:0; overflow-wrap:anywhere; }
+.reading-excerpt { padding:12px 0; border-bottom:1px solid var(--t-border); }
+.reading-excerpt p,.reading-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.75; }
+.reading-workbench a { color:#684682; text-decoration:underline; }
+.reading-workbench details { padding:10px; margin:6px 0; background:var(--t-surface); }.reading-workbench summary { cursor:pointer; font-weight:600; }
+.reading-workbench textarea { display:block; width:100%; margin:6px 0; background:white; color:var(--t-text); border:1px solid var(--t-border); padding:10px; border-radius:6px; }
+.reading-actions,.reading-conversation form { margin:12px 0; }
+@media(max-width:600px){.reading-columns{grid-template-columns:1fr}.reading-columns nav {flex-direction:row;flex-wrap:wrap}.reading-meta{grid-template-columns:1fr}.reading-meta dd{margin-bottom:4px}}
