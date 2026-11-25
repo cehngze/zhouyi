@@ -113,4 +113,3 @@ class TestDataset(unittest.TestCase):
         self.assertEqual([p["number"] for p in first["paragraphs"]], [5])
         self.assertEqual(set(first["withheld"]), {"brightness_A","brightness_B","brightness_C","brightness_unknown","course_quarantine"})
         self.assertNotIn("课程", json.dumps(dims, ensure_ascii=False))
-

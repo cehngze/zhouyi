@@ -150,4 +150,3 @@ def filter_dimensions(root, row):
                        "brightness_counts": dict(risks), "total_paragraphs": len(texts)}
     status = "audited_1990_partial" if chart_ids is not None else "year_unassessed"
     return output, status, warnings
-

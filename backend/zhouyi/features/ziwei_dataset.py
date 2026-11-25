@@ -250,4 +250,3 @@ def lookup_chart(source_chart, school_config=None):
         result["status"] = "integrity_error"
         warnings.append("数据、权限或索引校验异常，请检查数据目录。")
     return result
-

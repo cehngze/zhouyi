@@ -23,4 +23,3 @@
 运行时需要外部 `brightness-impact-1990.json`，SHA-256 为 `bb74338544cb80e1473bc59a293b1ac8ad0ba6697c531c44fb1a30be091eca82`。指纹库默认读取与本项目相邻的 `ziwei-source-inspection/ziwei-doushu-ff9a1470ebe652e57b9d690f5d01db9a04f47aae/docs/tianji-ziwei/entries.jsonl`。可设置 `ZIWEI_AUDIT_QUOTES_PATH` 指向同一份本地材料，要求 SHA-256 为 `cc72cc7d574bc82245acee868f880a941e4193fe61942b433ffcf401a61b0485`。已按 v4.0 公开历史提交核对该文件 Git blob，均为 `9d3b67100983804ab96184615a079aec23c3687b`。服务只在内存中用于识别重合，包内不含课程正文。任一审核资料缺失时不释放对应候选。未获单独审核的其他年份保持隔离。
 
 商业发布需要单独记录段落哈希、出生键、维度、人工复核人、来源与适用授权。当前版本未开放商业发布通道。
-

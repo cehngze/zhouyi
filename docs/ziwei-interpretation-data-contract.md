@@ -48,4 +48,3 @@ python -m unittest tests.features.test_ziwei_dataset tests.features.test_ziwei_d
 ```
 
 真实年度测试使用已建立的索引，以只读连接逐键核对 8,760 个偏移、长度和行摘要，检查 13 维均有正文、出生键唯一，并验证原始 SHA-256。隔离目录的小型压缩包回归覆盖按需解压、重查、真实 zstd 失败、LRU、并发、校验失败和文件保护。
-

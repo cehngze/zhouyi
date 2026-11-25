@@ -36,4 +36,3 @@ class TestIndexed1990(unittest.TestCase):
             self.assertEqual(count, 8760)
             self.assertEqual(db.execute("SELECT COUNT(DISTINCT k) FROM offsets WHERE year=1990").fetchone()[0], count)
             self.assertEqual(dataset.digest(root / "year-1990.jsonl"), dataset.RAW_1990)
-

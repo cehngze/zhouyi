@@ -23,4 +23,3 @@ def respond(request):
 
 transport = httpx.MockTransport(respond)
 readings.model_events = lambda messages, config: provider.model_events(messages, config, transport=transport)
-
