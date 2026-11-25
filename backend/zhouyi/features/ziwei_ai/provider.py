@@ -59,6 +59,8 @@ async def model_events(messages, config, *, transport=None):
                         item = json.loads(raw)
                         if item.get("error"):
                             raise ModelError("模型流报告了上游错误")
+                        if isinstance(item.get("model"), str) and re.fullmatch(r"[\w.-]{1,100}", item["model"]):
+                            yield "model", item["model"]
                         if isinstance(item.get("usage"), dict):
                             yield "usage", {k: item["usage"][k] for k in
                                             ("prompt_tokens", "completion_tokens", "total_tokens")

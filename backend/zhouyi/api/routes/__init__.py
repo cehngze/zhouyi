@@ -2,7 +2,8 @@
 API 路由注册
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from zhouyi.utils.logger import logger
 
@@ -22,6 +23,11 @@ def register_routes(app: FastAPI):
     from zhouyi.api.routes.payment_routes import router as payment_router
     from zhouyi.api.routes.course_routes import router as course_router
     from zhouyi.api.routes.ziwei_interpretation import router as interpretation_router
+    from zhouyi.features.ziwei_knowledge import KnowledgeUnavailable
+
+    @app.exception_handler(KnowledgeUnavailable)
+    async def knowledge_unavailable(request: Request, exc: KnowledgeUnavailable):
+        return JSONResponse(status_code=503, content={"detail": "古籍索引不可用，请检查知识库构建状态"})
 
     app.include_router(engine_router, prefix=API_V1_PREFIX)
     app.include_router(auth_router, prefix=API_V1_PREFIX)

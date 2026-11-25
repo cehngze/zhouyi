@@ -8,11 +8,12 @@ LABELS = dict(zip("overview personality love career wealth health family childre
                   "命格总览 性格特质 感情婚姻 事业职业 财富运势 健康象征 兄弟合伙 子女缘分 迁移外出 人际贵人 田宅不动产 精神福德 父母长辈".split()))
 
 
-def render_report(chart, data, rules, sources, messages):
+def render_report(chart, school, data, rules, sources, messages):
     versions = {"dataset": data.get("dataset_version"), "source_engine_commit": data.get("source_engine_commit"),
                 "rules": rules["version"], "prompt": PROMPT_VERSION,
                 "models": sorted({m.model for m in messages if m.model and m.status == "complete"}),
                 "knowledge": sorted({str(s.get("version")) for s in sources if s.get("version")})}
+    versions["school_config"] = school
     birth = chart["birthInfo"]
     lines = ["# 紫微斗数解读报告", "", "传统文化 · 本地内部预览", "", "## 命盘资料", "",
              f"排盘公历 {birth['year']}-{birth['month']:02}-{birth['day']:02} · 时辰序号 {birth['hour']} · {birth['gender']}",
@@ -39,7 +40,7 @@ def render_report(chart, data, rules, sources, messages):
         lines.append("当前规则未识别到格局。")
     lines.extend(["", "## 古籍检索来源", ""])
     for src in sources:
-        lines.append(f"- {src['source_id']} · {src['book_title']} · {src['chapter_title']} · {src['source']}")
+        lines.append(f"- {src['source_id']} · {src['book_title']} · {src['chapter_title']} · {src['source']} · {src.get('license', '')}")
     if not sources:
         lines.append("本次未检索到可引用的古籍。")
     lines.extend(["", "## AI 深度解读", ""])

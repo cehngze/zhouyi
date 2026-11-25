@@ -1,5 +1,6 @@
 """紫微解读 API 隔离集成测试；模拟供应商传输，使用真实 FastAPI、SQLAlchemy 和 SSE。"""
 import json
+import asyncio
 import os
 import tempfile
 import unittest
@@ -19,7 +20,7 @@ from zhouyi.auth.models import User
 from zhouyi.foundation.database import Base, DBDivinationRecord, get_db
 from zhouyi.features.ziwei_ai import provider, readings
 from zhouyi.features.ziwei_ai.context import intent
-from zhouyi.features.ziwei_ai.models import ReadingMessage
+from zhouyi.features.ziwei_ai.models import ReadingMessage, ReadingSession
 
 
 class ReadingIntegration(unittest.TestCase):
@@ -149,3 +150,30 @@ class ReadingIntegration(unittest.TestCase):
         with TestClient(app) as client:
             for path in ("/knowledge?q=事业", "/records/1/dimensions", "/sessions/1", "/reports/1"):
                 self.assertEqual(client.get("/ziwei/interpretation"+path).status_code,401)
+
+    def test_stream_cancellation_releases_session(self):
+        sid = self.new()
+        with self.sessions() as db:
+            row = db.get(ReadingSession, sid)
+            turn, cached = readings.begin_turn(db, row, "命宫", [], [], ("", "", "unit"), None)
+        self.queue("第一行。\n第二行。")
+        async def disconnect():
+            stream = readings.stream_answer(sid, turn, [], [], ("https://api.deepseek.com","fixture","unit"), cached)
+            self.assertIn("event: delta", await anext(stream))
+            await stream.aclose()
+        asyncio.run(disconnect())
+        result = self.client.get(f"sessions/{sid}").json()
+        self.assertEqual(result["messages"][-1]["status"], "interrupted")
+        self.assertEqual(self.client.patch(f"sessions/{sid}").status_code,200)
+
+    def test_provider_read_timeout(self):
+        def timeout(req):
+            raise httpx.ReadTimeout("internal transport details", request=req)
+        async def run():
+            with self.assertRaises(provider.ModelError) as raised:
+                async for _ in provider.model_events([], ("https://api.deepseek.com", "fixture", "unit"),
+                                                     transport=httpx.MockTransport(timeout)):
+                    self.fail("unexpected event")
+            self.assertEqual(raised.exception.status, 504)
+            self.assertNotIn("internal", raised.exception.detail)
+        asyncio.run(run())

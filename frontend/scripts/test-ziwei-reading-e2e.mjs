@@ -11,6 +11,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(import.meta.dirname, '../..');
 const run = fs.mkdtempSync(path.join(process.env.ZIWEI_TEST_OUTPUT || os.tmpdir(), 'ziwei-reading-'));
+const synthetic = process.argv.includes('--synthetic');
 const processes = [];
 const steps = [];
 let browser;
@@ -57,9 +58,15 @@ try {
     ...env, DATABASE_URL: 'sqlite:///' + path.join(run, 'test.db').replaceAll('\\', '/'), DB_BACKEND: 'sqlite',
     JWT_SECRET_KEY: randomBytes(40).toString('hex'), PYTHONDONTWRITEBYTECODE: '1', DEBUG: 'false'
   };
+  if (synthetic) {
+    privateEnv.DEEPSEEK_API_KEY = 'synthetic-browser-fixture';
+    privateEnv.DEEPSEEK_BASE_URL = 'https://api.deepseek.com';
+    privateEnv.DEEPSEEK_MODEL = 'e2e-synthetic';
+  }
   delete env.DEEPSEEK_API_KEY;
   const node = start('native', process.execPath, ['--import', 'tsx', 'server.ts'], path.join(root, 'services/ziwei'), env);
-  const code = 'from pathlib import Path;from zhouyi import config;config.UPLOAD_DIR=Path(' + JSON.stringify(run) + ')/"uploads";from zhouyi.app import create_app;import uvicorn;uvicorn.run(create_app(),host="127.0.0.1",port=' + apiPort + ',log_level="warning")';
+  const inject = synthetic ? 'import runpy;runpy.run_path(' + JSON.stringify(path.join(import.meta.dirname, 'ziwei_e2e_transport.py')) + ');' : '';
+  const code = inject + 'from pathlib import Path;from zhouyi import config;config.UPLOAD_DIR=Path(' + JSON.stringify(run) + ')/"uploads";from zhouyi.app import create_app;import uvicorn;uvicorn.run(create_app(),host="127.0.0.1",port=' + apiPort + ',log_level="warning")';
   const api = start('backend', process.env.PYTHON_EXE || 'python', ['-B', '-c', code], path.join(root, 'backend'), privateEnv);
   const vite = start('vite', process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--strictPort', '--port', String(webPort)], path.join(root, 'frontend'), { ...env, API_TARGET: target });
   await Promise.all([ready(web, vite), ready(target + '/health', api), ready('http://127.0.0.1:' + nodePort + '/health', node, { Authorization: 'Bearer ' + token })]);
@@ -72,7 +79,7 @@ try {
   const registration = await page.request.post(target + '/api/v1/auth/register', { data: { username, password } });
   assert.equal(registration.ok(), true);
   await page.goto(web);
-  await page.getByRole('button', { name: '进入平台', exact: true }).click();
+  await page.getByText(/^(点击进入|进入平台)$/).first().click({force:true});
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await page.getByPlaceholder('用户名', { exact: true }).fill(username);
   await page.getByPlaceholder('密码（至少 6 位）').fill(password);
@@ -138,10 +145,14 @@ try {
     assert.match(body, /event: done/);
     assert.doesNotMatch(body, /event: error/);
     await workbench.getByText('DeepSeek · complete', { exact: true }).first().waitFor();
+    if (synthetic) {
+      assert.ok(body.includes('历史回答 ' + successfulTurns + ' 条'));
+      assert.match(body, /"total_tokens":\s*33/);
+    }
     successfulTurns++;
   }
   if (successfulTurns === 3)
-    check('DeepSeek 真实 SSE 首问和两轮追问完成');
+    check(synthetic ? '合成传输：三轮 SSE、历史长度及 token 验证完成' : 'DeepSeek 真实 SSE 首问和两轮追问完成');
   await workbench.getByRole('button', { name: '新会话', exact: true }).click();
   await workbench.getByLabel('历史会话').selectOption(String(sessionId));
   await workbench.getByRole('heading', { name: '解读会话 #' + sessionId }).waitFor();
@@ -160,7 +171,7 @@ try {
   assert.match((await downloadEvent).suggestedFilename(), /\.md$/);
   check('生成报告并导出 Markdown');
   assert.deepEqual(pageErrors, []);
-  outcome = successfulTurns === 3 ? 'PASS' : missingKey ? 'PARTIAL PASS' : 'FAIL';
+  outcome = successfulTurns === 3 ? (synthetic ? 'TRANSPORT PASS' : 'PASS') : missingKey ? 'PARTIAL PASS' : 'FAIL';
 }
 catch (e) {
   console.error(e.message);
@@ -171,8 +182,8 @@ finally {
     await browser.close();
   for (const child of processes.reverse())
     child.kill();
-  fs.writeFileSync(path.join(run, 'result.json'), JSON.stringify({ outcome, steps }, null, 2));
-  console.log(JSON.stringify({ outcome, steps, evidence: run }));
+  fs.writeFileSync(path.join(run, 'result.json'), JSON.stringify({ outcome, synthetic, steps }, null, 2));
+  console.log(JSON.stringify({ outcome, synthetic, steps, evidence: run }));
   if (outcome === 'PARTIAL PASS')
     process.exitCode = 2;
 }

@@ -39,12 +39,18 @@ def intent(question, history=()):
 
 def select_context(question, history, chart, data, rules, search):
     dimension, names, query = intent(question, history)
+    if dimension == "sihua":
+        query = next((word for word in ("化禄", "化权", "化科", "化忌") if word in question), query)
     selected = []
+    branches = set()
+    if dimension == "overview":
+        ming = chart["mingGongBranch"]
+        branches = {ming, chart["shenGongBranch"], (ming + 4) % 12, (ming + 8) % 12, (ming + 6) % 12}
     for palace in chart["palaces"]:
         name = palace["name"]
         stars = palace.get("stars", [])
         # 命宫、专项宫、问题中点名的星曜，以及四化/大限的实际所在宫。
-        if (name.rstrip("宫") in question or any(n.rstrip("宫") == name.rstrip("宫") for n in names)
+        if (palace["branch"] in branches or name.rstrip("宫") in question or any(n.rstrip("宫") == name.rstrip("宫") for n in names)
                 or any(s["name"] in question for s in stars)
                 or dimension == "sihua" and any(s.get("siHua") for s in stars)
                 or dimension == "period" and palace.get("isCurrentDaXian")):
@@ -61,16 +67,22 @@ def select_context(question, history, chart, data, rules, search):
             query = rule["rule_name"]
             break
     docs = search(query, limit=3)["results"]
-    refs = [{k: d[k] for k in ("source_id", "book_title", "chapter_title", "source")} for d in docs]
+    refs = [{k: d[k] for k in ("source_id", "book_title", "chapter_title", "source", "license", "version")
+             if k in d} for d in docs]
     theme = data["dimensions"].get(dimension, {})
+    matched = []
+    for rule in sorted(rules["rules"], key=lambda r: r["rule_name"] not in question)[:3]:
+        facts = [{"宫": fact["palace"], "主星及四化": [[s["name"], s.get("siHua")] for s in fact["stars"]
+                if s.get("type") == "major" or s.get("siHua")]} for fact in rule.get("matched_facts", [])]
+        matched.append({"id": rule["rule_id"], "名称": rule["rule_name"], "条件": rule.get("conditions"),
+                        "事实": facts, "结论": rule["conclusion"]})
     context = {
         "主题": dimension, "五行局": chart.get("wuxingJuName"), "命宫地支": chart.get("mingGongBranch"),
         "身宫地支": chart.get("shenGongBranch"), "本轮涉及宫位": selected,
         "假设子时": chart.get("unknown_time", False),
         "解读数据状态": {k: data.get(k) for k in ("dataset_version", "match_status", "brightness_status", "license_status")},
         "本主题内部预览段数": len(theme.get("paragraphs", [])),
-        "规则": [{k: r.get(k) for k in ("rule_id", "rule_name", "matched_facts", "conclusion")}
-                 for r in sorted(rules["rules"], key=lambda r: r["rule_name"] not in question)[:3]],
+        "规则": matched,
         "古籍依据": [dict(ref, original_text=d["original_text"][:340]) for ref, d in zip(refs, docs)],
     }
     if dimension == "period":

@@ -11,7 +11,7 @@ from zhouyi.auth.authentication import get_current_user
 from zhouyi.auth.models import User
 from zhouyi.foundation.database import get_db
 from zhouyi.features.ziwei_ai.context import select_context
-from zhouyi.features.ziwei_ai.models import ReadingReport, ReadingSession, KnowledgeSearch
+from zhouyi.features.ziwei_ai.models import ReadingMessage, ReadingReport, ReadingSession, KnowledgeSearch
 from zhouyi.features.ziwei_ai.provider import configuration, ModelError
 from zhouyi.features.ziwei_ai.readings import (
     begin_turn, message_rows, own_record, own_session, session_view, stream_answer, verified_chart,
@@ -115,14 +115,19 @@ def ask(sid: int, body: Ask, user: User = Depends(get_current_user), db: Session
     if not ai_limit.allow(str(user.id)):
         raise HTTPException(429, "模型调用频率受限，请稍后再试", headers={"Retry-After": "60"})
     chart, school = verified_chart(record)
-    rows = message_rows(db, sid)
-    history = [{"role": m.role, "content": m.content} for m in rows if m.status == "complete"][-6:]
+    last_id = db.scalar(select(ReadingMessage.id).where(ReadingMessage.session_id == sid)
+                        .order_by(ReadingMessage.id.desc()).limit(1))
+    rows = db.scalars(select(ReadingMessage).where(ReadingMessage.session_id == sid, ReadingMessage.status == "complete")
+                      .order_by(ReadingMessage.id.desc()).limit(6)).all()
+    history = [{"role": m.role, "content": m.content} for m in reversed(rows)]
     data = lookup_chart(chart, school)
     messages, refs = select_context(question, history, chart, data, analyze_rules(chart), search_knowledge)
     # 当前命盘的实际配置与数据集来源口径分别提供，避免合并 QS 与 XD2。
-    messages[1]["content"] += "\n本盘排盘配置 " + str({k: school.get(k, v) for k, v in
-                                                   (("brightnessSchool", "QS"), ("leapMonth", "split"))})
-    turn, replay = begin_turn(db, row, question, messages, refs, config, rows[-1].id if rows else None)
+    actual_brightness = school.get("brightnessSchool", "QS")
+    if actual_brightness == "default":
+        actual_brightness = "QS"
+    messages[1]["content"] += f"\n本盘排盘口径 {actual_brightness} / {school.get('leapMonth', 'split')}"
+    turn, replay = begin_turn(db, row, question, messages, refs, config, last_id)
     return StreamingResponse(stream_answer(sid, turn, messages, refs, config, replay),
                              media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
@@ -148,8 +153,7 @@ def new_report(record_id: int, body: ReportOptions, user: User = Depends(get_cur
     if not sources:
         result = search_knowledge("命宫", limit=3)
         sources = {s["source_id"]: s for s in result["results"]}
-    markdown, versions = render_report(chart, data, analysis, list(sources.values()), messages)
-    versions["school_config"] = school
+    markdown, versions = render_report(chart, school, data, analysis, list(sources.values()), messages)
     report = ReadingReport(record_id=record_id, markdown=markdown, versions=versions, chart_snapshot=chart)
     db.add(report)
     db.commit()

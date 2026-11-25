@@ -26,7 +26,8 @@ def own_record(db, record_id, user):
 
 def verified_chart(record):
     inputs = json_loads(record.input_data)
-    saved = (json_loads(record.result_data) or {}).get("source_chart")
+    result = json_loads(record.result_data)
+    saved = result.get("source_chart") if isinstance(result, dict) else None
     if not isinstance(inputs, dict) or not isinstance(saved, dict):
         raise HTTPException(422, "此记录缺少原生命盘，请重新排盘")
     # 通用记录保存接口接受客户端快照。通过原生服务重新取事实，防止人为编辑的星曜进入规则和 AI。
@@ -37,7 +38,8 @@ def verified_chart(record):
     except RuntimeError as err:
         raise HTTPException(503, "本地紫微计算服务不可用") from err
     keys = ("year", "month", "day", "hour", "gender")
-    if any((saved.get("birthInfo") or {}).get(k) != chart["birthInfo"].get(k) for k in keys):
+    birth = saved.get("birthInfo")
+    if not isinstance(birth, dict) or any(birth.get(k) != chart["birthInfo"].get(k) for k in keys):
         raise HTTPException(409, "历史命盘与记录中的排盘资料不一致")
     return chart, inputs.get("school_config") or {}
 
@@ -47,6 +49,15 @@ def own_session(db, session_id, user):
     if not row:
         raise HTTPException(404, "解读会话不存在或无权访问")
     record = own_record(db, row.record_id, user)
+    if row.active_turn and row.lease_until and row.lease_until < datetime.utcnow():
+        expired = row.active_turn
+        reclaimed = db.execute(update(ReadingSession).where(ReadingSession.id == row.id,
+                               ReadingSession.active_turn == expired, ReadingSession.lease_until < datetime.utcnow())
+                               .values(active_turn=None, lease_until=None))
+        if reclaimed.rowcount:
+            db.execute(update(ReadingMessage).where(ReadingMessage.turn == expired, ReadingMessage.status == "pending")
+                       .values(status="interrupted"))
+        db.commit()
     return row, record
 
 
@@ -86,7 +97,7 @@ def begin_turn(db, row, question, messages, refs, config, previous_id):
         .where(ReadingSession.record_id == row.record_id, ReadingMessage.context_hash == digest,
                ReadingMessage.status == "complete", ReadingMessage.role == "assistant")
         .order_by(ReadingMessage.id.desc()).limit(1))
-    replay = cached.content if cached else None
+    replay = (cached.content, cached.model) if cached else None
     db.add(ReadingMessage(session_id=row.id, turn=turn, role="user", content=question, status="pending"))
     db.add(ReadingMessage(session_id=row.id, turn=turn, role="assistant", content="", status="pending",
                           sources=refs, model=config[2], context_hash=digest))
@@ -96,7 +107,7 @@ def begin_turn(db, row, question, messages, refs, config, previous_id):
     return turn, replay
 
 
-def finish_turn(sid, turn, status, text, usage):
+def finish_turn(sid, turn, status, text, usage, model):
     with SessionLocal.begin() as db:
         changed = db.execute(update(ReadingSession).where(ReadingSession.id == sid, ReadingSession.active_turn == turn)
                              .values(active_turn=None, lease_until=None))
@@ -105,7 +116,7 @@ def finish_turn(sid, turn, status, text, usage):
         db.execute(update(ReadingMessage).where(ReadingMessage.turn == turn, ReadingMessage.role == "user")
                    .values(status=status))
         db.execute(update(ReadingMessage).where(ReadingMessage.turn == turn, ReadingMessage.role == "assistant")
-                   .values(status=status, content=text, usage=usage))
+                   .values(status=status, content=text, usage=usage, model=model))
 
 
 def event(name, payload):
@@ -115,15 +126,19 @@ def event(name, payload):
 async def stream_answer(sid, turn, messages, sources, config, replay):
     answer, pending = "", ""
     usage = {}
+    model = config[2]
     state = "interrupted"
     try:
         if replay is not None:
-            answer = replay
+            answer, model = replay
             usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
-            yield event("delta", {"text": replay})
+            yield event("delta", {"text": answer})
         else:
             async with asyncio.timeout(90):
                 async for kind, part in model_events(messages, config):
+                    if kind == "model":
+                        model = part
+                        continue
                     if kind == "usage":
                         usage = part
                         continue
@@ -140,14 +155,14 @@ async def stream_answer(sid, turn, messages, sources, config, replay):
                 check_citations(pending, sources)
                 answer += pending
                 yield event("delta", {"text": pending})
-        finish_turn(sid, turn, "complete", answer, usage)
+        finish_turn(sid, turn, "complete", answer, usage, model)
         state = "complete"
         yield event("done", {"usage": usage or None, "cached": replay is not None, "sources": sources})
     except (ModelError, TimeoutError) as exc:
         detail = exc.detail if isinstance(exc, ModelError) else "DeepSeek 回答超时"
-        finish_turn(sid, turn, "failed", detail, usage)
+        finish_turn(sid, turn, "failed", detail, usage, model)
         state = "failed"
         yield event("error", {"detail": detail})
     finally:
         if state == "interrupted":
-            finish_turn(sid, turn, state, "输出中断，请重新提问", usage)
+            finish_turn(sid, turn, state, "输出中断，请重新提问", usage, model)
