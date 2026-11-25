@@ -2,3 +2,4 @@
 services/ziwei/lib/ziwei/* text eol=lf
 frontend/src/components/ziwei/source/* text eol=lf
 frontend/src/components/ziwei/source/lib/* text eol=lf
+backend/data/ziwei/*.wiki text eol=lf
