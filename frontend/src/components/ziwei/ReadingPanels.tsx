@@ -12,6 +12,17 @@ export function LoadState({ error, reload }: {
 const labels: Record<string, string> = {
   A: '直接依赖亮度', B: '可能依赖亮度', C: '间接关联', D: '未观察到亮度依赖',
   internal_preview_only: '内部预览', quarantined: '隔离', license_review: '授权待核',
+  reference_school_mismatch: '出生键相同，排盘口径不同，仅供参考',
+  reference_same_school: '出生键和流派口径一致，辅杂星亮度仍有差异',
+  audited_1990_partial: '1990 年逐段亮度审计已完成，仅展示预览候选',
+  year_unassessed: '本年度尚无逐盘亮度审计',
+  internal_preview_unreviewed: '仅供内部预览，商用授权待核',
+  course_quarantine: '课程引文', course_fingerprint: '命中课程原文指纹',
+  course_section: '课程关联章节', rights_review: '出处或授权待核',
+  classic_edition_review: '古籍整理版本待核', quotation_review: '引文授权待核',
+  license_audit_unavailable: '缺少本年度授权审计依据',
+  brightness_A: '直接依赖亮度', brightness_B: '可能依赖亮度',
+  brightness_C: '宫位或组合间接关联', brightness_unknown: '亮度依据待核',
 };
 const label = (key: string) => labels[key] || key;
 

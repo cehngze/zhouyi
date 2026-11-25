@@ -1,0 +1,712 @@
+[
+  {
+    "document_id": "gusuifu",
+    "book_title": "骨髓赋",
+    "version": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+    "sha256": "9e0155d31810c51a43255e0ee13d14f51a0211e9ad66f3f0615b9a93c6e9d675",
+    "source": "https://github.com/cehngze/ziwei-doushu/blob/ff9a1470ebe652e57b9d690f5d01db9a04f47aae/lib/classics/data/gusuifu.ts",
+    "paragraphs": [
+      {
+        "chapter_id": "gusuifu-1",
+        "chapter_title": "总论篇",
+        "paragraph_id": "gsf-1-1",
+        "sha256": "948f01f44a9e82ece1496dda4b111ccfda4743af57cf4cd072b3798f9329cf91",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-1",
+        "chapter_title": "总论篇",
+        "paragraph_id": "gsf-1-2",
+        "sha256": "6bfb11303094310c1cc0e8f7ac3d2218f2a1ba36e4773aee15921fa80e79bd7b",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": [
+          "qs1-11-26"
+        ]
+      },
+      {
+        "chapter_id": "gusuifu-1",
+        "chapter_title": "总论篇",
+        "paragraph_id": "gsf-1-3",
+        "sha256": "0369ae793c32127a43294344935f3944567c0c3b113255058af5c79f71300a5c",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-2",
+        "chapter_title": "紫微星论",
+        "paragraph_id": "gsf-2-1",
+        "sha256": "95ca45698f7ad2a80aded7795f9e969a44785813b3dbff8e0d131697d227a656",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-2",
+        "chapter_title": "紫微星论",
+        "paragraph_id": "gsf-2-2",
+        "sha256": "447ac0d26efa8f6d691952638d591fa96fab3b2d89bf098517929bed9167fb75",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-2",
+        "chapter_title": "紫微星论",
+        "paragraph_id": "gsf-2-3",
+        "sha256": "2d28dd95b5812477de6031f985a623e6cc18ae8947cf76788f1f7b4542e0799d",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-2",
+        "chapter_title": "紫微星论",
+        "paragraph_id": "gsf-2-4",
+        "sha256": "c5bbafbc266117895fd345a7604285821f991848d6654065619f0d844f6dcc3d",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-3",
+        "chapter_title": "七杀星论",
+        "paragraph_id": "gsf-3-1",
+        "sha256": "5446e3d0a5858ddde1fb78d7a03c9d7461fe98712fc86394b3c24e1af2954457",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-3",
+        "chapter_title": "七杀星论",
+        "paragraph_id": "gsf-3-2",
+        "sha256": "3576e81c466527947567dd6e60ea6f49f77fb06fca41d4fc0cba558450a5d894",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-3",
+        "chapter_title": "七杀星论",
+        "paragraph_id": "gsf-3-3",
+        "sha256": "9e42092cb1d68ea939fc7fe474d351948a4091aa78bed089fa5e9a8022c94a66",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-4",
+        "chapter_title": "杀破狼格",
+        "paragraph_id": "gsf-4-1",
+        "sha256": "e57e3758c3a90ea87438f766486844dd71eda6067851b8012a33289052b602ca",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-4",
+        "chapter_title": "杀破狼格",
+        "paragraph_id": "gsf-4-2",
+        "sha256": "d84ed6aff39f5aea0d14c07bad767fbf32bee8a5fb939c6141047a4cca615273",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-5",
+        "chapter_title": "机月同梁",
+        "paragraph_id": "gsf-5-1",
+        "sha256": "034cddad4aaae0d8733a4192fbb8acf7421b462084e5ee3fcdc8de7ec7387da2",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-5",
+        "chapter_title": "机月同梁",
+        "paragraph_id": "gsf-5-2",
+        "sha256": "92460508553736052fff95f87488d3bd6963547649b62476fd418ecc16a7ff2a",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": [
+          "qs1-48-29",
+          "qs3-21-61"
+        ]
+      },
+      {
+        "chapter_id": "gusuifu-6",
+        "chapter_title": "四化星论",
+        "paragraph_id": "gsf-6-1",
+        "sha256": "d0df8c6a9265d6e87f73fc02be781a673a8ff852ff58bffcaf01fe0d946d020a",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-6",
+        "chapter_title": "四化星论",
+        "paragraph_id": "gsf-6-2",
+        "sha256": "ffe623b505a5564f5c720089fdd8d3741277b562114834f7e214a661caff8c61",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-6",
+        "chapter_title": "四化星论",
+        "paragraph_id": "gsf-6-3",
+        "sha256": "deb3004726e4ba6639439f456e84033732c0be4fa7cee07f8af9cc05549c7daa",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-6",
+        "chapter_title": "四化星论",
+        "paragraph_id": "gsf-6-4",
+        "sha256": "27b70ebdd1d5641fdecac58939a34b1a6c223930da6bcbd30488d378127a63e9",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-7",
+        "chapter_title": "辅弼魁钺论",
+        "paragraph_id": "gsf-7-1",
+        "sha256": "ae5c1a7dea0c399f78b70e76eaf6bad5299a0d710f6d00a7a46bf0d918ffd3c8",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-7",
+        "chapter_title": "辅弼魁钺论",
+        "paragraph_id": "gsf-7-2",
+        "sha256": "d311a4132ba7ecaca0547f56989b1c2d1649f59dc4d4927b62a488582f5a1347",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-7",
+        "chapter_title": "辅弼魁钺论",
+        "paragraph_id": "gsf-7-3",
+        "sha256": "111c07b2d71105877974301833fdeecd3ff4aa98d8c59074798958a01851bcb7",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-8",
+        "chapter_title": "六煞星论",
+        "paragraph_id": "gsf-8-1",
+        "sha256": "c87a6ea0d65bde28b52d77df4ed28e2b462d06d5929d87fd0166866f51caa04b",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-8",
+        "chapter_title": "六煞星论",
+        "paragraph_id": "gsf-8-2",
+        "sha256": "239101b0a73e526e5858fa4e72b75298eae0b5db7e58bf1a355b94feb5ad17c4",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-8",
+        "chapter_title": "六煞星论",
+        "paragraph_id": "gsf-8-3",
+        "sha256": "e89652de26a0b4106187ada2aaf89c4d468bb5a8977920c679ceda496403278a",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-8",
+        "chapter_title": "六煞星论",
+        "paragraph_id": "gsf-8-4",
+        "sha256": "b1920dbbd284ef199e1d425953bad4496ee8c1dd137d8dc1f9c14f4e2fa0791c",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-9",
+        "chapter_title": "十二宫论",
+        "paragraph_id": "gsf-9-1",
+        "sha256": "64041175ddcd06e5e0f5b9f80347ce3a5023f25adeb2c72bb3f235d9297f9b31",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-9",
+        "chapter_title": "十二宫论",
+        "paragraph_id": "gsf-9-2",
+        "sha256": "17bf1fd1767317261ae2029083248713d4a5768c6b4e48102370b1b44fe97ac2",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-9",
+        "chapter_title": "十二宫论",
+        "paragraph_id": "gsf-9-3",
+        "sha256": "30bb3f6bd25585b4ae14ad9230ab312789483c3a7a7f5f9578fd68f78b1e2a3f",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "gusuifu-9",
+        "chapter_title": "十二宫论",
+        "paragraph_id": "gsf-9-4",
+        "sha256": "c17c6f7c6995183928ffb38642341b23d6602ec03d87d9112ed1f123cd60069e",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      }
+    ]
+  },
+  {
+    "document_id": "quanji",
+    "book_title": "紫微斗数全集",
+    "version": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+    "sha256": "1269cdb36dc39a8eca375a1451bc5240c7174f161dfecbec0984a9a5cb0f58ae",
+    "source": "https://github.com/cehngze/ziwei-doushu/blob/ff9a1470ebe652e57b9d690f5d01db9a04f47aae/lib/classics/data/quanji.ts",
+    "paragraphs": [
+      {
+        "chapter_id": "quanji-1",
+        "chapter_title": "卷一·总论",
+        "paragraph_id": "qj-1-1",
+        "sha256": "dd2fc46c98696fb7d79c7929ad9a23b7514a2d4ccd4cea5d0a66c04bc5677c7c",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-1",
+        "chapter_title": "卷一·总论",
+        "paragraph_id": "qj-1-2",
+        "sha256": "ce131ec0d1286faa7785d69076e73752b519d150e5cbaed4b8dbd1ca833c3478",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-1",
+        "chapter_title": "卷一·总论",
+        "paragraph_id": "qj-1-3",
+        "sha256": "a8ee8d2e5b4f3da7a8c6cf24108d3d36aa52b05ba3e67085a83e28d0989bdf58",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-2",
+        "chapter_title": "卷二·紫微星论",
+        "paragraph_id": "qj-2-1",
+        "sha256": "11276eb34f5b4811c783bda50348e2d1d2bd46b70792347a9196dd008bf7b0eb",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-2",
+        "chapter_title": "卷二·紫微星论",
+        "paragraph_id": "qj-2-2",
+        "sha256": "37e0ea666cc30d0549ce7459f364fb3d29d02029dce90a1821c026e76d999313",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-2",
+        "chapter_title": "卷二·紫微星论",
+        "paragraph_id": "qj-2-3",
+        "sha256": "ebd49ffaef58115dc4e6b60d32b77ae2e02990b793b50d3a20c4996107d48071",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-2",
+        "chapter_title": "卷二·紫微星论",
+        "paragraph_id": "qj-2-4",
+        "sha256": "ab5efa3196744385f164adbc8f5146350c9f9675ee7f866ca7b92eec3020a093",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-1",
+        "sha256": "2e8ec555035d7ca653757fe208e01ab66d296455bfb2e73b282801ca308aa02e",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-2",
+        "sha256": "faebd6c30b03e836358be631d1bf4c983316c94465247a452168413a0e5d2366",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-3",
+        "sha256": "ef76455ef02cfff3a6f8207f2a9313bc08978351f7821b12ceb96a996f3eaea5",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-4",
+        "sha256": "2f2357192b2d5ed876d66a6f10070bd81cee007366ccfce78beeacb73c998166",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-5",
+        "sha256": "0492a101452b9b9cea1e298932f127f89d0103f62ab22a7b4692f0462dd9b11f",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-3",
+        "chapter_title": "卷三·南斗六星论",
+        "paragraph_id": "qj-3-6",
+        "sha256": "5c334180f45e2dfee7ae959eecfda4782f91955bf3975a01728a440bf7f6e1d5",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-1",
+        "sha256": "a391f800bd5094dfc8148013a8a5f26c786f058e2f7ff23ba1aec22d23d824e7",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-2",
+        "sha256": "3de48c59c9ab3263c2a1fb85b068cbdf7ea706bd79d344754047721943e553fc",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-3",
+        "sha256": "c7146fd88bd64d6cfb4ed72031d3004ce288b38f559c196b2cff1d4411c60956",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-4",
+        "sha256": "27f111a32c819ac8f9d870005363a5824dcbd962374fd754ca61f0db2bbcd9da",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-5",
+        "sha256": "afe6bb5ce9dd252a724e832cce32a14c070238f7bd9ec827048cb36d8cfaf1f9",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-4",
+        "chapter_title": "卷四·北斗六星论",
+        "paragraph_id": "qj-4-6",
+        "sha256": "fd95b14664660c2c040e3de57fb5f52755af0fab65c6694637c23118317cd250",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-1",
+        "sha256": "178a8b0ffec4e92f59a6e0bb9f4c7831029a2e91ab14063a20cec60f0c544e01",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-2",
+        "sha256": "09b485549d2c692d7f446b7562d2fef02119794cff2d2ac9bc0908ed7771987f",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-3",
+        "sha256": "bf492aa7e830514e9f6d287d0ec2e60d7772c68d9e42d34889a70da82945313e",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-4",
+        "sha256": "bab29c556aa7ccf6c6292d689eea64dbf5ebf95376c07665ca9a3ebe0ad61fc3",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-5",
+        "sha256": "c869e9bd095532ca24af8b7a23be088c8484b5fff646950855157e297c2f8c56",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-6",
+        "sha256": "69fab65c67762d2182aaf65ad16984e72ac7ca39d9125d4984d2a1309eeb4c6d",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-7",
+        "sha256": "7799f6492cc9e704467e893274a46e456692580f6a62489b7d86ea90294ccae6",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-8",
+        "sha256": "fc68b87158ec52166032f4e7cf5961e8f97507d41dd36e3f6d7f5c5e99933edd",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-9",
+        "sha256": "d606e463f0428b1861f535dada4db88ea21311e5e963861570b3942d89f9f0ed",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanji-5",
+        "chapter_title": "卷五·四化与格局论",
+        "paragraph_id": "qj-5-10",
+        "sha256": "064ec905aba675d2c506ad0aa7150dc86803731d7d1f8b8e096f4c531b0cfcd7",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      }
+    ]
+  },
+  {
+    "document_id": "quanshu",
+    "book_title": "紫微斗数全书",
+    "version": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+    "sha256": "7a6aade3d467064a9b3f44dc9a2a8f34f5953bb12e802388664588efb5e3b3bd",
+    "source": "https://github.com/cehngze/ziwei-doushu/blob/ff9a1470ebe652e57b9d690f5d01db9a04f47aae/lib/classics/data/quanshu.ts",
+    "paragraphs": [
+      {
+        "chapter_id": "quanshu-1",
+        "chapter_title": "十二宫论·命宫",
+        "paragraph_id": "qs-1-1",
+        "sha256": "698318f8606ab237411371d6685ec61b22a084249de575a5bc51f217fa29f52f",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-1",
+        "chapter_title": "十二宫论·命宫",
+        "paragraph_id": "qs-1-2",
+        "sha256": "efa514395279905f895901ec229f19fb6eb8a7b14de6a9eee1c2c573b4476f74",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-1",
+        "chapter_title": "十二宫论·命宫",
+        "paragraph_id": "qs-1-3",
+        "sha256": "21f4e780fe8dbb9df8963ef52c5dc8db51796ffdb72315ad97c1ab6861cb3d26",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-2",
+        "chapter_title": "十二宫论·财帛宫",
+        "paragraph_id": "qs-2-1",
+        "sha256": "2bdc0e6034c2dc2097b9064639fd1d8318acbb1aabcfc41dd09062050d12964c",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-2",
+        "chapter_title": "十二宫论·财帛宫",
+        "paragraph_id": "qs-2-2",
+        "sha256": "d2609b0593194527c7bb5fb42ef71d161dcd46e5f57010722dc421b2f94f80df",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-3",
+        "chapter_title": "十二宫论·官禄宫",
+        "paragraph_id": "qs-3-1",
+        "sha256": "1e6969e8e76708b1448ae677b4468af4f6579cfe79ddca6bbd45e1b3b8e2c9df",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-3",
+        "chapter_title": "十二宫论·官禄宫",
+        "paragraph_id": "qs-3-2",
+        "sha256": "4b0097202eacbcd300e933ef4ca00889ffaa52d46e676df2535ebd9fc347fe93",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-4",
+        "chapter_title": "十二宫论·夫妻宫",
+        "paragraph_id": "qs-4-1",
+        "sha256": "f731ffebea8969922c545c5ac2db5290dd87d118afdb0ffac8f92b17a94676cd",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-4",
+        "chapter_title": "十二宫论·夫妻宫",
+        "paragraph_id": "qs-4-2",
+        "sha256": "bef7e7ddd34c53e2a109fddb4ff8e26598e0e60a7069cea8661f54aa2697d91a",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-5",
+        "chapter_title": "四化论",
+        "paragraph_id": "qs-5-1",
+        "sha256": "1424a0bb48271b8fbcfa79d43dda6a254fabebbc691d8de3223516577566b8dd",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-5",
+        "chapter_title": "四化论",
+        "paragraph_id": "qs-5-2",
+        "sha256": "761ea834e30779f492a557fb98ce6627d48b10b4a68b7b3b6fe86f32a8dd6320",
+        "status": "course_withheld",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-5",
+        "chapter_title": "四化论",
+        "paragraph_id": "qs-5-3",
+        "sha256": "122625b652051bebe88fe4909747784637eeb33cc94876441756ef3fe062240c",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-5",
+        "chapter_title": "四化论",
+        "paragraph_id": "qs-5-4",
+        "sha256": "f4476e36508c6e24cb616dbdcc828495951207f74aff1652add841fa5bad6be2",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-6",
+        "chapter_title": "机月同梁格",
+        "paragraph_id": "qs-6-1",
+        "sha256": "7a689d276495f2326b50acc001257f33da9e3fd3de45a3cb2b5f4dbcd8c243c7",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-6",
+        "chapter_title": "机月同梁格",
+        "paragraph_id": "qs-6-2",
+        "sha256": "92460508553736052fff95f87488d3bd6963547649b62476fd418ecc16a7ff2a",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": [
+          "qs1-48-29",
+          "qs3-21-61"
+        ]
+      },
+      {
+        "chapter_id": "quanshu-7",
+        "chapter_title": "双禄朝垣格",
+        "paragraph_id": "qs-7-1",
+        "sha256": "1ec103d3608118f4b971a876d7c6b117c046c569f2bc0c8ad7c0b60ca6379edf",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      },
+      {
+        "chapter_id": "quanshu-7",
+        "chapter_title": "双禄朝垣格",
+        "paragraph_id": "qs-7-2",
+        "sha256": "b211bb62f8497786ff6c1b9ba8b55bd80ad2bb18fadb0bfa0ed4f6477784b8b9",
+        "status": "edition_review",
+        "whole_witnesses": [],
+        "phrase_witnesses": []
+      }
+    ]
+  }
+]

@@ -10,8 +10,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "ziwei"
-VERSION = "quanshu-7913704-index3"
-REVISION = "https://zh.wikisource.org/w/index.php?oldid=7913704"
+VERSION = "quanshu-7913704.1963110.2268626-index1"
+VOLUMES = {
+    1: ("7913704", "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"),
+    2: ("1963110", "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72"),
+    3: ("2268626", "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b"),
+}
 STARS = "紫微 天机 太阳 武曲 天同 廉贞 天府 太阴 贪狼 巨门 天相 天梁 七杀 破军 左辅 右弼 文昌 文曲 天魁 天钺 禄存 天马 擎羊 陀罗 火星 铃星 地空 地劫".split()
 PALACES = "命宫 身宫 兄弟宫 夫妻宫 子女宫 财帛宫 疾厄宫 迁移宫 交友宫 官禄宫 田宅宫 福德宫 父母宫".split()
 PATTERNS = "杀破狼 机月同梁 府相朝垣 君臣庆会 紫府同宫 七杀朝斗 双禄朝垣".split()
@@ -36,13 +40,19 @@ def fts_tokens(value):
 
 
 def source_rows():
-    raw = (DATA / "quanshu-7913704.wiki").read_text(encoding="utf8")
-    if hashlib.sha256(raw.encode()).hexdigest() != "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a":
-        raise ValueError("卷一固定修订校验失败")
+    for volume, (revision, digest) in VOLUMES.items():
+        raw = (DATA / f"quanshu-{revision}.wiki").read_text(encoding="utf8")
+        if hashlib.sha256(raw.encode()).hexdigest() != digest:
+            raise ValueError(f"卷 {volume} 固定修订校验失败")
+        yield from parse_volume(raw, volume, revision)
+
+
+def parse_volume(raw, volume, revision):
     body = raw.split("<onlyinclude>", 1)[1].split("</onlyinclude>", 1)[0]
     chapter, seq, chapter_no = "", 0, 0
-    for line in body.splitlines():
-        text = line.strip()
+    # 原盘图整块保留，包括内部换行与对齐空格。
+    for line in re.findall(r"<nowiki>[\s\S]*?</nowiki>|[^\n]+", body.replace(" <nowiki>", "<nowiki>")):
+        text = line.strip().removeprefix("<nowiki>").removesuffix("</nowiki>")
         heading = re.fullmatch(r"(={2,4})(.*?)\1", text)
         if heading:
             chapter, seq = heading[2].strip(), 0
@@ -61,15 +71,17 @@ def source_rows():
         if "破军" in heading_text and "贪狼七杀相拱" in term_text:
             patterns.append("杀破狼")
         seq += 1
-        cid = f"qs1-{chapter_no}"
+        cid = f"qs{volume}-{chapter_no}"
         pid = f"{cid}-{seq}"
-        yield {"document_id": "quanshu-vol1", "book_title": "紫微斗数全书",
+        yield {"document_id": f"quanshu-vol{volume}", "book_title": "紫微斗数全书",
                "chapter_id": cid, "chapter_title": chapter, "paragraph_id": pid, "source_id": pid,
                "original_text": original, "normalized_text": term_text, "star_tags": stars,
                "palace_tags": palaces, "pattern_tags": patterns,
                "topic_tags": [x for x in ("四化","化禄","化权","化科","化忌","大限","流年") if x in combined],
-               "source": REVISION + "#" + quote(chapter.replace(" ", "_")),
-               "license": "古籍原文公版；转录来源：维基文库《紫微斗數全書》卷一",
+               "source": f"https://zh.wikisource.org/w/index.php?oldid={revision}#" + quote(chapter.replace(" ", "_")),
+               "volume": volume, "source_revision": revision,
+               "license": "古籍原文公版；维基文库贡献者整理，受保护贡献依 CC BY-SA 4.0",
+               "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
                "version": VERSION}
 
 
@@ -93,7 +105,21 @@ def build_index(db):
         if "no such module: fts5" not in str(exc):
             raise
         engine = "sqlite-substring"
+    books = json.loads((DATA / "classics-upstream-audit.json").read_text(encoding="utf8"))
+    db.execute("CREATE TABLE IF NOT EXISTS zw_classics_editions(id TEXT PRIMARY KEY, audit TEXT NOT NULL)")
+    db.execute("DELETE FROM zw_classics_editions")
+    references = {}
+    for book in books:
+        db.execute("INSERT INTO zw_classics_editions VALUES(?,?)",
+                   (book["document_id"], json.dumps(book, ensure_ascii=False)))
+        for para in book["paragraphs"]:
+            for witness in para["phrase_witnesses"]:
+                references.setdefault(witness, []).append({
+                    "edition": book["book_title"], "upstream_id": para["paragraph_id"],
+                    "source": book["source"], "relationship": "shared_phrase",
+                })
     for item in source_rows():
+        item["edition_references"] = references.get(item["source_id"], [])
         words = " ".join([item["normalized_text"], normalize(item["chapter_title"]),
                           *item["star_tags"], *item["palace_tags"], *item["pattern_tags"]])
         cur = db.execute("INSERT INTO zw_passage VALUES(?,?,?,?)",
@@ -136,13 +162,23 @@ def search_knowledge(query, limit=8, *, star=None, palace=None, pattern=None):
                 clauses = " AND ".join("instr(words, ?) > 0" for t in terms)
                 ranking = " + ".join("length(words)-length(replace(words, ?, ''))" for t in terms)
                 rows = db.execute(f"SELECT payload FROM zw_passage WHERE {clauses} ORDER BY ({ranking}) DESC, rowid", terms + terms)
+            ranked = []
             for (payload,) in rows:
                 item = json.loads(payload)
+                # 标题、诗文引导词与“见前批注”保存在全文上下文，单独一行不足以支持引证。
+                if len(item["original_text"]) < 5 or item["original_text"].endswith(("见前批注", "：", ":")):
+                    continue
                 if all(not value or normalize(value) in item[field] for value, field in
                        ((star,"star_tags"),(palace,"palace_tags"),(pattern,"pattern_tags"))):
-                    results.append(item)
-                    if len(results) >= max(1, min(30, limit)):
-                        break
+                    text, heading = item["normalized_text"], normalize(item["chapter_title"])
+                    # 先排正文直陈、专章，再保留全文索引的相关性顺序。
+                    for alias, palace_name in ALIASES.items():
+                        heading = heading.replace(alias, palace_name)
+                    topic = sum(t.removesuffix("宫") in heading for t in terms)
+                    direct = sum(t.removesuffix("宫") in text for t in terms)
+                    ranked.append((direct + 2 * topic, item))
+            ranked.sort(key=lambda hit: hit[0], reverse=True)
+            results = [item for _, item in ranked[:max(1, min(30, limit))]]
         return {"engine": engine, "status": "found" if results else "no_results",
                 "version": VERSION, "results": results}
 
@@ -156,3 +192,9 @@ def knowledge_context(source_id):
             "SELECT payload FROM zw_passage WHERE chapter=? ORDER BY rowid", row)]
         return {"source_id": source_id, "book_title": sections[0]["book_title"],
                 "chapter_title": sections[0]["chapter_title"], "paragraphs": sections}
+
+
+if __name__ == "__main__":
+    with index() as (db, engine):
+        count = db.execute("SELECT COUNT(*) FROM zw_passage").fetchone()[0]
+        print(json.dumps({"version": VERSION, "engine": engine, "passages": count}, ensure_ascii=False))

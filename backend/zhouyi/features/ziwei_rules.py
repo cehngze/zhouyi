@@ -1,6 +1,8 @@
 """将原生格局识别结果关联到生成它的十二宫事实。"""
 from hashlib import sha256
 
+STEMS = "甲乙丙丁戊己庚辛壬癸"
+BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
 RULE_VERSION = "patterns-v2+sihua-7264e08b"
 
 
@@ -11,12 +13,14 @@ def analyze_rules(source_chart: dict) -> dict:
     by_branch = {p["branch"]: p for p in palaces}
     san_fang = [(ming + offset) % 12 for offset in (0, 4, 8, 6)]
     rules = []
-    for pattern in source_chart.get("detectedPatterns", []):
+    for pattern in source_chart["detectedPatterns"]:
         conditions = {key: pattern.get("conditions", {}).get(key, [])
                       for key in ("required", "bonus", "breaking")}
         named = {s.removesuffix("宫") for s in pattern["palaces"]}
         # 三方/对宫为许多加分和破格事实的判据；身宫另按实际地支取宫。
-        facts = [{"palace": p["name"], "branch": p["branch"], "stars": p["stars"]}
+        facts = [{"palace": p["name"], "branch": p["branch"], "stem": p.get("stem"),
+                  "gan_zhi": STEMS[p["stem"]] + BRANCHES[p["branch"]] if "stem" in p else None,
+                  "stars": p["stars"]}
                  for p in palaces if p["branch"] in san_fang or
                  p["name"].removesuffix("宫") in named or ("身" in named and p["branch"] == shen)]
         name = pattern["name"]
@@ -36,11 +40,12 @@ def analyze_rules(source_chart: dict) -> dict:
     year = lunar_birth + age - 1 if isinstance(lunar_birth, int) and isinstance(age, int) else None
     flow = None if year is None else {
         "year": year, "nominal_age": age, "palace": by_branch.get((year - 4) % 12, {}).get("name"),
-        "gan_zhi": "甲乙丙丁戊己庚辛壬癸"[(year-4) % 10] + "子丑寅卯辰巳午未申酉戌亥"[(year-4) % 12],
+        "gan_zhi": STEMS[(year - 4) % 10] + BRANCHES[(year - 4) % 12],
     }
     return {
         "version": RULE_VERSION, "palaces": palaces, "ming_gong": by_branch.get(ming),
         "shen_gong": by_branch.get(shen), "wuxing_ju": source_chart.get("wuxingJuName"),
+        "lunar_info": source_chart.get("lunarInfo"), "san_fang_branches": san_fang,
         "san_fang": [by_branch[b]["name"] for b in san_fang if b in by_branch],
         "si_hua": [{"palace": p["name"], "star": s["name"], "si_hua": s["siHua"]}
                    for p in palaces for s in p["stars"] if s.get("siHua")],
