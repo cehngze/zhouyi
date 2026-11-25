@@ -1,5 +1,6 @@
 """紫微工作台 API，个人资源鉴权沿用现有 JWT 与命盘归属。"""
 from datetime import datetime
+import os
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
@@ -34,6 +35,12 @@ class ReportOptions(BaseModel):
     session_id: int | None = None
 
 
+@router.get("/ai-status")
+def ai_status(user: User = Depends(get_current_user)):
+    """仅查看本机配置状态，不向供应商发出探测请求。"""
+    return {"configured": bool(os.getenv("DEEPSEEK_API_KEY", "").strip())}
+
+
 @router.get("/records/{record_id}/dimensions")
 def dimensions(record_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     chart, school = verified_chart(own_record(db, record_id, user))
@@ -46,12 +53,29 @@ def rules(record_id: int, user: User = Depends(get_current_user), db: Session = 
     return analyze_rules(chart)
 
 
+@router.get("/records/{record_id}/palaces/{branch}/evidence")
+def palace_evidence(record_id: int, branch: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if not 0 <= branch <= 11:
+        raise HTTPException(422, "宫位地支序号须为 0—11")
+    chart, _ = verified_chart(own_record(db, record_id, user))
+    palace = next(p for p in chart["palaces"] if p["branch"] == branch)
+    analysis = analyze_rules(chart)
+    names = [s["name"] for s in palace["stars"] if s["type"] == "major"]
+    topics = [palace["name"], *names]
+    topics += ["化"+s["siHua"] for s in palace["stars"] if s.get("siHua")]
+    topics += [r["rule_name"] for r in analysis["rules"] if palace["name"] in r["palaces"]]
+    return {"palace": palace["name"], "links": [
+        {"query": q, "relationship": "keyword_match", "sources": search_knowledge(q, limit=2)["results"]}
+        for q in dict.fromkeys(topics)]}
+
+
 @router.get("/knowledge")
 def knowledge(q: str = Query(min_length=1, max_length=200), limit: int = Query(8, ge=1, le=30),
               star: str | None = Query(None, max_length=24), palace: str | None = Query(None, max_length=24),
               pattern: str | None = Query(None, max_length=64),
+              sihua: str | None = Query(None, max_length=8), edition: str | None = Query(None, max_length=100),
               user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    found = search_knowledge(q, limit=limit, star=star, palace=palace, pattern=pattern)
+    found = search_knowledge(q, limit=limit, star=star, palace=palace, pattern=pattern, sihua=sihua, edition=edition)
     db.add(KnowledgeSearch(user_id=user.id, query=q, source_ids=[r["source_id"] for r in found["results"]]))
     db.commit()
     return {k: v for k, v in found.items() if k != "results"} | {"items": found["results"]}

@@ -64,6 +64,7 @@ export function RulesPanel({ id }: {
   if (!data.value)
     return <LoadState {...data} />;
   return <div><p className="reading-note">格局规则版本 {data.value.version}</p>
+    <h3>生年四化</h3>{data.value.si_hua.map((s,i)=><p key={i}>{s.source} · {s.source_stem || '天干未定'} · {s.star}化{s.si_hua} · {s.palace}</p>)}
     {!data.value.rules.length && <p>本盘未检出成立的格局。</p>}
     {data.value.rules.map(r => <details key={r.rule_id}><summary>{r.rule_name}</summary>
       <p>{r.conclusion}</p><dl className="reading-meta">
@@ -79,25 +80,27 @@ export function RulesPanel({ id }: {
 function Context({ entry }: {
   entry: Chapter;
 }) {
-  return <article><h3>{entry.book_title} · {entry.chapter_title}</h3>{entry.paragraphs.map(p => <div key={p.source_id} className="reading-excerpt"><small>{p.source_id}</small><p>{p.original_text}</p></div>)}</article>;
+  return <article><h3>{entry.book_title} · {entry.chapter_title}</h3>{entry.paragraphs.map(p => <div key={p.source_id} className="reading-excerpt"><small>{p.source_id}</small><p>{p.original_text}</p><a href={p.source} target="_blank" rel="noreferrer">固定版本来源</a><small> · {p.license}</small></div>)}</article>;
 }
 
 function loadChapter(id: string, signal: AbortSignal) { return id ? service.getChapter(id, signal) : Promise.resolve(null); }
 
-export function BooksPanel() {
-  const [input, setInput] = useState('官禄宫');
-  const [query, setQuery] = useState('官禄宫');
+export function BooksPanel({initialQuery='官禄宫'}:{initialQuery?:string}) {
+  const [input, setInput] = useState(initialQuery);
+  const [filters,setFilters]=useState({star:'',palace:'',pattern:'',sihua:'',edition:''});
+  const [query, setQuery] = useState(new URLSearchParams({q:initialQuery}).toString());
   const [chapter, setChapter] = useState('');
-  const data = useReading(service.searchBooks, query);
+  const data = useReading(service.searchFilteredBooks, query);
   const context = useReading(loadChapter, chapter);
-  return <div><form className="reading-actions" onSubmit={e => { e.preventDefault(); setQuery(input.trim()); setChapter(''); }}>
+  return <div><form className="reading-actions" onSubmit={e => { e.preventDefault(); setQuery(new URLSearchParams({q:input.trim(),...filters}).toString()); setChapter(''); }}>
+    {(['star','palace','pattern','sihua','edition'] as const).map((k,i)=><label key={k}>{['星曜筛选','宫位筛选','格局筛选','四化筛选','来源版本'][i]}<input aria-label={['星曜筛选','宫位筛选','格局筛选','四化筛选','来源版本'][i]} value={filters[k]} maxLength={64} onChange={e=>setFilters({...filters,[k]:e.target.value})}/></label>)}
     <input aria-label="古籍关键词" value={input} onChange={e => setInput(e.target.value)} maxLength={120} /><button disabled={!input.trim()}>检索古籍</button></form>
     {chapter ? <><button onClick={() => setChapter('')}>返回检索结果</button>{context.value ? <Context entry={context.value} /> : <LoadState {...context} />}</> :
       !data.value ? <LoadState {...data} /> : <>
         {!data.value.items.length && <p>未检索到相关古籍段落。{data.value.status}</p>}
         {data.value.items.map(p => <article className="reading-excerpt" key={p.source_id}><h3>{p.book_title} · {p.chapter_title}</h3><p>{p.original_text}</p>
           <small>{[...p.star_tags, ...p.palace_tags].join(' · ')}</small>
-          <p className="reading-note">{p.source} · {p.license} · {p.version}</p><button onClick={() => setChapter(p.source_id)}>查看上下文 · {p.source_id}</button>
+          <p className="reading-note"><a href={p.source} target="_blank" rel="noreferrer">固定版本原文</a> · {p.license} · {p.version}</p><button onClick={() => setChapter(p.source_id)}>查看上下文 · {p.source_id}</button>
         </article>)}</>}</div>;
 }
 

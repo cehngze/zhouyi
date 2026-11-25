@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { BooksPanel, DataPanel, LoadState, ReportsPanel, RulesPanel } from '../ReadingPanels';
+import { PalacePanel } from '../PalacePanel';
 import { useReading } from '../useReading';
 import type { Palace } from './lib/types';
 import * as api from '@/api/interpretation';
 
-const tabs = ['13维解读', '规则分析', '古籍知识', 'AI 助手', '报告'] as const;
+const tabs = ['13维解读', '十二宫分析', '规则分析', '古籍知识', 'AI 助手', '报告'] as const;
 type Tab = typeof tabs[number];
 
 const prompts = ['命格综合', '事业发展', '感情婚姻', '财富分析', '四化关系', '大限和流年'];
@@ -104,23 +105,29 @@ function SavedInsights({ id, palace }: {
   const [visitedAI, setVisitedAI] = useState(false);
   const [question, setQuestion] = useState('');
   const [session, setSession] = useState<number>();
+  const status = useReading(api.getAIStatus, id);
   function open(t: Tab) {
     setTab(t); if (t === 'AI 助手')
       setVisitedAI(true);
   }
   useEffect(() => {
     if (palace) {
-      setQuestion('请结合本盘解读' + palace.name + '，说明本宫星曜、四化及三方四正的依据。');
-      open('AI 助手');
+      open('十二宫分析');
     }
   }, [palace]);
   return <section className="reading-workbench" aria-label="智能解读工作台">
     <div className="reading-title"><h2>智能解读工作台</h2><span>命盘 #{id}</span></div>
+    {status.value && !status.value.configured && <p role="status">AI 深度解读暂未配置，基础排盘、规则分析、知识检索及报告功能不受影响。</p>}
     <nav className="reading-tabs" aria-label="解读工具">{tabs.map(t => <button key={t} aria-pressed={tab === t} onClick={() => open(t)}>{t}</button>)}</nav>
     {tab === '13维解读' && <DataPanel id={id} />}
+    {tab === '十二宫分析' && <PalacePanel id={id} branch={palace?.branch} />}
     {tab === '规则分析' && <RulesPanel id={id} />}
     {tab === '古籍知识' && <BooksPanel />}
-    {visitedAI && <div hidden={tab !== 'AI 助手'}><Assistant id={id} question={question} setQuestion={setQuestion} onSelect={setSession} /></div>}
+    {visitedAI && <div hidden={tab !== 'AI 助手'}>
+      {!status.value ? <LoadState {...status} /> : status.value.configured ?
+        <Assistant id={id} question={question} setQuestion={setQuestion} onSelect={setSession} /> :
+        <><p>DeepSeek 尚未配置，AI 深度解读暂不可用。当前可正常使用排盘、基础解读、规则分析、古籍检索及报告功能。</p><button disabled>发送提问</button></>}
+    </div>}
     {tab === '报告' && <ReportsPanel id={id} session={session} />}
   </section>;
 }

@@ -42,13 +42,42 @@ def analyze_rules(source_chart: dict) -> dict:
         "year": year, "nominal_age": age, "palace": by_branch.get((year - 4) % 12, {}).get("name"),
         "gan_zhi": STEMS[(year - 4) % 10] + BRANCHES[(year - 4) % 12],
     }
+    structures = []
+    star_facts = []
+    birth_stem = source_chart.get("lunarInfo", {}).get("yearStem")
+    for p in palaces:
+        branch = p["branch"]
+        related = [(branch + offset) % 12 for offset in (0, 4, 8, 6)]
+        related_rules = [r["rule_id"] for r in rules if any(
+            f["branch"] == branch for f in r["matched_facts"])]
+        structures.append({
+            **p, "branch_name": BRANCHES[branch], "stem_name": STEMS[p["stem"]],
+            "is_ming": branch == ming, "is_shen": branch == shen,
+            "in_ming_san_fang": branch in san_fang,
+            "major_stars": [s for s in p["stars"] if s["type"] == "major"],
+            "auxiliary_stars": [s for s in p["stars"] if s["type"] in ("minor", "lucky")],
+            "sha_stars": [s for s in p["stars"] if s["type"] == "sha"],
+            "san_fang": [{"relationship": role, "branch": b, "palace": by_branch[b]["name"],
+                          "stars": by_branch[b]["stars"]} for role, b in zip(
+                              ("本宫", "三合宫", "三合宫", "对宫"), related)],
+            "da_xians": [dx for dx in da_xians if dx["palaceBranch"] == branch],
+            "rule_ids": related_rules, "interpretation_status": "facts_only_pending_explanation",
+        })
+        for s in p["stars"]:
+            star_facts.append({**s, "palace": p["name"], "branch": branch,
+                               "co_located_stars": [x["name"] for x in p["stars"] if x is not s]})
+    si_hua = [{"palace": p["name"], "star": s["name"], "si_hua": s["siHua"],
+               "source": "生年四化", "source_stem": STEMS[birth_stem] if type(birth_stem) is int else None,
+               "branch": p["branch"], "san_fang_branches": [(p["branch"]+o)%12 for o in (0,4,8,6)],
+               "rule_ids": [r["rule_id"] for r in rules if any(
+                   f["branch"] == p["branch"] for f in r["matched_facts"])]}
+              for p in palaces for s in p["stars"] if s.get("siHua")]
     return {
         "version": RULE_VERSION, "palaces": palaces, "ming_gong": by_branch.get(ming),
         "shen_gong": by_branch.get(shen), "wuxing_ju": source_chart.get("wuxingJuName"),
         "lunar_info": source_chart.get("lunarInfo"), "san_fang_branches": san_fang,
         "san_fang": [by_branch[b]["name"] for b in san_fang if b in by_branch],
-        "si_hua": [{"palace": p["name"], "star": s["name"], "si_hua": s["siHua"]}
-                   for p in palaces for s in p["stars"] if s.get("siHua")],
+        "si_hua": si_hua, "palace_analysis": structures, "star_facts": star_facts,
         "rules": rules, "current_liu_nian": flow,
         "current_da_xian": da_xians[index] if 0 <= index < len(da_xians) else None,
     }

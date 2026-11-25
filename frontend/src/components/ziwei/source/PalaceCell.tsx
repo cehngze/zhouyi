@@ -71,6 +71,10 @@ export default function PalaceCell({
       transition={{ duration: 0.35, delay, ease: 'easeOut' }}
       onClick={onClick}
       className="relative flex flex-col p-1.5 cursor-pointer transition-all duration-200 h-full"
+      role="button"
+      tabIndex={0}
+      aria-label={'选择宫位 ' + palace.name}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
       style={{
         minHeight: '90px',
         background: isCurrentDaXian
@@ -134,7 +138,7 @@ export default function PalaceCell({
             <div
               key={star.name}
               className="flex items-center"
-              onClick={e => { e.stopPropagation(); onStarClick?.(star); }}
+              onClick={e => { if (onStarClick) { e.stopPropagation(); onStarClick(star); } }}
             >
               <span className={clsx(
                 'text-[13px] leading-tight font-bold tracking-tight cursor-pointer hover:brightness-125 transition-all',
@@ -149,7 +153,7 @@ export default function PalaceCell({
                   overlay
                   label={overlayLabel}
                   onClick={e => {
-                    e.stopPropagation();
+                    if (onSiHuaClick) e.stopPropagation();
                     onSiHuaClick?.(star.name, overlaySiHua);
                   }}
                 />
@@ -174,7 +178,7 @@ export default function PalaceCell({
                     overlay
                     label={overlayLabel}
                     onClick={e => {
-                      e.stopPropagation();
+                      if (onSiHuaClick) e.stopPropagation();
                       onSiHuaClick?.(s.name, overlaySiHua);
                     }}
                   />

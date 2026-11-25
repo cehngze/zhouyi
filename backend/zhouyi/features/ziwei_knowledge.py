@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "ziwei"
-VERSION = "quanshu-7913704.1963110.2268626-index1"
+VERSION = "quanshu-7913704.1963110.2268626-index2"
 VOLUMES = {
     1: ("7913704", "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a"),
     2: ("1963110", "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72"),
@@ -20,6 +20,8 @@ STARS = "紫微 天机 太阳 武曲 天同 廉贞 天府 太阴 贪狼 巨门 �
 PALACES = "命宫 身宫 兄弟宫 夫妻宫 子女宫 财帛宫 疾厄宫 迁移宫 交友宫 官禄宫 田宅宫 福德宫 父母宫".split()
 PATTERNS = "杀破狼 机月同梁 府相朝垣 君臣庆会 紫府同宫 七杀朝斗 双禄朝垣".split()
 ALIASES = {"妻宫": "夫妻宫", "妻妾": "夫妻宫", "事业宫": "官禄宫", "奴仆": "交友宫", "子息": "子女宫"}
+ALIASES.update({"天機": "天机", "廉貞": "廉贞", "七殺": "七杀", "破軍": "破军", "天府星": "天府",
+                "天机星": "天机", "太阴星": "太阴", "事业": "官禄宫", "财宫": "财帛宫", "仆役宫": "交友宫"})
 TRANSLATION = str.maketrans(
     "宮機陽陰貞貪門殺軍輔鉞祿馬陀羅鈴權遷財祿僕廟興運貴榮衆眾會慶輕變廢傷數遲禍財壽衝臨職發當業貧貴遙親獨臉險敗虛歲離見閑閉養長雙時經遺對體為變機",
     "宫机阳阴贞贪门杀军辅钺禄马陀罗铃权迁财禄仆庙兴运贵荣众众会庆轻变废伤数迟祸财寿冲临职发当业贫贵遥亲独脸险败虚岁离见闲闭养长双时经遗对体为变机",
@@ -80,6 +82,9 @@ def parse_volume(raw, volume, revision):
                "topic_tags": [x for x in ("四化","化禄","化权","化科","化忌","大限","流年") if x in combined],
                "source": f"https://zh.wikisource.org/w/index.php?oldid={revision}#" + quote(chapter.replace(" ", "_")),
                "volume": volume, "source_revision": revision,
+               "edition": f"维基文库固定修订 {revision}",
+               "verification_status": "fixed_revision_verified",
+               "sihua_tags": [s for s in ("化禄","化权","化科","化忌") if s in combined],
                "license": "古籍原文公版；维基文库贡献者整理，受保护贡献依 CC BY-SA 4.0",
                "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
                "version": VERSION}
@@ -148,7 +153,13 @@ def index():
             db.close()
 
 
-def search_knowledge(query, limit=8, *, star=None, palace=None, pattern=None):
+def search_knowledge(query, limit=8, *, star=None, palace=None, pattern=None, sihua=None, edition=None):
+    star = ALIASES.get(normalize(star), normalize(star)) if star else None
+    if star and star.endswith("星") and star[:-1] in STARS:
+        star = star[:-1]
+    palace = ALIASES.get(normalize(palace), normalize(palace)) if palace else None
+    if sihua in ("禄", "权", "科", "忌"):
+        sihua = "化" + sihua
     terms = [ALIASES.get(t, t) for t in re.findall(r"[\w]+", normalize(query)[:200])]
     terms = [t[:-1] if t.endswith("星") and t[:-1] in STARS else t for t in terms]
     with index() as (db, engine):
@@ -169,7 +180,8 @@ def search_knowledge(query, limit=8, *, star=None, palace=None, pattern=None):
                 if len(item["original_text"]) < 5 or item["original_text"].endswith(("见前批注", "：", ":")):
                     continue
                 if all(not value or normalize(value) in item[field] for value, field in
-                       ((star,"star_tags"),(palace,"palace_tags"),(pattern,"pattern_tags"))):
+                       ((star,"star_tags"),(palace,"palace_tags"),(pattern,"pattern_tags"),(sihua,"sihua_tags"))) and (
+                           not edition or edition in (item["source_revision"], item["edition"], item["document_id"])):
                     text, heading = item["normalized_text"], normalize(item["chapter_title"])
                     # 先排正文直陈、专章，再保留全文索引的相关性顺序。
                     for alias, palace_name in ALIASES.items():

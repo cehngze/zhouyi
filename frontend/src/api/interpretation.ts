@@ -68,6 +68,14 @@ export interface Rule {
 export interface RuleSet {
   rules: Rule[];
   version: string;
+  palace_analysis: PalaceAnalysis[];
+  si_hua: {palace:string;star:string;si_hua:string;source_stem:string|null;source:string;rule_ids:string[]}[];
+}
+export interface PalaceAnalysis {
+  name:string; branch:number; branch_name:string; stem_name:string; is_ming:boolean; is_shen:boolean;
+  in_ming_san_fang:boolean; stars:{name:string;type:string;brightnessRaw?:string;siHua?:string}[];
+  san_fang:{relationship:string;branch:number;palace:string;stars:{name:string;siHua?:string}[]}[];
+  da_xians:{startAge:number;endAge:number}[];rule_ids:string[];
 }
 
 export interface Passage {
@@ -114,6 +122,12 @@ export interface Report {
 const data = async <T>(url: string, signal?: AbortSignal) => (await api.get<T>(url, { signal, timeout: 180000 })).data;
 export const getDataset = (id: number, signal?: AbortSignal) => data<Dataset>(record(id) + '/dimensions', signal);
 export const getRules = (id: number, signal?: AbortSignal) => data<RuleSet>(record(id) + '/rules', signal);
+export const getAIStatus = (_:number, signal?:AbortSignal) => data<{configured:boolean}>(base+'/ai-status',signal);
+export const getPalaceEvidence = (key:string, signal?:AbortSignal) => {
+  const [id,branch]=key.split(':');
+  return data<{palace:string;links:{query:string;relationship:string;sources:Passage[]}[]}>(record(Number(id))+'/palaces/'+branch+'/evidence',signal);
+};
+export const searchFilteredBooks = (params:string, signal?:AbortSignal) => data<{items:Passage[];status:string}>(base+'/knowledge?'+params,signal);
 export const searchBooks = (q: string, signal?: AbortSignal) => data<{
   items: Passage[];
   status: string;
