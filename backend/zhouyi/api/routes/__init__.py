@@ -21,6 +21,7 @@ def register_routes(app: FastAPI):
     from zhouyi.api.routes.plaza_routes import router as plaza_router
     from zhouyi.api.routes.payment_routes import router as payment_router
     from zhouyi.api.routes.course_routes import router as course_router
+    from zhouyi.api.routes.ziwei_interpretation import router as interpretation_router
 
     app.include_router(engine_router, prefix=API_V1_PREFIX)
     app.include_router(auth_router, prefix=API_V1_PREFIX)
@@ -31,5 +32,6 @@ def register_routes(app: FastAPI):
     app.include_router(plaza_router, prefix=API_V1_PREFIX)
     app.include_router(payment_router, prefix=API_V1_PREFIX)
     app.include_router(course_router, prefix=API_V1_PREFIX)
+    app.include_router(interpretation_router, prefix=API_V1_PREFIX)
 
     logger.info("API 路由注册完成")

@@ -630,6 +630,7 @@ def _init_course_pricing_seed(eng):
 
 def init_database():
     """初始化数据库：自动建表 + 迁移 + 种子数据"""
+    from zhouyi.features.ziwei_ai import models  # noqa: F401 注册增量表
     try:
         # 对于 SQLite: 设置 WAL 模式、外键约束 已在 engine create 时通过事件添加
         Base.metadata.create_all(bind=engine)
