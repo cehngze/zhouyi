@@ -58,6 +58,8 @@ backend/uploads/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/.vite-cache/
+frontend/.build-cache/
 
 # OCR 相关临时/产物（第三方依赖解压 + 运行结果，非项目源码，约 720MB）
 OCR/

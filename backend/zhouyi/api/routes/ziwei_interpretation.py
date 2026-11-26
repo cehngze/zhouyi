@@ -20,11 +20,13 @@ from zhouyi.features.ziwei_ai.readings import (
 from zhouyi.features.ziwei_ai.report import render_report
 from zhouyi.features.ziwei_dataset import lookup_chart
 from zhouyi.features.ziwei_knowledge import knowledge_context, search_knowledge
+from zhouyi.features.ziwei_knowledge_links import palace_knowledge
 from zhouyi.features.ziwei_rules import analyze_rules
 from zhouyi.utils.rate_limit import SlidingWindowRateLimiter
 
 router = APIRouter(prefix="/ziwei/interpretation", tags=["ziwei-interpretation"])
 ai_limit = SlidingWindowRateLimiter(max_attempts=12, window_seconds=60)
+NON_AI_PHASE = True  # A later, separately accepted DeepSeek phase may remove this freeze.
 
 
 class Ask(BaseModel):
@@ -37,8 +39,8 @@ class ReportOptions(BaseModel):
 
 @router.get("/ai-status")
 def ai_status(user: User = Depends(get_current_user)):
-    """仅查看本机配置状态，不向供应商发出探测请求。"""
-    return {"configured": bool(os.getenv("DEEPSEEK_API_KEY", "").strip())}
+    """Non-AI acceptance is frozen; do not inspect any user provider credential."""
+    return {"configured": False, "status": "non_ai_frozen", "message": "DeepSeek待配置，当前非AI验收阶段已冻结"}
 
 
 @router.get("/records/{record_id}/dimensions")
@@ -58,15 +60,7 @@ def palace_evidence(record_id: int, branch: int, user: User = Depends(get_curren
     if not 0 <= branch <= 11:
         raise HTTPException(422, "宫位地支序号须为 0—11")
     chart, _ = verified_chart(own_record(db, record_id, user))
-    palace = next(p for p in chart["palaces"] if p["branch"] == branch)
-    analysis = analyze_rules(chart)
-    names = [s["name"] for s in palace["stars"] if s["type"] == "major"]
-    topics = [palace["name"], *names]
-    topics += ["化"+s["siHua"] for s in palace["stars"] if s.get("siHua")]
-    topics += [r["rule_name"] for r in analysis["rules"] if palace["name"] in r["palaces"]]
-    return {"palace": palace["name"], "links": [
-        {"query": q, "relationship": "keyword_match", "sources": search_knowledge(q, limit=2)["results"]}
-        for q in dict.fromkeys(topics)]}
+    return palace_knowledge(chart, branch)
 
 
 @router.get("/knowledge")
@@ -127,6 +121,8 @@ def close_session(sid: int, user: User = Depends(get_current_user), db: Session 
 @router.post("/sessions/{sid}/messages")
 def ask(sid: int, body: Ask, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     row, record = own_session(db, sid, user)
+    if NON_AI_PHASE:
+        raise HTTPException(503, "DeepSeek待配置；当前仅进行非AI功能验收")
     question = body.question.strip()
     if not question:
         raise HTTPException(422, "问题不能为空")

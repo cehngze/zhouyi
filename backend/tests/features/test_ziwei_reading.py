@@ -23,6 +23,7 @@ from zhouyi.features.ziwei_ai.context import intent
 from zhouyi.features.ziwei_ai.models import ReadingMessage, ReadingSession
 
 
+@unittest.skipIf(routes.NON_AI_PHASE, "非AI验收阶段明确冻结模型传输；保留全部断言供后续独立AI阶段")
 class ReadingIntegration(unittest.TestCase):
     def setUp(self):
         stack = self.addCleanup

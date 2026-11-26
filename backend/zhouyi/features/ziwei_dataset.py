@@ -12,7 +12,8 @@ import subprocess
 import tempfile
 import time
 
-from .ziwei_dataset_policy import filter_dimensions, DIMENSIONS
+from .ziwei_dataset_policy import DIMENSIONS
+from .ziwei_annual_access import filter_dimensions
 
 VERSION = "v4.0-13d"
 RELEASE = "https://github.com/Renhuai123/ziwei-doushu/releases/tag/" + VERSION
@@ -214,6 +215,7 @@ def lookup_chart(source_chart, school_config=None):
                   current_leap_month_policy=leap, match_status="unavailable", chart_match_status="unavailable",
                   brightness_status="unassessed", brightness_compatibility_status="unassessed",
                   license_status="internal_preview_only", warnings=warnings, source_url=RELEASE,
+                  commercial_approved=False,
                   attribution="Renhuai123/ziwei-doushu · v4.0-13d · 已过滤隔离段落，保留原段号",
                   license_url="https://creativecommons.org/licenses/by/4.0/", unknown_time=unknown,
                   time_assumption=source_chart.get("time_assumption"))

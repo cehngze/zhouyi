@@ -9,7 +9,7 @@ function PalaceEvidence({id,branch}:{id:number;branch:number}){
   return <section aria-label="本宫知识关联"><h4>星曜、宫位、四化与格局的古籍关联</h4>
     <p>按本盘事实中的名称检索原文，具体断语仍需核对篇章条件。</p>
     {data.value.links.map(link=><div key={link.query}><h5>{link.query}</h5>
-      {link.sources.length ? link.sources.map(p=><p key={p.source_id}><a href={p.source} target="_blank" rel="noreferrer">{p.book_title} · {p.chapter_title}</a> · {p.source_id} · {p.original_text}</p>) : <p>未检索到对应依据，待解释。</p>}</div>)}
+      {link.sources.length ? link.sources.map(p=><p key={p.source_id}><a href={p.source} target="_blank" rel="noreferrer">{p.book_title} · {p.chapter_title}</a> · {p.source_id} · {p.original_text}</p>) : <p>未检索到对应依据</p>}</div>)}
   </section>;
 }
 

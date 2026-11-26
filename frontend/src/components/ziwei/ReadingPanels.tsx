@@ -15,7 +15,12 @@ const labels: Record<string, string> = {
   reference_school_mismatch: '出生键相同，排盘口径不同，仅供参考',
   reference_same_school: '出生键和流派口径一致，辅杂星亮度仍有差异',
   audited_1990_partial: '1990 年逐段亮度审计已完成，仅展示预览候选',
-  year_unassessed: '本年度尚无逐盘亮度审计',
+  year_unassessed: '本年度双审计资料尚未就绪，正文隔离',
+  audited_internal_preview: '年度双审计已校验，仅显示内部预览候选',
+  review_unavailable: '年度双审计资料缺失或不完整',
+  audit_sha256_mismatch: '审核文件摘要不匹配',
+  locator_mismatch: '段落定位或原文摘要不匹配',
+  brightness_route_not_candidate: '亮度审计未列为预览候选',
   internal_preview_unreviewed: '仅供内部预览，商用授权待核',
   course_quarantine: '课程引文', course_fingerprint: '命中课程原文指纹',
   course_section: '课程关联章节', rights_review: '出处或授权待核',
@@ -23,8 +28,16 @@ const labels: Record<string, string> = {
   license_audit_unavailable: '缺少本年度授权审计依据',
   brightness_A: '直接依赖亮度', brightness_B: '可能依赖亮度',
   brightness_C: '宫位或组合间接关联', brightness_unknown: '亮度依据待核',
+  year_not_approved_for_internal_preview: '本年度尚未通过内部预览验收',
+  paragraph_count_mismatch: '审核段落数量不匹配',
+  paragraph_audit_version_mismatch: '段落审核版本不匹配',
+  audit_version_mismatch: '年度审核版本不匹配',
+  audit_incomplete: '年度审核尚未完成',
+  source_version_mismatch: '数据来源版本不匹配',
+  source_or_review_metadata_missing: '数据来源或审核信息缺失',
+  copyright_evidence_incomplete: '版权核验依据不完整',
 };
-const label = (key: string) => labels[key] || key;
+const label = (key: string) => labels[key] || (key.startsWith('copyright_') ? labels[key.slice(10)] : undefined) || key;
 
 export function DimensionContent({ dataset, topic }: {
   dataset: Dataset;
@@ -33,12 +46,14 @@ export function DimensionContent({ dataset, topic }: {
   const value = dataset.dimensions[topic];
   return <article>
     <h3>{topics[topic]}</h3>
+    <p className="reading-note">本内容仅供内部功能验证，尚未完成商业授权审核，不得作为商业发布内容。</p>
     <dl className="reading-meta">
       <dt>数据版本</dt><dd>{dataset.dataset_version} · 引擎 {dataset.source_engine_commit}</dd>
       <dt>出生键</dt><dd>{dataset.chart_key}</dd>
       <dt>匹配状态</dt><dd>{label(dataset.match_status)}</dd>
       <dt>亮度口径</dt><dd>{dataset.brightness_school} · 闰月 {dataset.leap_month_policy} · {label(dataset.brightness_status)}</dd>
-      <dt>授权状态</dt><dd>{label(dataset.license_status)}</dd>
+      <dt>内容审核状态</dt><dd>{label(dataset.brightness_status)}</dd>
+      <dt>授权状态</dt><dd>{label(dataset.license_status)} · 商业使用尚未获人工审核批准</dd>
       <dt>来源</dt><dd><a href={dataset.source_url} target="_blank" rel="noreferrer">{dataset.attribution || 'ziwei-doushu'}</a> · <a href={dataset.license_url} target="_blank" rel="noreferrer">许可说明</a></dd>
     </dl>
     {dataset.warnings?.map((w, i) => <p className="reading-note" key={i}>{w}</p>)}

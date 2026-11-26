@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 
 from zhouyi.features.ziwei_ai.context import PROMPT_VERSION
+from zhouyi.features.ziwei_annual_access import NOTICE
 
 LABELS = dict(zip("overview personality love career wealth health family children move friends home spirit parents".split(),
                   "命格总览 性格特质 感情婚姻 事业职业 财富运势 健康象征 兄弟合伙 子女缘分 迁移外出 人际贵人 田宅不动产 精神福德 父母长辈".split()))
@@ -19,6 +20,7 @@ def render_report(chart, school, data, rules, sources, messages):
     versions["generated_at"] = generated_at
     birth = chart["birthInfo"]
     lines = ["# 紫微斗数解读报告", "", "传统文化 · 本地内部预览", "", "## 命盘资料", "",
+             NOTICE,
              f"排盘公历 {birth['year']}-{birth['month']:02}-{birth['day']:02} · 时辰序号 {birth['hour']} · {birth['gender']}",
              f"五行局 {chart.get('wuxingJuName')} · 命宫地支序号 {chart['mingGongBranch']} · 身宫地支序号 {chart['shenGongBranch']}"]
     lines.extend(["生成时间 " + generated_at, "", "## 十二宫结构", ""])
