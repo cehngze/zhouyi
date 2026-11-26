@@ -23,6 +23,7 @@ def register_routes(app: FastAPI):
     from zhouyi.api.routes.payment_routes import router as payment_router
     from zhouyi.api.routes.course_routes import router as course_router
     from zhouyi.api.routes.ziwei_interpretation import router as interpretation_router
+    from zhouyi.api.routes.ziwei_knowledge_v2 import router as knowledge_v2_router
     from zhouyi.features.ziwei_knowledge import KnowledgeUnavailable
 
     @app.exception_handler(KnowledgeUnavailable)
@@ -39,5 +40,6 @@ def register_routes(app: FastAPI):
     app.include_router(payment_router, prefix=API_V1_PREFIX)
     app.include_router(course_router, prefix=API_V1_PREFIX)
     app.include_router(interpretation_router, prefix=API_V1_PREFIX)
+    app.include_router(knowledge_v2_router, prefix=API_V1_PREFIX)
 
     logger.info("API 路由注册完成")

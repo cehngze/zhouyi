@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { BooksPanel, DataPanel, LoadState, ReportsPanel, RulesPanel } from '../ReadingPanels';
+import { DataPanel, LoadState, ReportsPanel, RulesPanel } from '../ReadingPanels';
+import { KnowledgeCenter } from '../KnowledgeCenter';
 import { PalacePanel } from '../PalacePanel';
 import { useReading } from '../useReading';
 import type { Palace } from './lib/types';
@@ -122,7 +123,7 @@ function SavedInsights({ id, palace }: {
     {tab === '13维解读' && <DataPanel id={id} />}
     {tab === '十二宫分析' && <PalacePanel id={id} branch={palace?.branch} />}
     {tab === '规则分析' && <RulesPanel id={id} />}
-    {tab === '古籍知识' && <BooksPanel />}
+    {tab === '古籍知识' && <KnowledgeCenter />}
     {visitedAI && <div hidden={tab !== 'AI 助手'}>
       {!status.value ? <LoadState {...status} /> : status.value.configured ?
         <Assistant id={id} question={question} setQuestion={setQuestion} onSelect={setSession} /> :

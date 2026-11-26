@@ -10,11 +10,13 @@ import { fetchProfile } from '@/api/profiles';
 import { useAppStore } from '@/store/appStore';
 import type { CastResult } from '@/types/engine';
 import { makeZiweiRecord, profileToZiweiBirth, hasZiHourAssumption, ZI_HOUR_NOTICE } from './persistence';
+import { KnowledgeCenter } from './KnowledgeCenter';
 import './source.css';
 import './source-utilities.css';
 
 export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose: () => void; customerId?: number | null }) {
   const [history, setHistory] = useState<DivinationRecord[] | null>(null);
+  const [knowledgeOpen,setKnowledgeOpen]=useState(false);
   const [openedRecord, setOpenedRecord] = useState<DivinationRecord | null>(null);
   const [historyError, setHistoryError] = useState('');
   const historyEpoch = useRef(0);
@@ -122,6 +124,8 @@ export default function ZiweiWorkspace({ onClose, customerId = null }: { onClose
     <button onClick={onClose}>关闭紫微排盘</button>
     <h2>紫微斗数 · 来源算法排盘</h2>
     <p>使用 ziwei-doushu 原生算法排盘。</p>
+    {user&&<button onClick={()=>setKnowledgeOpen(v=>!v)}>{knowledgeOpen?'收起紫微知识中心':'打开紫微知识中心'}</button>}
+    {knowledgeOpen&&<KnowledgeCenter/>}
     {user && <button onClick={() => void loadHistory()}>查看紫微历史记录</button>}
     {historyError && <p role="alert">{historyError}</p>}
     {history && <section aria-label="紫微历史记录"><button onClick={() => { historyEpoch.current += 1; setHistory(null); setOpenedRecord(null); }}>关闭历史记录</button>{history.length === 0 && <p>暂无紫微记录。</p>}{history.map(record => <button key={record.id} onClick={() => setOpenedRecord(record)}>查看记录 #{record.id}</button>)}{openedRecord && <SourceResult key={openedRecord.id} recordId={openedRecord.id} result={{ result: openedRecord.result_data || {} } as CastResult} />}</section>}
