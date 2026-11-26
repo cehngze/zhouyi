@@ -3,6 +3,7 @@ import * as kb from '@/api/knowledgeV2';
 import {useReading} from './useReading';
 import {LoadState} from './ReadingPanels';
 import './knowledge-v2.css';
+import {AutomaticKnowledge,AutomaticProfile} from './AutomaticKnowledge';
 
 const states:Record<string,string>={candidate:'自动提取候选，尚待核验',verified:'历史原句字面关系已核对',catalog_verified:'书目已核验，未导入正文',fixed_revision_verified:'固定修订已校验',edition_review:'独立底本待核',reuse_unknown:'影像复用未知',name_verified_definition_unreviewed:'名称已核对，权威定义待核',source_slice_verified:'原文定位已核验',not_imported:'未导入影像',prose:'正文',poem:'诗赋',diagram_or_preformatted:'原盘图或预格式',lead_in:'引导词/小标题候选',textual_statement_candidate:'原文词项关联候选',brightness_statement:'亮度论述候选',star_configuration_candidate:'星曜组合论述候选',historical_literal_configuration:'原典字面组合论述',palace_association_candidate:'宫位关联论述候选',transformation_palace_candidate:'四化宫位论述候选',geometry_statement_candidate:'位置论述候选',pattern_condition_candidate:'格局条件词项候选'};
 const status=(value:string)=>states[value]||value;
@@ -15,7 +16,7 @@ function Tree({chapters,parent,onSelect}:{chapters:kb.Catalogue['chapters'];pare
 export function KnowledgeCenter({initialQuery='官禄宫',initialEntity=''}:{initialQuery?:string;initialEntity?:string}){
   const root=useRef<HTMLElement>(null);
   const catalog=useReading(kb.catalogue,'fixed');
-  const [tab,setTab]=useState<'search'|'catalogue'|'entity'>(initialEntity?'entity':'search');
+  const [tab,setTab]=useState<'search'|'catalogue'|'entity'|'automatic'>(initialEntity?'entity':'search');
   const [input,setInput]=useState(initialQuery);
   const [filters,setFilters]=useState({star:'',palace:'',sihua:'',pattern:'',book:'',edition:'',volume:'',chapter:''});
   const [phrase,setPhrase]=useState(false);
@@ -44,7 +45,7 @@ export function KnowledgeCenter({initialQuery='官禄宫',initialEntity=''}:{ini
   return <section ref={root} className="knowledge-center" aria-label="紫微知识中心">
     <h3>紫微知识中心</h3>
     <p className="reading-note">命盘计算事实、原典历史论述、规则结论和待核关联分别呈现。古籍原文不作为确定性的现代断语。</p>
-    <nav aria-label="知识中心功能"><button onClick={()=>{setTab('search');setSelected('');}}>知识检索</button><button onClick={()=>{setTab('catalogue');setSelected('');}}>书籍目录</button><button onClick={()=>{setTab('entity');setSelected('');}}>术语与关系</button></nav>
+    <nav aria-label="知识中心功能"><button onClick={()=>{setTab('search');setSelected('');}}>知识检索</button><button onClick={()=>{setTab('catalogue');setSelected('');}}>书籍目录</button><button onClick={()=>{setTab('entity');setSelected('');}}>术语与关系</button><button onClick={()=>{setTab('automatic');setSelected('');}}>自动知识档案</button></nav>
     {catalog.value?<p className="kb-summary">原有{catalog.value.stats.legacy_passage}个段落标识保留 · {catalog.value.stats.passage}个原文结构块 · {catalog.value.stats.entity}个术语 · 关系需按核验状态阅读</p>:<LoadState {...catalog}/>}
     {selected ? !reader.value ? <LoadState {...reader}/> : <article aria-label="古籍原文阅读">
       <button onClick={()=>setSelected('')}>返回检索结果</button><h4>{reader.value.chapter_title}</h4>
@@ -60,7 +61,7 @@ export function KnowledgeCenter({initialQuery='官禄宫',initialEntity=''}:{ini
       <section aria-label="原文对照"><h4>原文与异文对照</h4><p>七卷明刊本目前只有书目。没有第二个已核实全文底本；文本差异不能自动判为同源异文。</p><label>对照段落ID<input aria-label="对照段落ID" value={right} onChange={e=>setRight(e.target.value)}/></label><button disabled={!right.trim()} onClick={()=>setPair(new URLSearchParams({left:reader.value!.selected_passage_id,right:right.trim()}).toString())}>对照原文</button>
         {pair && (!comparison.value?<LoadState {...comparison}/>:<><p>{comparison.value.note}</p><div className="kb-compare"><pre aria-label="左文原文" className="kb-text">{comparison.value.left.original_text}</pre><pre aria-label="右文原文" className="kb-text">{comparison.value.right.original_text}</pre></div></>)}
       </section>
-    </article> : tab==='catalogue' ? <div aria-label="古籍书籍目录">
+    </article> : tab==='automatic' ? <AutomaticKnowledge onOpen={open}/> : tab==='catalogue' ? <div aria-label="古籍书籍目录">
       {catalog.value?.books.map(book=><article className="reading-excerpt" key={book.book_id}><h4>{book.title}</h4><p>作者/题署：{book.author||book.attributed_author||'未确认，不由索引推定'}</p><p>{book.introduction}</p>
         {catalog.value!.editions.filter(e=>e.book_id===book.book_id).map(e=><section key={e.edition_id}><h5>{e.edition_title}</h5><p>{status(e.verification_status)} · {e.volume_count??'卷数未核'}卷 · {status(e.image_reuse_status)}</p><p>{e.publication_info}</p><p>{e.license}</p><a href={e.source_url} target="_blank" rel="noreferrer">文献来源与书目</a>
           {catalog.value!.volumes.filter(v=>v.edition_id===e.edition_id).map(v=><details key={v.volume_id}><summary>{v.volume_title}</summary><nav aria-label={v.volume_title+'章节目录'}><Tree chapters={catalog.value!.chapters.filter(c=>c.volume_id===v.volume_id)} parent={null} onSelect={chapter}/></nav></details>)}
@@ -75,6 +76,7 @@ export function KnowledgeCenter({initialQuery='官禄宫',initialEntity=''}:{ini
         <h5>不同来源的历史观点（{detail.value.claims.length}条）</h5>{detail.value.claims.slice(0,visibleClaims).map(c=><article className="reading-excerpt" key={c.claim_id}><p>{c.book_title} · 卷{c.volume} · {c.chapter_title} · {c.edition_id}</p><pre className="kb-text">{excerpt(c.claim_text)}</pre><p>流派未确认 · {status(c.verification_status)}</p><button onClick={()=>open(c.source_passage_id)}>查看观点原文</button></article>)}
         {visibleClaims<detail.value.claims.length&&<button onClick={()=>setVisibleClaims(n=>n+6)}>继续阅读观点</button>}
         <h5>涉及古籍</h5>{detail.value.passages.map(p=><p key={p.passage_id}><button onClick={()=>open(p.passage_id)}>{p.book_title??'紫微斗数全书'} · {p.chapter_title} · 段{p.paragraph_order}</button></p>)}
+        <details><summary>自动知识结构化档案</summary><AutomaticProfile name={term} onOpen={open} onTerm={chooseTerm}/></details>
       </>)}
     </div> : <div aria-label="知识检索结果">
       <form className="kb-search" onSubmit={e=>{e.preventDefault();setQuery(new URLSearchParams({q:input,phrase:String(phrase),include_structural:String(structural),...filters}).toString());}}>

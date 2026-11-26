@@ -3,12 +3,13 @@ import { getRules } from '@/api/interpretation';
 import { useReading } from './useReading';
 import { LoadState } from './ReadingPanels';
 import { KnowledgeCenter } from './KnowledgeCenter';
-import { palace as v2Palace } from '@/api/knowledgeV2';
+import { palace as v2Palace } from '@/api/knowledgeV21';
 
 function PalaceEvidence({id,branch}:{id:number;branch:number}){
   const data=useReading(v2Palace,id+':'+branch);
   if(!data.value)return <LoadState {...data}/>;
   return <section aria-label="本宫知识关联"><h4>星曜、宫位、四化与格局的古籍关联</h4>
+    <details><summary>计算事实与规则结果（分开保存）</summary><p>chart_fact / computed：原生命盘计算；rule_result / computed：既有规则执行。仅本人命盘可见，不写入公共古籍关系。</p>{data.value.knowledge_relations.map((r,i)=><p key={i}>{r.relation_type} · {r.status} · {r.rule?.rule_name||[r.subject,r.predicate,r.object].join(' → ')}</p>)}</details>
     <h4>原典历史论述与待核关联</h4><p>{data.value.note}</p><p>以下均为待核词项关联，不替代规则成立条件。</p>
     {data.value.historical_sources.map(link=><div key={link.query}><h5>{link.query}</h5>
       {link.items.length ? link.items.map(p=><p key={p.passage_id}><a href={p.source} target="_blank" rel="noreferrer">{p.book_title} · {p.chapter_title}</a> · {p.passage_id} · {p.display_text}</p>) : <p>未检索到对应依据</p>}</div>)}

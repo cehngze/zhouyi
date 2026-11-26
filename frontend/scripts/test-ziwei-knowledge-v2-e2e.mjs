@@ -132,7 +132,7 @@ try{
   await workspace.getByRole('button',{name:'选择宫位 '+chosen.name,exact:true}).click();
   const panel=workspace.getByRole('article',{name:'本地宫位分析'});
   await panel.getByRole('heading',{name:'本宫星曜与四化',exact:true}).waitFor();
-  const linked=page.waitForResponse(r=>r.url().includes('/knowledge-v2/records/')&&r.url().includes('/palaces/'));
+  const linked=page.waitForResponse(r=>r.url().includes('/knowledge-v21/records/')&&r.url().includes('/palaces/'));
   await panel.getByRole('button',{name:'检索本宫古籍',exact:true}).click();const actual=await (await linked).json();
   assert.deepEqual(actual.computed_facts.stars,chosen.stars);assert.equal(actual.fact_origin,'native_engine_snapshot');
   await panel.getByText(/规则引擎结论：/).waitFor();await panel.getByRole('heading',{name:'原典历史论述与待核关联',exact:true}).waitFor();
