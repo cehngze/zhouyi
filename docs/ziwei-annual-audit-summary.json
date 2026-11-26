@@ -1,0 +1,7190 @@
+{
+  "generated_at": "2026-11-25T15:56:53.536337+00:00",
+  "structure_years": 77,
+  "structure_pass": 77,
+  "records": 674976,
+  "readings": 8774688,
+  "compatibility_sample_years": 12,
+  "compatibility_main_stars_checked": 7200,
+  "compatibility_full_samples": 7200,
+  "main_star_mismatches": 0,
+  "copyright_years": [
+    1950
+  ],
+  "structure": [
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1950,
+      "archive_sha256": "c33c25e04b0352afcaf49d6c25772aab1e9965b31c5fcfb3e10f35434d2ec7be",
+      "raw_sha256": "ea97785424d6e44c251965821c8ec0e19c24f5450f65d84a58b92b789838c0de",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 742230487,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35643858
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28732014
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23117866
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21900151
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21059596
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25594685
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15351896
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15858610
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16851920
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15440227
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15432698
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16262376
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16487239
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1951,
+      "archive_sha256": "cdc8fac7c313d5c773ea3942b08af6600751bdc7530c027ca8ce8fe9d19c4cb4",
+      "raw_sha256": "ba1400defe759ed26115bf2a6e62fd3b44ad4992c69808d87286808db51d82d7",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 718850574,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34647777
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27980253
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22473152
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21198210
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20487911
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24633060
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14853224
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15538054
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16222732
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14909087
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14811740
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15714191
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15868544
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1952,
+      "archive_sha256": "6fb74896c3304fcec564360d407409dc431e0b26212113208649b781334e6334",
+      "raw_sha256": "f6a94802a445e383d41e5a2a48488ed814c4370b9b1c7645b54a3759e33e0e87",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 735731693,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34631817
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28226072
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23005362
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21408670
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20573899
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25705253
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15305049
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16193999
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16930856
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15585694
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15321180
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16130919
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16330455
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1953,
+      "archive_sha256": "9d4a53eb009a4373f01ef50c72d074a247a4bc4ebe7048489271dde6702572e8",
+      "raw_sha256": "7b43ffdfd0c0ebcfecb72bba6c887b9a8779e51b7dae11529156a4113d5d679e",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 730108119,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34046857
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27727089
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23015178
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21205784
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20506204
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25549734
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15369099
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15929923
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16903417
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15459828
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15321444
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16110331
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16304675
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1954,
+      "archive_sha256": "0a2a3115f2b8d6bc548b8c5a51b8c1e465e8c980cb84eb9e885e326738c3a386",
+      "raw_sha256": "f48474403a20ce5331ee265a6e08d8b49bb25a1d83b64ff15badcaa2a7d96824",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 742206145,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35179350
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28384940
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23350114
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21609097
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20969340
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25768285
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15458660
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16129920
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17015205
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15541121
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15419639
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16341895
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16522016
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1955,
+      "archive_sha256": "91034239e63bc953b2f7453b17521f49af01a79a1c1e3470f996e69a370a74dc",
+      "raw_sha256": "dd3f70811f978186a3b53424a668fc94798551484025ff0f4120cea335652ee1",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 749614204,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35517198
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28811614
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23345785
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21871421
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21139925
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25965251
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15465343
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16129154
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17450486
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15742741
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15585888
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16493602
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16597534
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1956,
+      "archive_sha256": "fa610bb64b3999398ea77605f2503575b8afbfeec495696ce31ebf29a7459928",
+      "raw_sha256": "1befe98a397f1d2c9fbbbd6144205fda44d4bb75fb66e444009ac858014fc678",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 733984812,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34418172
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27966443
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23113296
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21381220
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20637145
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25736291
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15300132
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15940067
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17012344
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15336178
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15342253
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16308124
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16269004
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1957,
+      "archive_sha256": "04ab2568bca937265b6e6c1120801e7b30c5cb44e7ca4f7542e97b2166c52272",
+      "raw_sha256": "629a0871fe4e5d7d41e268e269324aaca5d8f7e5c6eb2d4aa55792fa1b33a9ec",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 756385363,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34652133
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28388302
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23584287
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22036594
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21380205
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26455595
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15982530
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16769472
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17619612
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16243654
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16242470
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16850965
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 17200424
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1958,
+      "archive_sha256": "bd19f1eba5fbf64ed32f9c80c5a93f57105b2072f92f416b46cc82b49b836336",
+      "raw_sha256": "f9f8b843b7fe4e16fa2e9db8c110d7df5c411c38ba528d90e4232d27f7359803",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729189816,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33983617
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27724046
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22936642
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21162603
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20371581
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25718341
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15318034
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15952185
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16836616
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15492046
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15304386
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16012540
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16392305
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1959,
+      "archive_sha256": "1f204eb3f4c3a8fbb72e113bde93b78e82876554d7afc8bd734895e0657a0a79",
+      "raw_sha256": "72060c9dcb232b182387bea278940fcd9413df6747e4d4655a5ed32be9115fbf",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 719961387,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34317828
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27852899
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22797171
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20932368
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20290928
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24745692
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15008915
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15531083
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16308693
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14925091
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15108680
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15929144
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15993970
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1960,
+      "archive_sha256": "a3d98a20e63dd170a3b0c5d2ef3b3c59af2fbcf80e14c78d7f254c718801e332",
+      "raw_sha256": "f9c3ab99afd84968933cca7c606fc682fa70fb03dab1d19ecc7d1cd6f6d5321f",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 737661087,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34769827
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28018812
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22991194
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21830457
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20867505
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25665834
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15177153
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15844922
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17031433
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15421302
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15614774
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16386682
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16429289
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1961,
+      "archive_sha256": "6d4d125f2ed6d13d377fcb848d6caee6a0d28f4129ab87ab717fe3912d3687b0",
+      "raw_sha256": "aacebed05baf199864750e795f032db1456c6eb6f2a27e77c443a7619045a93d",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 713618518,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33851867
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27317039
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22449176
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20950783
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20190891
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24772197
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14908503
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15508812
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16142478
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14988340
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14776945
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15652710
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15936487
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1962,
+      "archive_sha256": "9dc8c95561a0f50b39e9387d76c9e1d5786660124a09f3122b1eb1dc10f9edc6",
+      "raw_sha256": "70eab0645e65912c10ca3fb1448f98b41344cce13c8ede36a214ce239bd01556",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 731591560,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34072900
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27641478
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23090946
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21131106
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20451081
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25746037
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15434751
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16204539
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16837455
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15502851
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15302573
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16047523
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16377469
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1963,
+      "archive_sha256": "f1f8cc6738659bbb743fc8e78acad5ddc67708ad2b8b8999d4f71e17d50b8e63",
+      "raw_sha256": "360b08ff22899db9a8ba0f78e4457a3a9b610e07e178e162d19584cd9553adbc",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 731937248,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34604741
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28314528
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22819859
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21303537
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20560492
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25458918
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15116435
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15863893
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16991365
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15486260
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15241873
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16147264
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16213777
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1964,
+      "archive_sha256": "7b2c9e91c88bcb4801a9246951fa02f5221b9f1d845a60e140c193396e93f4b2",
+      "raw_sha256": "4902b489b557fa6f0573c9314e9a5c5df9de111148dd43cc6753be4760e91e1a",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 749763481,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 36258458
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 29309852
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23392924
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 22006014
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 21380278
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25777084
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15465374
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16037211
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17126548
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15433142
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15379756
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16440813
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16410012
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1965,
+      "archive_sha256": "5e4c56bedf5bd03ecec0c75ff694fef4ae4b5774ac10f167a417a737abdee4b4",
+      "raw_sha256": "80c6dd7e53e8ddf5f413dc06629717a7df3d6c0c5a58f1217006a03bbd608d77",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 748804016,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35283407
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28379552
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23486352
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21934322
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21199184
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25974854
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15593330
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16243608
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17180063
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15771558
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15648895
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16415656
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16710762
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1966,
+      "archive_sha256": "ac55f43abe6838b66e5cdc2061a7fcb0295b60116ccd0645a67a48fe90a8abb2",
+      "raw_sha256": "733fb17e3873ec2dcc6a622c2714bf6e9e2ef77621092779160393896384c310",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 731670579,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34313396
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27861060
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22821264
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21223959
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20481541
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25777624
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15242333
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15899741
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17040348
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15463229
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15343916
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16171515
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16300365
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1967,
+      "archive_sha256": "b5ac3c74465d0b6e0881576461adaec71ba153861f5e7f6861a87e780aa63cb1",
+      "raw_sha256": "91958d376055882947c61d2b611ac1c1dfe18697c101024baaae9d1a232ff7d9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 755152751,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34661987
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28365511
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23762996
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22066591
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21377321
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26392061
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 16015195
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16649891
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17659174
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16117657
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16156025
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16824011
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16905762
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1968,
+      "archive_sha256": "cd1ddcbd5290da492d67578065b5c7404be1add2051c792275fdedf68ad791de",
+      "raw_sha256": "6fa0f0c60cbed30685d7aedbbc58bb326a9738a480aef4640d2c414242e17531",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 729935132,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34393896
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28134622
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22716890
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21111160
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20384526
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25684727
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15014581
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15914754
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16883692
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15358486
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15318481
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16200756
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16336182
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1969,
+      "archive_sha256": "a72909fe69316077bacd3b6984abf1afb63f0f8371b625b5e6a3aa15698dd096",
+      "raw_sha256": "7c7227d59e992582429c50a115d6ba135bd3d6923428f4a755e7287987c96bd9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 717794573,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33861077
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27395893
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22760725
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20890279
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20266467
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24731770
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15100060
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15594609
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16293445
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15015180
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15149600
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15862631
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16059442
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1970,
+      "archive_sha256": "0d0f96727e3fb8cd9ab2c1d6b7456e139b1b2b7136777c138e0356fa9fe4b735",
+      "raw_sha256": "5b9ff3f42eef02376e1d04a2d144e8eab485005eecf7d1bfea51802ff9b5fcc1",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 743437114,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35699628
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28800662
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23140548
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21955221
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21100164
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25612976
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15341025
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15899669
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16905685
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15491206
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15455958
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16258803
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16507827
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1971,
+      "archive_sha256": "1e217dcfb58247c18d07eb5b0e8712ad00ca7cd30703dc1b42a61efbc00e4691",
+      "raw_sha256": "2886f7e66897694a4ce7f2df74f2e25a2b8dd7c3353392fb9ce65f31935865b8",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 718007237,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34630796
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27946547
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22266864
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21314954
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20476354
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24821146
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14703563
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15438864
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16180495
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14950930
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14799546
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15687272
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15832710
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1972,
+      "archive_sha256": "4433438e0143c782e896cbbd3b9ca931d668eebb4e7d55263449b432e6f7871d",
+      "raw_sha256": "3dc4d50681b8f3e7fd3ae8ff119cbbde3b7e19d693753972b3074664301fe3ca",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 735087351,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34676711
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28239968
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23157365
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21274247
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20574279
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25657213
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15403524
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16149913
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16916266
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15423896
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15238566
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16137404
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16267689
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1973,
+      "archive_sha256": "e41c66b00cc4427edf34747cabeb026831107dfd56b5890cc8515d49f25c2303",
+      "raw_sha256": "5dafa7f2802de595692fb26fd9b150dfb488ef2b176e2e99499347ce612e85c2",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729860444,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34055024
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27742609
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22982960
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21190696
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20479815
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25515007
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15314821
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15999369
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16869378
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15467599
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15333458
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16062829
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16348929
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1974,
+      "archive_sha256": "7bcd60e2e0e3053c7f88da1e8f60a33297e70acf04ddd97cb21f8b9b5ce9410b",
+      "raw_sha256": "ed5b15a7a5922e01ffa4025db6c0d418ddd852978864e6f4ba248ff41055a459",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 739623501,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35215130
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28359947
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23071937
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21601482
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20924410
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25753798
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15293008
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15936678
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16995972
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15558631
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15315116
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16276775
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16426399
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1975,
+      "archive_sha256": "b6d2d14819777106ced175b318f95eebfe689dc3d28ef043a93a711a919fdc65",
+      "raw_sha256": "74fe616361d8eedd046bc2a8967923fe55133b8c3a51e2cdc934cd0b6c913576",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 744589784,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35031912
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28238304
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23432375
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21804198
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21061074
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25858045
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15500257
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16077484
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17215185
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15595052
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15530175
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16432879
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16525996
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1976,
+      "archive_sha256": "0dbc184083fe7f4f217a9f4e2690c24fbf2e3c429a495c8b05157869fa31644c",
+      "raw_sha256": "11194d22b830b62293131e8d053ee6bd9a3e7cf7742b49da9fd5cff37bb98631",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 733269687,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34418760
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27971527
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22860217
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21316284
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20598255
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25731312
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15122782
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16004225
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16967870
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15388836
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15333289
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16348225
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16451631
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1977,
+      "archive_sha256": "63437c18401e72a3bb9efe69f2ea9d2e7987a4044dd6f21a9172895a3fa1ccb6",
+      "raw_sha256": "92c2a1271442c4c838b4a86988016995211b71a5e1d94af8ef85f44ad5fcf9bc",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 754838734,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34559150
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28284462
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23758489
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22017181
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21315599
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26377435
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 16090253
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16662204
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17622874
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16179994
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16193384
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16774032
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16978848
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1978,
+      "archive_sha256": "b81c5816f97e3baabfe4c2f0e2dd53683c38ca4544cae0dda0e62adc1a8de1f6",
+      "raw_sha256": "9fe0b52fc7d914d0a886ffe72a896ef910c5b95b9e134d629c0a20c9b8187eb7",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 728276984,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33963883
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27697617
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22881604
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21125339
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20300624
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25669698
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15280512
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15946642
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16821051
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15481195
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15315436
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15997227
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16375042
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1979,
+      "archive_sha256": "6e82887edd42482893345173b39b16e60acc7c71956ce1f7537ae8b6c9088af9",
+      "raw_sha256": "b8de11dce2f7836d7f3a9ad9e53c4c003b6d5e16822b90e256efa353ee2f7860",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 716863969,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33845844
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27408761
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22569496
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20998425
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20297207
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24802910
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14834122
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15487904
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16314330
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14906501
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15240000
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15971677
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15970480
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1980,
+      "archive_sha256": "cf66f42292d0680d9295ffb8ddf8aa9d0491ca4c5b770c7df675dee71ca7cc02",
+      "raw_sha256": "c02d081d24bc129588be543b8e98ff579a1dde2b5f1382203321998b6f2d5b88",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 734711991,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34691983
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27883393
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23089016
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21634164
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20838685
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25633557
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15233725
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15776107
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16927436
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15300728
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15347040
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16271207
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16345848
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1981,
+      "archive_sha256": "a0f56562ef19d18370e21d520f4488991b1cfc471270539b1265d2c3d806b99c",
+      "raw_sha256": "65d18010cde903bb03884408217c767b31ec12e3ddd40cda670197dc390dea22",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 710909217,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33782072
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27187977
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22346122
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20819578
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20074821
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24935232
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14799041
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15488804
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16009315
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14890927
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14723624
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15541178
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15855682
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1982,
+      "archive_sha256": "f85db85c94e7ceccec511def05f62c09a3884b517853e7ae23f0cbf9150c6baa",
+      "raw_sha256": "a48068df4f66385a6d26484cbb0b7808938156eea90b12874dbb2e2590b89007",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 732555102,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34148367
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27708559
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22984356
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21235576
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20526496
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25772519
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15350991
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16191761
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16951574
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15653472
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15257616
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16028195
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16379007
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1983,
+      "archive_sha256": "6035df7a9cd26e9e5740b5a1195cc27e58674476f87889829bff7c7c38aadb1f",
+      "raw_sha256": "30fa2c16f6b8cd79d398518502228b81eb60b9c741d60a98d34016dd14550609",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729529769,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34105795
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27781098
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23007677
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21249205
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20522870
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25501494
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15292300
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15893422
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16900268
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15357035
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15251884
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16153087
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16224881
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1984,
+      "archive_sha256": "e320deeff027db6f1e80c73efbd69cb3691ab4438c002678d9ab91d3a8ef0fbb",
+      "raw_sha256": "3259d4b06d4e40d1878033ba5aa7967578d1efcbb871c194b7f61a5cc4cc9b1e",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 745173725,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 35921229
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28916046
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23163428
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21872395
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 21270779
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25821740
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15373217
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15992889
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17034145
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15386231
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15344727
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16323881
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16344757
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1985,
+      "archive_sha256": "db262ed012b2812a93d1a904893d7ce75ddf4ea7db7a42232ee1ec757ce2996b",
+      "raw_sha256": "efa4c33f35f17a5021ff321affa8346d7347c28fcc3a2332a9e61ad48f025bef",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 748420051,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35761850
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28791750
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23426783
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21892214
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21167255
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25840291
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15552697
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16081004
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17124681
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15621971
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15492345
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16351509
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16582884
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1986,
+      "archive_sha256": "8bdced9d06d1e75a4e0e6df114698e3568e52ccb90c0d6a4a1d12d0eebb93bac",
+      "raw_sha256": "f3a5a2b98fe28538f5eac8c382b057d2cbc11256cd1bcd5c51561c95def5e281",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 732990658,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34406141
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27903506
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23015612
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21292683
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20511296
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25771419
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15341502
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15957006
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16878945
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15419830
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15381522
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16175158
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16329352
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1987,
+      "archive_sha256": "d6747dfc54c93301c0acd539449b9416a76018462ca4d79075164e439bd80d62",
+      "raw_sha256": "bb8957cb6ff9207c71adc9a0a2b7b18cbd3e55f7446beadc72542b7df35946f9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 756291654,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34716464
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28425312
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23646833
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22180401
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21458886
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26359816
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15900781
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16674527
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17678242
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16105016
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16346836
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16942006
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16941784
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1988,
+      "archive_sha256": "a96bc73066a6132439a70315d106445b1f56d482f254fcd38c1b74d9ffdd3012",
+      "raw_sha256": "55c9c5e2dd48ee78294e59a22f5603f554584ba7d96ca74249e78515c26d56a9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 729724528,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34014654
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27757467
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22991479
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21256261
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20456115
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25688540
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15248760
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15928657
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16963360
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15408966
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15253352
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16136484
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16299641
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1989,
+      "archive_sha256": "70bd426d4d98ef63bd4234c4951864c044be1c0ddce02be51da87b9a2c602ea6",
+      "raw_sha256": "ac90339fdd36baac728704e345e97d2a5c54169386c1da9b8584b7f1d66c9b59",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 719676224,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34202121
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27753399
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22744594
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20829483
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20211184
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24772484
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15086429
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15609456
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16278903
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15041531
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15174904
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15850738
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16083917
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1990,
+      "archive_sha256": "d89f446543a2f542c03b8df2e81cfc48cf422b7968bf833d6ceeebfd3f94f4da",
+      "raw_sha256": "1c8d25a6894e49be21d48c91290c64023fe663837880692a088a9283d4759bfd",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 742012341,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35850490
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28849168
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22898322
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22061467
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21070602
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25641465
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15153678
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15754029
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16834721
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15456221
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15440873
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16190928
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16427488
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1991,
+      "archive_sha256": "f9be380cd5e82d053bd031d3cca5bd708b9702a6dd5da967a5b10e0433f68384",
+      "raw_sha256": "4d427e6242d0dc9065dca98d8aa4885db9be451149ce8b536b78379caf7e683c",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 716860862,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34650472
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27914509
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22379847
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21147376
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20397447
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24726492
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14800944
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15430681
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16146970
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14856454
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14718059
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15630994
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15787293
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1992,
+      "archive_sha256": "407779caf94e053dfcb4f02edb21f0f22c07264334b59bb0173fde82fb59d660",
+      "raw_sha256": "acec8ddc6c56685f13f6a6842adc681eef4f0126131034e5cc303366759daf06",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 735188833,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34625833
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28184885
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23174160
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21244491
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20576010
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25707336
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15359756
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16194975
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16935624
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15452606
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15256903
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16134632
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16304435
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1993,
+      "archive_sha256": "b6c7a2403cc75a89914f16f2e85b114f5db43fc9e854fabe67d34fcd33da671b",
+      "raw_sha256": "74e5b7c242e9a71b9326619aa8c4c79d6d4f1215fbf8f1ad796f5896106cf7d1",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 732503137,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34567413
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28244953
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22811583
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21202438
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20519031
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25604337
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15229819
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15924952
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17033011
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15488790
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15305665
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16085609
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16302431
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1994,
+      "archive_sha256": "e25e9cfd89403feefdd89f5a9f161981230bc8cf985572d12c6d9910d22ad75c",
+      "raw_sha256": "d941fa8aff95d2468d8092c3d665d5f766098cea8291d6d66bdad49fb605d6e0",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 742362384,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35250197
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28433206
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23343333
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21563484
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20950436
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25800069
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15512580
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16088630
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16988027
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15541452
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15419511
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16322288
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16528620
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1995,
+      "archive_sha256": "8fd36e437b64151435311073671377ee121555295513950b55790de24e6b28a7",
+      "raw_sha256": "30f2dde611d4f82da825db650d77e6bbb602ca6b02ccf1c109bfb149f60ac795",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 748036278,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35208481
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28451073
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23349909
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21925683
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21187311
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25907012
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15409928
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16143735
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17325364
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15683326
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15590137
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16611214
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16767744
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1996,
+      "archive_sha256": "3be71ed62ae1c033b122b64b014a09bc9b324bcc9efe19212212f1a68599d47a",
+      "raw_sha256": "5bffafa7277a256faa46b5524ff2b7f1d667b205003e873a81b2c117c048fed8",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 733876344,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34377797
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27895054
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23104289
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21391464
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20621714
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25724783
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15317989
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15958653
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16997771
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15377274
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15356037
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16302480
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16285046
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1997,
+      "archive_sha256": "e39e16f5004129eedb851a2f8062f92021a0d2c9131888b854caa0c7d9d85011",
+      "raw_sha256": "dce9d43e3ca6a0042186724ae1412ccbbe6b22f86fdc6d7023e830a50d7f6224",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 755760659,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34594719
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28286634
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23786230
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22038276
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21364230
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26371454
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 16121127
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16710556
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17622554
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16222028
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16235643
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16781102
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 17024787
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1998,
+      "archive_sha256": "76d3b395f4c6b3add8098725e5c8f7292b7957b33085705af44d1eb7a0706387",
+      "raw_sha256": "2037d3a26a61ff33f6155114dda7a09a7f70df27f048ed773797642f021c9460",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729735994,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34468138
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28151365
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22694236
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21244616
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20330360
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25675143
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15088653
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15885406
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16778486
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15468805
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15282531
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15965921
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16332943
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 1999,
+      "archive_sha256": "ccce05baaeda2bf861074b761e7337f2bd9c1d1bc84f22cc4f32294c5ef60993",
+      "raw_sha256": "7dc9720e9a3341df245651ffe85fe0b661259e5635a921f1c5d87c8c4ddc3e64",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 717786285,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33901177
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27476972
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22754219
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20878778
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20257533
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24724204
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15031733
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15571322
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16322388
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14962551
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15153002
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15923753
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16014875
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2000,
+      "archive_sha256": "abecd1a0e2b4c8470707b0824d1782ea32dde21650c9c9f9f589e0b9be6a9a40",
+      "raw_sha256": "99654a433531154b2955f58e4e1f1b04254b7618871721f0f1a7ed01c21bbd0d",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 737870667,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34769854
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27975653
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23192222
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21764114
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20918000
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25613574
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15301324
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15884906
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17032274
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15436536
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15438243
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16348259
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16443919
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2001,
+      "archive_sha256": "5a0d767cd9790690e4ec6bd95fb946eeb5bd43ace523efd909f8a8eb930330a0",
+      "raw_sha256": "a5c13d475da49452be600bb88135b5f90da6cf3470400b5e77b2532474dbd144",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 711778784,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33797854
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27250737
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22210123
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20899147
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20128181
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24757967
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14737729
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15465165
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16157315
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15109392
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14748834
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15609236
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15909900
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2002,
+      "archive_sha256": "265fc50f771cc904e4934af6a944d28ece3060cf320440d37065079258142ede",
+      "raw_sha256": "f3259c15ace66c780b31895eb273da77b20e3dd299a108b91b33a2fdbbdb9bc3",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 733575307,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34492937
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28074748
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23069917
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21129464
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20444714
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25691051
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15467187
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16183060
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16841605
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15503830
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15299336
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16007224
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16351626
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2003,
+      "archive_sha256": "b446d332b0363e23c48b745f35efdf751beb37c29cc5ed2cef145a9d36c343cc",
+      "raw_sha256": "d437eb0a9261ac0614d795f3319cb707f248263d35104c0a8ccd7c1638e34f77",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729911041,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34162469
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27836033
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23012673
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21270744
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20565199
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25526014
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15196913
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15922713
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16931581
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15358336
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15234626
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16151958
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16207197
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2004,
+      "archive_sha256": "f50fdf46cff9460e4e9b2e04124ab95a34c1b28fc2344034efd634303176c3d6",
+      "raw_sha256": "626041a649e41c1ffbbd8e279d823921a1d54bfb3a4929a6d4c3ad1065f3e2b7",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 747896182,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 35874350
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28889791
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23216092
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21990003
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 21522892
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 26026422
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15363290
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16006518
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17173408
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15436404
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15406573
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16426408
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16419621
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2005,
+      "archive_sha256": "ae7ff103fb20e4d5f5c45cd182dfdc99fa70d18b15fa831d01f5efd4567469ba",
+      "raw_sha256": "7708bf40edd2992aaf2dd577a54226ab9442fa983d9940a485f144288be09e4e",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 748901266,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35306667
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28381021
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23503678
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22008616
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21267946
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25966187
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15628373
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16211234
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17178063
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15726261
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15599693
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16419864
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16677821
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2006,
+      "archive_sha256": "616298b3b6d69b5720bd3177c27f6be3d1b2bca1e017d12688ead2bc3ad2ec8b",
+      "raw_sha256": "e756801b9253f7438a876dec74919540f8f2fe144e3bffc29c936f97aa67eda7",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 732250791,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34321659
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27832775
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22854541
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21250709
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20530109
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25764656
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15184903
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15959390
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16906041
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15419698
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15419863
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16312326
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16378377
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2007,
+      "archive_sha256": "a33f3842c6e7e7e3cfd0ebc994ab48f34c9caa7fd46f39c9420328aa1981a419",
+      "raw_sha256": "03bc56f826243d820e53d89209ef1cd2393570c641f8b91355aeab296131e615",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 754827708,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34682480
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28377829
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23760736
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22046719
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21334334
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26365231
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 16026364
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16622946
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17610113
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16096740
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16151077
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16812616
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16927432
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2008,
+      "archive_sha256": "c116f721477ff9f8a38c285c0c92c961e6f9cf69ee78fc10a4d3c90317cb0a28",
+      "raw_sha256": "f41642c5d017863560a3986e0606a0dc116d0820e0aec448f93069b46bd3a1c1",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 729038295,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34035078
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27747425
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22972326
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21222128
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20442727
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25661911
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15190077
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15938502
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 16923665
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15380080
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15239234
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16097035
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16277892
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2009,
+      "archive_sha256": "6ad810315ba057bcc0c004b1c24eccc6ece7c239a1908a1efdbb0a8b9b1652be",
+      "raw_sha256": "3c91628b60b5e4d3d19b382ceef302dd1e839385990e80e523e92678a3ce0b83",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 716187895,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33740002
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27305482
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22529392
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20944481
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20215372
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24697624
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14953043
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15565102
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16227806
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15090960
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15224511
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15821194
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16083418
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2010,
+      "archive_sha256": "cc09a9c35285192df6522c99a5790e3b029e60f7fd50544e1bffd1d48be0248d",
+      "raw_sha256": "67e8164dc43372741c0a38d09358eef468f3c9894bd50d439fbeea9972ddfa4e",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 742809803,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35695205
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28750633
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23141191
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21921281
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21076623
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25608337
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15359372
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15874399
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16857502
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15457371
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15433435
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16266523
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16497139
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2011,
+      "archive_sha256": "7db889dd90a04e462dfaea8befeeeb42975bbad80955ef0abb06e9372b5b20c8",
+      "raw_sha256": "dc117a5a6f50d3cbb3bc5fbe17a6ad3b65f2051510ff7d1ea2cb3617a247496a",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 718608274,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34646314
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27975409
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22472932
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21194956
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20486406
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24616156
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14821426
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15540622
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16216050
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14896952
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14808486
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15709298
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15865067
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2012,
+      "archive_sha256": "98b06c60e70e94b6ff8eb72f93862013d5d6cc6bf01b5d0875516c3890e96b6b",
+      "raw_sha256": "2ad78441762f7e8725cb3796852198076f71d152568ceffc8b5c50de24f5f2b8",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 735653594,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34634964
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28238066
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23001576
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21303570
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20556067
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25692610
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15310660
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16174642
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17075251
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15624534
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15240048
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16148617
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16323265
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2013,
+      "archive_sha256": "ef99755bf32f190f3fbcae64204f916dd15433fcbb4981b8877d59111ca96a5e",
+      "raw_sha256": "27ca22b0ff3698d2d0b14dee4ba072e820976b39ef2a369d485cb4750c3549b5",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 730326020,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34053473
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27742580
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23025898
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21232244
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20526523
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25546150
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15373075
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15926901
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16899211
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15462500
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15321067
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16108597
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16307541
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2014,
+      "archive_sha256": "eb1d6ff904d64df151b9f026c3ca2c36fd24ada2c061de11d3bab51ff80ac0a0",
+      "raw_sha256": "31001a3e1ec515baa867e3f3b9a0cb609f7bc62f50e70fbf0b7129d4a6b1bb77",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 743074058,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35406445
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28647865
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23176869
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21618706
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21027202
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25813789
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15394049
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16051528
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17058454
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15483401
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15389829
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16354764
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16577362
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2015,
+      "archive_sha256": "8e36c556dc9b298bba596373fa4b39f984d1dddeb377c2f10ced85237c0d7743",
+      "raw_sha256": "c29b3da4424dd029b400f13e0d10e2da268f5d784c4238e3cae95aa2062200a4",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 749918185,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 35550341
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28740517
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23539959
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21909504
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21161402
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25894438
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15581817
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16180556
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17279825
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15711650
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15587529
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16479811
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16610896
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2016,
+      "archive_sha256": "91e0c3efbb0368f594e95b07068d91c843e68bb6665dae7863e9f949e8a3421d",
+      "raw_sha256": "7080278017cf5b58535c0cf6d3beee8ddf9428fade2b62085ab827765aa6c0d1",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 733650570,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34376257
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 27953437
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23095287
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21365273
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20610227
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25736000
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15279138
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15964321
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17003188
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15337892
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15336242
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16298881
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16276449
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2017,
+      "archive_sha256": "76755c0fbc3b41597073b42ae0bd513319074860352de795d64caba5ae48f498",
+      "raw_sha256": "e32a44dce6e880be1f036e1259fd1c6acb762d99eb432bfe489fff200d19bc29",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 756343398,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34584909
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28312090
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23624755
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 22119561
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 21391162
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 26462051
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 16017093
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16736008
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17625574
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 16224141
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 16406862
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16847027
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 17032037
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2018,
+      "archive_sha256": "1cb3a34b642a1ebe70e831b88e08804ed47ac16dbb73c4e8d47481cfa9edcc6d",
+      "raw_sha256": "748d83157c04092462efb6b889f4e556c55f834af7d80f3fb7711ea64f0edd9d",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 729454004,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34000434
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27702753
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22978678
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21182481
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20399451
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25706465
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15311967
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15956516
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16828777
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15493593
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15318011
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16009577
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16394191
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2019,
+      "archive_sha256": "bb93249d42b88173485faac52d822cbaafab893331dc0518166cd30185f6360b",
+      "raw_sha256": "6020f048d21da953e581796da8def2c67ccbc7e3b21525472fc5fba316c4ec20",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 719046478,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34228894
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27844656
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22736003
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20857003
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20223372
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24729208
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14981927
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15557358
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16306204
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14926079
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15096323
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15932262
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15989602
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2020,
+      "archive_sha256": "725b0c5b3407022ee95e53fd708c62c3ef358f98bb6d25e65cb8a63f482b99c0",
+      "raw_sha256": "ef4603079630372ee3ea1854a30e8108949e17f15ee36af2d19a55476632939d",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 737889368,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 34842766
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 28033434
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 22949136
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21803150
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 20916721
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25660604
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15178339
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 15829228
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17106084
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15604486
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15437214
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16305518
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16447849
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2021,
+      "archive_sha256": "41ca04b814f6139c5b4fc3a6edc80e739a746ccbb829b267bc7a08802c60fd89",
+      "raw_sha256": "8dcc9d6ecf5338eb3cdcd29d9ebf584907f5646aa4ebecec666e041818d6e5e9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 713510127,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33844994
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27300039
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22454241
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20952100
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20179471
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 24766394
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 14908658
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15518474
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16123615
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 14987246
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 14786969
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 15635150
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 15939870
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2022,
+      "archive_sha256": "d394ca2bc06d34ad49c8a40b0c5789c65f27946c8a13a22c21627cfacd6e5f0c",
+      "raw_sha256": "0656c446c9d23ea5fb50250e25842abc7acbaf54c71ffa3472d5d9aea4cb4d16",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 730942062,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33926103
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27647438
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 23037209
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21073427
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20393202
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25758643
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15415088
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16228498
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16865179
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15511216
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15303109
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16058127
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16382705
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2023,
+      "archive_sha256": "2e6c8cafca0667711ead3626524eb7553d1c0ec408ffedb12fb6109bf87cd125",
+      "raw_sha256": "bddea1449648f40d853a0b6e514360996f7ba1f50cb52e1d1efe298d0226e5b9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 730652958,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34360781
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28317309
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22743850
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21158020
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20550720
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25615238
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15164451
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15816258
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16963107
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15339239
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15260264
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16147763
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16211264
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2024,
+      "archive_sha256": "2f9a9900e8e59b4f74d64f8f3f0de07043efb533bc25612c2e5d22baa70955dc",
+      "raw_sha256": "6ffd218e54793a25a314dd33bcff87cd04d7ffb0833b92c560781ac94542e9e9",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8784,
+      "counts": {
+        "bytes": 747058082,
+        "lines": 8784
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8784,
+          "characters": 35986300
+        },
+        "personality": {
+          "texts": 8784,
+          "characters": 29316521
+        },
+        "love": {
+          "texts": 8784,
+          "characters": 23161341
+        },
+        "career": {
+          "texts": 8784,
+          "characters": 21763634
+        },
+        "wealth": {
+          "texts": 8784,
+          "characters": 21136377
+        },
+        "health": {
+          "texts": 8784,
+          "characters": 25776293
+        },
+        "family": {
+          "texts": 8784,
+          "characters": 15456905
+        },
+        "children": {
+          "texts": 8784,
+          "characters": 16039541
+        },
+        "move": {
+          "texts": 8784,
+          "characters": 17127547
+        },
+        "friends": {
+          "texts": 8784,
+          "characters": 15442440
+        },
+        "home": {
+          "texts": 8784,
+          "characters": 15387708
+        },
+        "spirit": {
+          "texts": 8784,
+          "characters": 16445170
+        },
+        "parents": {
+          "texts": 8784,
+          "characters": 16415922
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2025,
+      "archive_sha256": "e7f1e98130bfc9401c097f94e562ca66ce0967411832fd4ebeee1ab55854172d",
+      "raw_sha256": "ef8f606d6ce51538fbb64a8adbf6c3b3b8c38cfda943724509780fdb01000547",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 743634877,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 34587090
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 28389088
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22946966
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 21643886
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20847605
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25979419
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15481095
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 16211605
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 17183053
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15754998
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15766666
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16472822
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16709842
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    },
+    {
+      "version": "annual-audit-1-7b6525e04b07",
+      "year": 2026,
+      "archive_sha256": "4386d962a7438036048d2770ee712a78bcb4d2429ae220b16a22e24c8a4c7294",
+      "raw_sha256": "a3fc2a27ce63f4b16f89dc864e7339ff5cb3b125d3184cb3216b9cd9af95a61e",
+      "zstd_exit_code": 0,
+      "status": "PASS",
+      "expected": 8760,
+      "counts": {
+        "bytes": 728079638,
+        "lines": 8760
+      },
+      "missing_combinations": 0,
+      "dimensions": {
+        "overview": {
+          "texts": 8760,
+          "characters": 33566348
+        },
+        "personality": {
+          "texts": 8760,
+          "characters": 27881387
+        },
+        "love": {
+          "texts": 8760,
+          "characters": 22700624
+        },
+        "career": {
+          "texts": 8760,
+          "characters": 20954339
+        },
+        "wealth": {
+          "texts": 8760,
+          "characters": 20173377
+        },
+        "health": {
+          "texts": 8760,
+          "characters": 25745180
+        },
+        "family": {
+          "texts": 8760,
+          "characters": 15386344
+        },
+        "children": {
+          "texts": 8760,
+          "characters": 15961178
+        },
+        "move": {
+          "texts": 8760,
+          "characters": 16911587
+        },
+        "friends": {
+          "texts": 8760,
+          "characters": 15433542
+        },
+        "home": {
+          "texts": 8760,
+          "characters": 15399344
+        },
+        "spirit": {
+          "texts": 8760,
+          "characters": 16178524
+        },
+        "parents": {
+          "texts": 8760,
+          "characters": 16328249
+        }
+      },
+      "source_engine": "c25dd495",
+      "public_comparison": "0e39b5c9a17e707291f20ef3cc125b3e885351d4"
+    }
+  ],
+  "compatibility": [
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "3be30b5f69fbfbfd1b4bdf24fee61ebdf4936aa0e384325fa4a86f1c1cf682af",
+      "year": 1950,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10608,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1950-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.3.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1950-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.3.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1950-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.5.brightness",
+          "historical": "bright",
+          "current": null
+        },
+        {
+          "k": "1950-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.5.brightnessRaw",
+          "historical": "旺",
+          "current": null
+        },
+        {
+          "k": "1950-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.7.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 51.441
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "b564bd407f89d54c6b88400d0192af09d85476213c8a922b9bccf53f499a222f",
+      "year": 1951,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9744,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1951-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.0.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1951-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.0.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1951-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.4.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1951-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.4.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1951-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.5.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 52.03
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "903fbc4861be25ff71cd810941178ea8f41e202b1a9d46957365dbdf2e36fa3f",
+      "year": 1952,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10704,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1952-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.6.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1952-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.6.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1952-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.2.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1952-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.2.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1952-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.3.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 50.453
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "a1cbbe8455e84a1e34824a7ea83df9a7764a9b29ecf5602f6ef8eeffbe091af1",
+      "year": 1953,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9744,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1953-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.5.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1953-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.5.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1953-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.1.brightness",
+          "historical": null,
+          "current": "normal"
+        },
+        {
+          "k": "1953-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.1.brightnessRaw",
+          "historical": null,
+          "current": "平"
+        },
+        {
+          "k": "1953-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.3.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 48.297
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "6e8968eabc7b6aab1ae23e72e54de7a7e6b1741c6a8a0245e2e0989adbc78bb1",
+      "year": 1954,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10656,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1954-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.2.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1954-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.2.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1954-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.2.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1954-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.2.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1954-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.5.stars.2.brightness",
+          "historical": null,
+          "current": "dim"
+        }
+      ],
+      "seconds": 47.288
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "87288063ed3a08750a05c8c96b32fdc7ff9c4720dbb2182950c64918896b5244",
+      "year": 1955,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9696,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1955-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.4.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1955-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.4.brightnessRaw",
+          "historical": null,
+          "current": "旺"
+        },
+        {
+          "k": "1955-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.6.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1955-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.6.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1955-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.0.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 48.655
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "237fdced59d62f38392941f3a11549eb6cabc87340fc89460f3ddb00cf322eaf",
+      "year": 1956,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10656,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1956-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.3.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1956-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.3.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1956-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.2.brightness",
+          "historical": null,
+          "current": "bright"
+        },
+        {
+          "k": "1956-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.2.brightnessRaw",
+          "historical": null,
+          "current": "庙"
+        },
+        {
+          "k": "1956-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.1.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 48.442
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "8131b32fbde129e61195cb404cda80d0e6746baab6eca62c6ecabfac3613bcd5",
+      "year": 1957,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9696,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1957-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.6.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1957-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.6.brightnessRaw",
+          "historical": null,
+          "current": "闲"
+        },
+        {
+          "k": "1957-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.4.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1957-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.4.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1957-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.5.brightness",
+          "historical": null,
+          "current": "dim"
+        }
+      ],
+      "seconds": 46.631
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "57f092c56d7b41b173547577b25be6915f447d7ba085b14c8394463c70942ea4",
+      "year": 1958,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10608,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1958-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.7.brightness",
+          "historical": "dim",
+          "current": null
+        },
+        {
+          "k": "1958-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.7.brightnessRaw",
+          "historical": "陷",
+          "current": null
+        },
+        {
+          "k": "1958-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.9.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1958-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.9.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1958-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.0.stars.10.brightness",
+          "historical": null,
+          "current": "dim"
+        }
+      ],
+      "seconds": 45.916
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "e29cfa2028e35b246a13145d152afdd2354477ab232b9e79b814e2b176660e91",
+      "year": 1959,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9744,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1959-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.5.brightness",
+          "historical": "dim",
+          "current": null
+        },
+        {
+          "k": "1959-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.1.stars.5.brightnessRaw",
+          "historical": "闲",
+          "current": null
+        },
+        {
+          "k": "1959-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.3.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1959-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.3.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1959-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.6.brightness",
+          "historical": null,
+          "current": "dim"
+        }
+      ],
+      "seconds": 45.909
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "3cdbc2d507628c5f40a61a5da97f8827bb9a29b881cc88f737ce51de2d2ac628",
+      "year": 1960,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 10704,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1960-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.3.brightness",
+          "historical": "normal",
+          "current": null
+        },
+        {
+          "k": "1960-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.3.brightnessRaw",
+          "historical": "平",
+          "current": null
+        },
+        {
+          "k": "1960-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.5.brightness",
+          "historical": null,
+          "current": "normal"
+        },
+        {
+          "k": "1960-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.5.brightnessRaw",
+          "historical": null,
+          "current": "平"
+        },
+        {
+          "k": "1960-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.5.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 46.458
+    },
+    {
+      "version": "d354367f452d039ac7d05fa8fce46d59df1230cb4313611b668567ff8fa85e4e",
+      "input_sha256": "914642b8edead3db9aa20e1a504f5889c1186f3fe5e2412434fe926b2732d40b",
+      "year": 1961,
+      "source_engine": "c25dd495 (not executed)",
+      "public_commit": "0e39b5c9a17e707291f20ef3cc125b3e885351d4",
+      "dependencies": {
+        "iztro": "2.6.1",
+        "lunar-javascript": "1.7.7",
+        "lunar-typescript": "1.8.7"
+      },
+      "dependency_note": "Existing deployed lunar-typescript is used; public historical lock specifies 1.8.6. Runtime equivalence to that lock is unverified.",
+      "mode": "600-main-stars-only",
+      "main_stars_checked": 600,
+      "historical_ms_mismatch": 0,
+      "current_ms_mismatch": 0,
+      "genders": {
+        "male": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        "female": {
+          "count": 300,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      },
+      "hours": [
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        },
+        {
+          "count": 50,
+          "historical_ms_mismatch": 0,
+          "current_ms_mismatch": 0
+        }
+      ],
+      "full_samples": 600,
+      "full_equal": 0,
+      "categories": {
+        "A": 0,
+        "B": 9744,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "unexpectedBrightness": 0,
+      "examples": [
+        {
+          "k": "1961-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.5.brightness",
+          "historical": null,
+          "current": "dim"
+        },
+        {
+          "k": "1961-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.2.stars.5.brightnessRaw",
+          "historical": null,
+          "current": "陷"
+        },
+        {
+          "k": "1961-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.3.brightness",
+          "historical": "dim",
+          "current": null
+        },
+        {
+          "k": "1961-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.3.stars.3.brightnessRaw",
+          "historical": "陷",
+          "current": null
+        },
+        {
+          "k": "1961-01-01-0-male",
+          "category": "B",
+          "field": ".palaces.4.stars.1.brightness",
+          "historical": null,
+          "current": "bright"
+        }
+      ],
+      "seconds": 46.931
+    }
+  ],
+  "copyright": [
+    {
+      "year": 1950,
+      "version": "annual-audit-1-7b6525e04b07",
+      "dimensions": {
+        "overview": {
+          "internal_preview_unreviewed": 231295,
+          "course_quarantine": 95533,
+          "quotation_review": 14239,
+          "classic_edition_review": 14666,
+          "rights_review": 13414,
+          "course_section": 29068
+        },
+        "personality": {
+          "internal_preview_unreviewed": 210341,
+          "course_quarantine": 64449,
+          "quotation_review": 14349,
+          "classic_edition_review": 16376,
+          "rights_review": 18281,
+          "course_section": 29068
+        },
+        "love": {
+          "internal_preview_unreviewed": 210659,
+          "course_quarantine": 45022,
+          "classic_edition_review": 16237,
+          "rights_review": 18054,
+          "course_section": 29740,
+          "quotation_review": 8440
+        },
+        "career": {
+          "internal_preview_unreviewed": 206242,
+          "course_quarantine": 43241,
+          "rights_review": 21007,
+          "course_section": 29244,
+          "classic_edition_review": 9204,
+          "quotation_review": 10648
+        },
+        "wealth": {
+          "internal_preview_unreviewed": 207761,
+          "quotation_review": 12898,
+          "classic_edition_review": 18900,
+          "rights_review": 19563,
+          "course_quarantine": 29760,
+          "course_section": 28732
+        },
+        "health": {
+          "internal_preview_unreviewed": 184036,
+          "classic_edition_review": 22392,
+          "course_quarantine": 74314,
+          "rights_review": 10766,
+          "course_section": 29440
+        },
+        "family": {
+          "internal_preview_unreviewed": 172877,
+          "classic_edition_review": 18456,
+          "course_quarantine": 20854,
+          "rights_review": 14120,
+          "course_section": 29940,
+          "quotation_review": 3543
+        },
+        "children": {
+          "internal_preview_unreviewed": 168776,
+          "classic_edition_review": 11368,
+          "rights_review": 10954,
+          "course_quarantine": 33415,
+          "course_section": 28908,
+          "quotation_review": 5045
+        },
+        "move": {
+          "internal_preview_unreviewed": 175998,
+          "classic_edition_review": 19446,
+          "rights_review": 10750,
+          "course_quarantine": 28347,
+          "course_section": 28812,
+          "quotation_review": 1501
+        },
+        "friends": {
+          "internal_preview_unreviewed": 164755,
+          "classic_edition_review": 23400,
+          "course_quarantine": 21742,
+          "rights_review": 12025,
+          "course_section": 29212,
+          "quotation_review": 4442
+        },
+        "home": {
+          "internal_preview_unreviewed": 170358,
+          "course_quarantine": 23874,
+          "classic_edition_review": 19834,
+          "rights_review": 10928,
+          "course_section": 29348,
+          "quotation_review": 3802
+        },
+        "spirit": {
+          "internal_preview_unreviewed": 172595,
+          "quotation_review": 4587,
+          "classic_edition_review": 19935,
+          "course_quarantine": 20835,
+          "rights_review": 12440,
+          "course_section": 28792
+        },
+        "parents": {
+          "internal_preview_unreviewed": 173705,
+          "course_quarantine": 23915,
+          "classic_edition_review": 20172,
+          "rights_review": 11089,
+          "quotation_review": 3959,
+          "course_section": 29320
+        }
+      },
+      "fingerprint_sha256": "cc72cc7d574bc82245acee868f880a941e4193fe61942b433ffcf401a61b0485",
+      "commercial_approved": false,
+      "note": "未命中信号仅供内部候选；正文开放仍由独立亮度审计控制"
+    }
+  ]
+}

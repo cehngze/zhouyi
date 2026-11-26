@@ -36,9 +36,18 @@ try {
   assert.match(workspace, /关闭紫微排盘/);
   assert.doesNotMatch(workspace, /value="origin-month"/);
   const { default: InsightPanel } = await vite.ssrLoadModule('/src/components/ziwei/source/InsightPanel.tsx');
-  const insight = renderToStaticMarkup(React.createElement(InsightPanel, { chart: {} }));
-  assert.match(insight, /未提供 AI 解读服务/);
-  assert.match(insight, /disabled/);
+  const insight = renderToStaticMarkup(React.createElement(InsightPanel, {}));
+  assert.match(insight, /保存命盘后/);
+  const saved = renderToStaticMarkup(React.createElement(InsightPanel, {recordId:123}));
+  for (const name of ['13维解读','规则分析','古籍知识','AI 助手','报告','父母长辈']) assert.ok(saved.includes(name));
+  const { readAnswer } = await vite.ssrLoadModule('/src/api/interpretation.ts');
+  const wire = new TextEncoder().encode('event: delta\r\ndata: {"text":"天机"}\r\n\r\nevent: done\ndata: {}\n\n');
+  const fragments = new ReadableStream({start(c){for (const byte of wire)c.enqueue(Uint8Array.of(byte));c.close();}});
+  const parts = [];
+  await readAnswer(fragments, s=>parts.push(s));
+  assert.deepEqual(parts,['天机']);
+  await assert.rejects(readAnswer(new Blob(['event: delta\ndata: {"text":"部分"}\n\n']).stream(),()=>{}),/连接中断/);
+  await assert.rejects(readAnswer(new Blob(['event: error\ndata: {"detail":"服务未配置"}\n\n']).stream(),()=>{}),/服务未配置/);
   const { profileToZiweiBirth, makeZiweiRecord } = await vite.ssrLoadModule('/src/components/ziwei/persistence.ts');
   const midnight = profileToZiweiBirth({ name: 'customer-fixture', birth_date: '1990-05-09', birth_time: '00:00', gender: '女', birth_place: '北京市 北京' });
   assert.equal(midnight.clockHour, '0');
@@ -110,7 +119,7 @@ try {
   assert.match(unknownForm, /子时（23:00—01:00）假设排盘/);
   assert.match(unknownForm, /select disabled/);
   assert.doesNotMatch(unknownForm, /type="submit" disabled/);
-  console.log('PASS: 6 migrated UI rendering cases + 3 persistence/profile cases, 86 assertions (including 9 gender mapping/render cases and standalone confirmation)');
+  console.log('PASS: chart rendering, saved-record workbench, UTF-8 SSE framing and failures, persistence, gender and time assumptions');
 } finally {
   await vite.close();
 }

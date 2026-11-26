@@ -125,6 +125,10 @@ npm run dev
 - **开发模式**：访问 `http://localhost:5173`（前端 HMR + API 代理）
 - **API 文档**：访问 `http://localhost:8000/docs`（Swagger UI）
 
+## 紫微智能解读工作台
+
+登录并保存紫微命盘后，可以查看十三维基础解读、格局成立依据、古籍原文和历史报告。AI 助手通过 Python 后端连接 DeepSeek。Windows 启动、数据准备及验证步骤见[本地运行手册](docs/ziwei-interpretation-operations.md)。已验证能力和限制见[解读 MVP 验收报告](docs/ziwei-interpretation-test-report.md)。
+
 ## 技术栈
 
 ### 后端

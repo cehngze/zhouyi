@@ -71,7 +71,8 @@ def main(argv=None):
         env['ZIWEI_INTERNAL_TOKEN'] = secrets.token_urlsafe(48)
         env['ZIWEI_PORT'] = str(args.ziwei_port)
         env['PYTHONDONTWRITEBYTECODE'] = '1'
-        node_child = subprocess.Popen([node,'--import','tsx','server.ts'], cwd=service, env=env)
+        node_env = {key: value for key, value in env.items() if key.upper() != 'DEEPSEEK_API_KEY'}
+        node_child = subprocess.Popen([node,'--import','tsx','server.ts'], cwd=service, env=node_env)
         children.append(node_child)
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         for _ in range(100):

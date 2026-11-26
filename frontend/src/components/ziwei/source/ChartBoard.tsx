@@ -110,6 +110,7 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
         <h2 className="text-sm tracking-[0.25em] font-medium" style={{ color: 'var(--t-gold)' }}>
           {chart.birthInfo.name ? `${chart.birthInfo.name} · ` : ''}紫微斗数命盘
         </h2>
+        <p className="reading-note">排盘公历 {chart.birthInfo.year} 年 {chart.birthInfo.month} 月 {chart.birthInfo.day} 日 · {BRANCHES[chart.birthInfo.hour]}时 · {chart.birthInfo.gender === 'male' ? '男' : '女'}</p>
       </motion.div>
 
       {/* 4x4 命盘网格（含 SVG 叠加层） */}
@@ -133,13 +134,13 @@ export default function ChartBoard({ chart, onStarSelect, onPalaceSelect, onSiHu
               <PalaceCell
                 palace={palace}
                 onClick={() => handlePalaceClick(branch)}
-                onStarClick={(star) => onStarSelect?.(star, palace)}
+                onStarClick={onStarSelect ? (star) => onStarSelect(star, palace) : undefined}
                 isSelected={selectedBranch === branch}
                 isSanFang={!!(sanFangSet?.has(branch) && selectedBranch !== branch)}
                 delay={i * 0.04}
                 overlayStarSiHua={Object.keys(overlayData).length > 0 ? overlayData : undefined}
                 overlayLabel={overlayLabel}
-                onSiHuaClick={(starName, siHua) => onSiHuaClick?.(starName, siHua, timeView)}
+                onSiHuaClick={onSiHuaClick ? (starName, siHua) => onSiHuaClick(starName, siHua, timeView) : undefined}
               />
             </div>
           );

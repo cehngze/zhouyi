@@ -60,7 +60,7 @@ class ZiweiEngine(DivinationEngine):
     def interpret(self, analysis, permission_level='free', question_type=''):
         # 来源商业断语库未公开，不伪造付费/教学解读；保留统一权限报告契约。
         return Report(engine_id=self.id, title='紫微斗数命盘', content=analysis.professional,
-                      sections=[{'title':'计算来源','content':'原生 iztro 排盘；商业断语和 AI 解读不在迁移范围。'}], permission_level=permission_level)
+                      sections=[{'title':'计算来源','content':'原生紫微排盘。登录并保存命盘后，可在解读工作台查看数据来源、格局及古籍依据。'}], permission_level=permission_level)
 
     def render_chart(self, result):
         return {'type':'ziwei-source', 'source_chart':result.raw_data['source_chart']}

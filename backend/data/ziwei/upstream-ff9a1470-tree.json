@@ -1,0 +1,1024 @@
+{
+  "repository": "cehngze/ziwei-doushu",
+  "commit": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+  "truncated": false,
+  "source_url": "https://api.github.com/repos/cehngze/ziwei-doushu/git/trees/ff9a1470ebe652e57b9d690f5d01db9a04f47aae?recursive=1",
+  "tree": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "184aa7f9d524f666f685a4fe00593304e763eb4f",
+      "size": 587
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bdd103724019661fc9c2d45167b521a951b56840"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b28e6b4340421af42104b4bff684237d48208306"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/1-chart-question.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f91c0108aaf1ea430a8487f3e9044e71ca2188d9",
+      "size": 1901
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/2-bug-report.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3043a30ab6311f3e35d1b060f907dd9f6c144c8c",
+      "size": 1003
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/3-site-issue.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb44dda3b9d4e47e8a47c68ebc30770189fce368",
+      "size": 814
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/4-feature-request.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b77db984289a06a712071f392226af3843fbe692",
+      "size": 549
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/5-other.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "250f38414bc3b9119d2e517a57fb1c909f6e5cd2",
+      "size": 543
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3ea9c2b09e9f5fbf23119c8c9b6bfae9074ec0",
+      "size": 281
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924d483a53b9d680913e94490b92808108620c45",
+      "size": 465
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0e2a778cd01eccf658f4d5fc069fd2b46ff88f94"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20d874eb60c744c18f52498c56c6f2af67788b17",
+      "size": 577
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "112483e9cbfd3f0ec1807c1caef9c77502f63ea6",
+      "size": 93
+    },
+    {
+      "path": ".npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "521a9f7c0773588848ad5fa8a074ceca964a6b41",
+      "size": 22
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a340b0d9f20702dec9eccbbdd624975f1529a90a",
+      "size": 1266
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67f9dd3c888940e23f39ee0c202c399f0eeda0c0",
+      "size": 2568
+    },
+    {
+      "path": "DATASET-LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54e6c9931f54819ffdc9e6e6b7215e64df7413aa",
+      "size": 3164
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c86d267ce7829cf5b47ad9928eb34781e2ffffc",
+      "size": 1069
+    },
+    {
+      "path": "README.en.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60646f2b8333b403bf52122ea98ae36af48ee835",
+      "size": 10701
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f85adef1535e91db47a416b3da36c22e99720e3d",
+      "size": 27997
+    },
+    {
+      "path": "app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8326eaa5097079c1a3b3fdc7d57ac6b17ffa0f89"
+    },
+    {
+      "path": "app/chart",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f2e515ea4bd1c469f98d601d5ba12be47aaaa916"
+    },
+    {
+      "path": "app/chart/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3853813a72236b2fe7b2100a358da4063e08501e",
+      "size": 2963
+    },
+    {
+      "path": "app/globals.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a3e70f511e7866bb5114a091c88859dbad696e1",
+      "size": 11488
+    },
+    {
+      "path": "app/heming",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dbc7fd29c013fae90e94ea6054ceb105d3bc0497"
+    },
+    {
+      "path": "app/heming/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b93e5a33bdd0fcb3b74efd1b800dbc6f3a58b70b",
+      "size": 15792
+    },
+    {
+      "path": "app/knowledge",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2903596d244550586fd75f6f21fab4be1285cd4c"
+    },
+    {
+      "path": "app/knowledge/[star]",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "30778646ad0db876485b8fd45607109e7c6fb713"
+    },
+    {
+      "path": "app/knowledge/[star]/[topic]",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2d3f6e7ea4ae3af5b0758a252037b6b3c0d0f183"
+    },
+    {
+      "path": "app/knowledge/[star]/[topic]/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d4968bde6dab16c018e2abe1670aff893839a8c",
+      "size": 12224
+    },
+    {
+      "path": "app/knowledge/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a665da711223e903390ecfc4998246b822dee738",
+      "size": 5858
+    },
+    {
+      "path": "app/layout.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "905f852dbef92a31c3ea7b0825e65b229a1eddfc",
+      "size": 2431
+    },
+    {
+      "path": "app/library",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "86a85c2d1c2237ba325ac62e49709dc8d0f742d2"
+    },
+    {
+      "path": "app/library/LibrarySearch.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9080966c5affeefe4dfcf7e46f26ab5bd7d449b0",
+      "size": 1861
+    },
+    {
+      "path": "app/library/[book]",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "62ef25d5a353601e942522190a9e619765241ff7"
+    },
+    {
+      "path": "app/library/[book]/[chapter]",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "89747f826f23ecd7e4467cc4094d040528e2855f"
+    },
+    {
+      "path": "app/library/[book]/[chapter]/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a054a0ac5aa17e9cc4e7ef00f8b397d099cc65c",
+      "size": 7043
+    },
+    {
+      "path": "app/library/[book]/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53d1feaca2aee19fb45151570e98a3947f5ae214",
+      "size": 4152
+    },
+    {
+      "path": "app/library/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31091164e8b84c5aed19316430fc42b3af5052d2",
+      "size": 5341
+    },
+    {
+      "path": "app/library/search",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e75db8166e791b7d2bb358d7483d7d6d41d0c8d"
+    },
+    {
+      "path": "app/library/search/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87a344609704a9d89e494224334786461c2fbca1",
+      "size": 4857
+    },
+    {
+      "path": "app/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6a50c1fdacf6b30b9e1ada86b6a00a3d783ebc5",
+      "size": 67117
+    },
+    {
+      "path": "app/preview",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b69628a3f31b3133faf7815b3418921db8b77478"
+    },
+    {
+      "path": "app/preview/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c5ef955596995d01cacd8738cd4e765824a0245",
+      "size": 4717
+    },
+    {
+      "path": "app/privacy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef8bab87cf2522a5c32d658390b3f908c9fbce77"
+    },
+    {
+      "path": "app/privacy/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "219dfad16311816037ce054acac5c8340986fcbd",
+      "size": 4951
+    },
+    {
+      "path": "app/robots.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b450b10c73326bb9ef87e55453d37ce61dec4e1",
+      "size": 378
+    },
+    {
+      "path": "app/sitemap.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f618807b0cfc8489354242f9f5361a6594e273b5",
+      "size": 2146
+    },
+    {
+      "path": "app/terms",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dcc553ae159153fc691d803e8808f6d6a9bfe644"
+    },
+    {
+      "path": "app/terms/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5e2bcc17e2925aff5ab2d887282c893b7dc325f",
+      "size": 5045
+    },
+    {
+      "path": "components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed7a9e3397a66278e50114b14bb14b307f23b4d4"
+    },
+    {
+      "path": "components/AnnouncementModal.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "485508dc225af933db333434dfdebfe2b2855ac1",
+      "size": 9042
+    },
+    {
+      "path": "components/BirthForm.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f7995c08949be084e8450173a1e2f53ed62bc94",
+      "size": 21223
+    },
+    {
+      "path": "components/ChartBoard.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2aecaa4a8da201e1354a0070c09ea959ca6c392e",
+      "size": 11942
+    },
+    {
+      "path": "components/ChartSummary.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a47efb897c4c3a4216b5fbcdaef5f3f606559c90",
+      "size": 12277
+    },
+    {
+      "path": "components/ChatPanel.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "615c6fd5d94dbab149f020c5d5a7eab1e6aacaa8",
+      "size": 8062
+    },
+    {
+      "path": "components/FamousPersonCard.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73f4999e9180c57466d8ff283eefe9b913662c11",
+      "size": 2492
+    },
+    {
+      "path": "components/InsightPanel.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadf069a62b51572c5a7bd2397364895bf701ffb",
+      "size": 16391
+    },
+    {
+      "path": "components/PalaceCell.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47faa2217ad16f6ced30781082e5819c330b3f7b",
+      "size": 6817
+    },
+    {
+      "path": "components/PatternsCard.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c057f1df52edb1ddca7ca846816e9e4fd0d100f2",
+      "size": 4323
+    },
+    {
+      "path": "components/ScrollIntro.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c22ab05752a9a767a9601039ff6d43820a262439",
+      "size": 13423
+    },
+    {
+      "path": "components/ShareCardCanvas.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f131e1f4ac6f34d41436fac11adafb3cacf5da5",
+      "size": 12571
+    },
+    {
+      "path": "components/ShareModal.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a5fa30d589f03b7c80ebea278ec6cdb92f36799",
+      "size": 5818
+    },
+    {
+      "path": "components/StarDetailPanel.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadd69b6bce79e0a3bd13132038029ee3dc39a22",
+      "size": 26483
+    },
+    {
+      "path": "components/StarField.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6914f0c037e52a1fed5c58c1c22a472b7ee89aad",
+      "size": 2078
+    },
+    {
+      "path": "components/ThemeProvider.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a32501c825bd978c56ed7ff644266d9e56ed3758",
+      "size": 1476
+    },
+    {
+      "path": "components/TimeNav.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dd1041bfde7ad9b5103040f071ce44c10c04531",
+      "size": 5939
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3cb7bbfeb76c14f5799f8dbf7713229302a3dc38"
+    },
+    {
+      "path": "docs/tianji-ziwei",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "55ba881f910275f28556fccee8d98c8554600578"
+    },
+    {
+      "path": "docs/tianji-ziwei/10上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69efc7d9910b10cf8e000f0cb4d7281325e1aadf",
+      "size": 53890
+    },
+    {
+      "path": "docs/tianji-ziwei/11上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f79fbc80fbd3c7267f8a47b708e21bc8db75640",
+      "size": 39248
+    },
+    {
+      "path": "docs/tianji-ziwei/12上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "501883cc70a8e0e61545ecb099cb268557d4ff1e",
+      "size": 36248
+    },
+    {
+      "path": "docs/tianji-ziwei/13上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e820242a922f02af55dca97b62a2192caec2f4be",
+      "size": 37400
+    },
+    {
+      "path": "docs/tianji-ziwei/14上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ca500331feddb7f8bb862b94b7ea3120f470a99",
+      "size": 33371
+    },
+    {
+      "path": "docs/tianji-ziwei/15上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e54542901397775c4e58315f8bfc64b0ed961125",
+      "size": 38189
+    },
+    {
+      "path": "docs/tianji-ziwei/19上_补充1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe0bf247fd6fe3bd8eb5b7200def532606615419",
+      "size": 24299
+    },
+    {
+      "path": "docs/tianji-ziwei/24下_补充2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a06ea3588d36fdae4fd9d6bcbb7b3006758babd",
+      "size": 10284
+    },
+    {
+      "path": "docs/tianji-ziwei/2上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be1ceafa38bbb34cd5c29dd3428b1f95c41f461",
+      "size": 41586
+    },
+    {
+      "path": "docs/tianji-ziwei/3上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4062df3f547a9c588df1d2b2400c51a60823de5",
+      "size": 39676
+    },
+    {
+      "path": "docs/tianji-ziwei/4上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6a098099616e00e9c8aaac122e94f2879c0fe3a",
+      "size": 48818
+    },
+    {
+      "path": "docs/tianji-ziwei/5上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be9845ae1d506cd090f4419f22666383f68e8626",
+      "size": 56611
+    },
+    {
+      "path": "docs/tianji-ziwei/6上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a5ed6b3239d4a2e7543dc8ae6819a090c291231",
+      "size": 59232
+    },
+    {
+      "path": "docs/tianji-ziwei/7上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f2c763ba45030985b05e90013dec301ea565ebf",
+      "size": 60556
+    },
+    {
+      "path": "docs/tianji-ziwei/8上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99db7bdd39d692a9b303e3c1fc3ec834ca3b05dd",
+      "size": 53636
+    },
+    {
+      "path": "docs/tianji-ziwei/9上.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51d6f812634c93771e23b61a4667e5d1b84e8244",
+      "size": 52705
+    },
+    {
+      "path": "docs/tianji-ziwei/LICENSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8af71c0a73a759f61f293d20b635a7311771eab9",
+      "size": 663
+    },
+    {
+      "path": "docs/tianji-ziwei/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80962b04c430c21b9abc046f9bc636a250fd1b7f",
+      "size": 4765
+    },
+    {
+      "path": "docs/tianji-ziwei/entries.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d3b67100983804ab96184615a079aec23c3687b",
+      "size": 739532
+    },
+    {
+      "path": "docs/tianji-ziwei/overview.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2dda1c9d41aa6d4b7e909e8155b3f090942a5cb",
+      "size": 646195
+    },
+    {
+      "path": "docs/update-20260921.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7ed61e056163681bdc60fd8caab7096d8a32807",
+      "size": 311106
+    },
+    {
+      "path": "docs/update-20261015.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13674a9201165c475bb140d14ac616726ad463b1",
+      "size": 354561
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec60f2805b4fa60e6f82fc820d7b772834644b66"
+    },
+    {
+      "path": "lib/classics",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5b11e4c41ea7670bf50151a74af313a8c24f6ebd"
+    },
+    {
+      "path": "lib/classics/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7777146d72ebcdcc0c92dd7944dfd87972f74f1c"
+    },
+    {
+      "path": "lib/classics/data/gusuifu.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1210e8a1bb15dfec5f2ccf9080963682bb451721",
+      "size": 8738
+    },
+    {
+      "path": "lib/classics/data/quanji.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7eaaca16efde6dbb2db5ac9e342b89127c56b27",
+      "size": 8811
+    },
+    {
+      "path": "lib/classics/data/quanshu.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e1b9a270332e763a91311022de129ecd6caea23",
+      "size": 5579
+    },
+    {
+      "path": "lib/classics/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "604a486aaf76663d698389f8e97ee8598aedd40e",
+      "size": 3049
+    },
+    {
+      "path": "lib/classics/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cacc9edee0045224a325d03671c3b0d4a4e3cc39",
+      "size": 1288
+    },
+    {
+      "path": "lib/nihai",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49c6c577eaae4f6d0e9570c0da381ea48cfbc9d2"
+    },
+    {
+      "path": "lib/nihai/diji.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4e5db527cd99927982be5b17f17ba8fa4c5210c",
+      "size": 7656
+    },
+    {
+      "path": "lib/nihai/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47484ce510dae011b517bed563679fe9032dd654",
+      "size": 6835
+    },
+    {
+      "path": "lib/nihai/renji.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53eae3b09ad9e6ef8a4973a474eab0fac820db9c",
+      "size": 49498
+    },
+    {
+      "path": "lib/nihai/tianji.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b8cdaf406f0666a6cdb2accda3fee83adb510ec",
+      "size": 39920
+    },
+    {
+      "path": "lib/nihai/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "465c1de53d233da3ef422507065b32649fcb99a0",
+      "size": 3158
+    },
+    {
+      "path": "lib/seo",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f27d721023ed3e483a09bfe4a21f44ee8fea212d"
+    },
+    {
+      "path": "lib/seo/knowledge.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce0f0ddea50ce9d595b0de7ea1cc7bd74219f972",
+      "size": 6148
+    },
+    {
+      "path": "lib/site.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1507478fe0964fbda30d7138fe250895b6f390ea",
+      "size": 463
+    },
+    {
+      "path": "lib/ziwei",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aae07dd77a13500cb822c7ee27da23fb4e0e39ae"
+    },
+    {
+      "path": "lib/ziwei/algorithm.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a6c147970d9a53332ae6cca67478666d08be7a7",
+      "size": 36104
+    },
+    {
+      "path": "lib/ziwei/cities.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80fa263b9fc5d90d33d2a6a6073d8191c501b4f6",
+      "size": 27057
+    },
+    {
+      "path": "lib/ziwei/clock-adjust.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a857b8fb9906d3279f1aa055ebe526666a7f851d",
+      "size": 2401
+    },
+    {
+      "path": "lib/ziwei/constants.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bf235f8f8065213462717cce9b852ddfef08bdf",
+      "size": 5638
+    },
+    {
+      "path": "lib/ziwei/db-analysis.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6223a06462c771bbe7f45816ab3b4c422796f0c6",
+      "size": 2124
+    },
+    {
+      "path": "lib/ziwei/dst-cn.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3593c9b7ae413fe61cb50e5432b96d9e2eb734d",
+      "size": 5577
+    },
+    {
+      "path": "lib/ziwei/famous.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efefcd9d2754a9c696efe0c3199842319218aacb",
+      "size": 7876
+    },
+    {
+      "path": "lib/ziwei/heming-knowledge.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65fd0362dd435abeaacd25f5f1bd255c897510f2",
+      "size": 18416
+    },
+    {
+      "path": "lib/ziwei/history.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39725ed3eae2281ee13e716a3da3f888d832bedc",
+      "size": 1865
+    },
+    {
+      "path": "lib/ziwei/lunar-javascript.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41a0c668700a12321b778df88337b77cfb9318f5",
+      "size": 1026
+    },
+    {
+      "path": "lib/ziwei/lunar-solar.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66bc9e28143470a00dc76067d0c9a1dbc7a09672",
+      "size": 3520
+    },
+    {
+      "path": "lib/ziwei/patterns.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "772a77de94b2e612f5d33aeb05079b1562efe244",
+      "size": 54637
+    },
+    {
+      "path": "lib/ziwei/school-config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "129ac96aaedcecb13c97f03ceaa902e6e2328e9f",
+      "size": 15854
+    },
+    {
+      "path": "lib/ziwei/school-data.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dcca3ddf227276baebb700e8725f3649e05598f",
+      "size": 21868
+    },
+    {
+      "path": "lib/ziwei/school-tables.generated.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d832f9a2e962c9984d6301841eb79d37e9cceb20",
+      "size": 15781
+    },
+    {
+      "path": "lib/ziwei/share.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "101c65ebf3c0788d88fa9a2661a1720f2e593504",
+      "size": 3147
+    },
+    {
+      "path": "lib/ziwei/shier-shen.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22c559e8fe751ce456a0d11c704a46d33881bd98",
+      "size": 8171
+    },
+    {
+      "path": "lib/ziwei/sihua.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85fb2ab80eb88e3c839aa3540823a47d872db8f6",
+      "size": 10203
+    },
+    {
+      "path": "lib/ziwei/true-solar-time.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ca5c4dadd9742f403679e6dc6f6f70f16043d1",
+      "size": 6634
+    },
+    {
+      "path": "lib/ziwei/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "934abe8d4190ac2cda1c087a9451a5ff9b68f46f",
+      "size": 4449
+    },
+    {
+      "path": "lib/ziwei/yunxian-context.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59d0b66bc401491ec31e82fa48cd13dcd19dafef",
+      "size": 5430
+    },
+    {
+      "path": "next-env.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830fb594ca2970a827555c28a253b097367e08d8",
+      "size": 262
+    },
+    {
+      "path": "next.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bc4142af364831bb70ef4d5d3b2023f6f26da08",
+      "size": 138
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0187218b32052b44db018b4abeb9aef7b73035b5",
+      "size": 119204
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09e22d59f147d351916739ec4c61b75975fc098a",
+      "size": 1398
+    },
+    {
+      "path": "postcss.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12a703d900da8159c30e75acbd2c4d87ae177f62",
+      "size": 83
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3d59e39a8e488e22370c3e6a67d98d111dd3244d"
+    },
+    {
+      "path": "scripts/regression",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6051aa3d85624b24a71bb379988ea57d0e44e7e3"
+    },
+    {
+      "path": "scripts/regression/clock-adjust.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350379fcc8f3d84a2cabd7213913115cbbc9a340",
+      "size": 2926
+    },
+    {
+      "path": "scripts/regression/dst-cn.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "828dce014dd56671e2413935859d5ef00f107c4d",
+      "size": 7098
+    },
+    {
+      "path": "scripts/regression/famous-hour-consistency.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "444ab8964a1fc95494de7d731004ebca3406bc7e",
+      "size": 1855
+    },
+    {
+      "path": "scripts/regression/hongluan-tianxi.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3d9f0084c06fad8ebeb19b63b2a253b87b69bce",
+      "size": 2354
+    },
+    {
+      "path": "scripts/regression/iztro-time-index-boundary.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85a38aa52d621b42c0aece7bd672042fcd898b17",
+      "size": 1979
+    },
+    {
+      "path": "scripts/regression/natal-dual-sihua-same-palace.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f585e04a369d4014a5901451c146794d14b542ec",
+      "size": 1571
+    },
+    {
+      "path": "scripts/regression/neutral-naming.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "113e5d1eeb528642f747a92bf974ae2bbf53e4a2",
+      "size": 1742
+    },
+    {
+      "path": "scripts/regression/pan-integrity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77e4511201b8ed951f4b96839130147717902106",
+      "size": 4857
+    },
+    {
+      "path": "scripts/regression/sizhu-lichun-boundary.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c380074911c32d0f0fff1c9ea5999f0570a258de",
+      "size": 3113
+    },
+    {
+      "path": "scripts/regression/solar-date-exists.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c318c2ccceb0c9e9deac34db2fc24245055f5322",
+      "size": 1063
+    },
+    {
+      "path": "tailwind.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2dd973e7c82149eecee7222028d04b1c4916096",
+      "size": 1817
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d81d4ee14e763162826cdf39186441f32ea60c51",
+      "size": 666
+    }
+  ]
+}

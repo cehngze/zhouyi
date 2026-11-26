@@ -6,6 +6,7 @@ import path from 'path'
 const API_TARGET = process.env.API_TARGET || 'http://127.0.0.1:8000'
 
 export default defineConfig({
+  cacheDir: '.vite-cache',
   plugins: [react()],
   build: {
     rollupOptions: {

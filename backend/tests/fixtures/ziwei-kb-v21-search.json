@@ -1,0 +1,1620 @@
+{
+  "version": "fixed-three-volumes-v21/1",
+  "cases": [
+    {
+      "query": "紫微",
+      "case_id": "v21-001",
+      "expected_total": 93,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-5569-8de048dd393c",
+        "qs-v2-400e8cfe-7913704-5699-825bab23327a"
+      ],
+      "expected_sha256": [
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "8de048dd393ca665cc78481b4f8b88665eecb6ce0f0cadd304654f1d511b25ca",
+        "825bab23327a40ba01d264f1c78de75dcfc5c40597e4b3cff4e88b23a4b839d5"
+      ]
+    },
+    {
+      "query": "天机",
+      "case_id": "v21-002",
+      "expected_total": 71,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6049-3f754fbf00be",
+        "qs-v2-400e8cfe-7913704-6321-37d7b724b1a5",
+        "qs-v2-400e8cfe-7913704-6517-62936dd422a8"
+      ],
+      "expected_sha256": [
+        "3f754fbf00beb9114affda16504118fc9b0c4fb932588286bcce179d0d3b1949",
+        "37d7b724b1a5f6bdafca1c34d3a46c1ed4fb425b832e03482e20d68d544f800e",
+        "62936dd422a85e865122bb9e343a6df8718f4ef05ae18663cbea6036636ace28"
+      ]
+    },
+    {
+      "query": "太阳",
+      "case_id": "v21-003",
+      "expected_total": 68,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-7253-f83c1479c59c",
+        "qs-v2-400e8cfe-7913704-7396-c89153d93dae"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "f83c1479c59cb1727edcf8453cf66c935dcae131f4298fa41fccabae812f1042",
+        "c89153d93dae015388b9a3bdba00c0f4e10a1cb88e1f1085d9ad0eb9050c48c2"
+      ]
+    },
+    {
+      "query": "武曲",
+      "case_id": "v21-004",
+      "expected_total": 83,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-7605-016ac295b633",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "016ac295b633f06089b4809ecb1b714278731fab7dcc8937476605021ed03b17",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "query": "天同",
+      "case_id": "v21-005",
+      "expected_total": 59,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "query": "廉贞",
+      "case_id": "v21-006",
+      "expected_total": 83,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-8315-c4c24a60c96a",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "c4c24a60c96a8309ec63c9098063cfd6593e83881c7cd88f59eedc9c26fb9245",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "天府",
+      "case_id": "v21-007",
+      "expected_total": 66,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-8624-b69092afb5c4",
+        "qs-v2-400e8cfe-7913704-8928-7f6bcc9ed57a",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a"
+      ],
+      "expected_sha256": [
+        "b69092afb5c44065826b8f6a13c31d15910aaaa46f67ba9dfa9ed58ac93e52a3",
+        "7f6bcc9ed57af55c1544263d59127451eeda9a0f6d8a69c57a15f977b2702928",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3"
+      ]
+    },
+    {
+      "query": "太阴",
+      "case_id": "v21-008",
+      "expected_total": 69,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-9004-92bb29c03d56",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3071-59f04ce42a5e"
+      ],
+      "expected_sha256": [
+        "92bb29c03d56a24c0a54726164ebeddf7d0d6e10ceabb9092bbaef8f92799cdc",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "59f04ce42a5ed214f77187cdadb83ea7fd5cab9739024eee7eac29a1e2f2e8e5"
+      ]
+    },
+    {
+      "query": "贪狼",
+      "case_id": "v21-009",
+      "expected_total": 87,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-9482-9ea0bf065ba7",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "9ea0bf065ba757fed1d9e6b9bd3e7a70851a15930f1ea582c4bd9719f566ce53",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "巨门",
+      "case_id": "v21-010",
+      "expected_total": 71,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-10229-1596a989521f",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "1596a989521f4e901cc56dcd7f18a7a34be9ea1a0e3145e007a02828700f1009",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "query": "天相",
+      "case_id": "v21-011",
+      "expected_total": 65,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-10628-715f39860b39",
+        "qs-v2-400e8cfe-7913704-10936-a19d5cb4d44d",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "715f39860b3942b74673586623d0bcba9c5c0f557e6caa7ceeeac4a91359dd13",
+        "a19d5cb4d44dffd81d8091a17a4e9d3e2f27429628eb6599724af2ecb726c188",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "天梁",
+      "case_id": "v21-012",
+      "expected_total": 62,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-11034-4ba59e567346",
+        "qs-v2-400e8cfe-7913704-11537-81362780c28a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "4ba59e567346983d6c6ec1fa10d3f221d29de5c2bd0dfb778a394324666d6fae",
+        "81362780c28aa7a34d0017d056d44f0b11a56088c2f2cf6ff0bf000e0410e77c",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "七杀",
+      "case_id": "v21-013",
+      "expected_total": 82,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-12254-30090a31b349",
+        "qs-v2-400e8cfe-2268626-3174-8041cab4f50a"
+      ],
+      "expected_sha256": [
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "30090a31b349ae93e5b14db9569b33d1a9ea99b622aa983b6477701caff1431f",
+        "8041cab4f50a9aae9a70f93172c62f0bf8c32f1d8be2e6d84d52f003a5302f2d"
+      ]
+    },
+    {
+      "query": "破军",
+      "case_id": "v21-014",
+      "expected_total": 80,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-12355-032d279dcc8b",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "032d279dcc8bc952772389e78339fc09e321592d572fdb2def2f976f2f6cd1b2",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "左辅",
+      "case_id": "v21-015",
+      "expected_total": 31,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-13690-ebd2a88e7b35",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-5880-c8b5bfc2106f"
+      ],
+      "expected_sha256": [
+        "ebd2a88e7b3598992f9792460f2018705cdf60f8b6cf3faddf3ce9baddfbc69d",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "c8b5bfc2106f6a40228730a6c33d4f0b680c7d1c8bce4b7ef90afc99626a733f"
+      ]
+    },
+    {
+      "query": "右弼",
+      "case_id": "v21-016",
+      "expected_total": 30,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-13801-c3bf56b28d57",
+        "qs-v2-400e8cfe-7913704-13883-3b052ad73a3a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "c3bf56b28d57d41798184b5f09dc4a616f777791eb38a9515a4571db8879814a",
+        "3b052ad73a3ab94306e57cd71d55826aabdbe3b323f625e24d6a9ee4748abda1",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "文昌",
+      "case_id": "v21-017",
+      "expected_total": 53,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-12854-c6fbd3d074d8",
+        "qs-v2-400e8cfe-7913704-12955-25352263bb03",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a"
+      ],
+      "expected_sha256": [
+        "c6fbd3d074d8f96901e44f84d8185debdf6d479878384d8cee746cf1461e62f7",
+        "25352263bb03ecfd75e43477ae140c062bbdb33fb0409e60ff5583c056040ba4",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3"
+      ]
+    },
+    {
+      "query": "文曲",
+      "case_id": "v21-018",
+      "expected_total": 42,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-13065-6332699f731b",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "6332699f731b7dcda00bf5ee40dba6f59d7eddb28839de54f7003a69dd65aa08",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "禄存",
+      "case_id": "v21-019",
+      "expected_total": 72,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-14383-40bce6edf96a",
+        "qs-v2-400e8cfe-7913704-14602-de3396db9404",
+        "qs-v2-400e8cfe-7913704-14697-832ea848a36f"
+      ],
+      "expected_sha256": [
+        "40bce6edf96a35a32348e1102db27746223fe218adf283bdafd20da7b123beb1",
+        "de3396db9404638dd2d90e1eba1e4d4c7d3841b3753e4cd2ffaf77a308e4928d",
+        "832ea848a36f33d4979a4eb282c7f60f67b129215e1f1362abaddaeaa4c1f817"
+      ]
+    },
+    {
+      "query": "天马",
+      "case_id": "v21-020",
+      "expected_total": 11,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-4318-6c125e4137b7",
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5",
+        "qs-v2-400e8cfe-1963110-1194-56f5dd23097f"
+      ],
+      "expected_sha256": [
+        "6c125e4137b767ffbc7ebcd2254fd47ad33a763d46e4915d26088e2d57ac0a9e",
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1",
+        "56f5dd23097fbf8cabf38f6179ebf66552fdb9dc20d41f4ff6af87ab91b262f3"
+      ]
+    },
+    {
+      "query": "命宫",
+      "case_id": "v21-021",
+      "expected_total": 165,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-22572-64e41b87e9c7",
+        "qs-v2-400e8cfe-1963110-24762-bd52e1dc52f8",
+        "qs-v2-400e8cfe-1963110-25561-d4836e3030b7"
+      ],
+      "expected_sha256": [
+        "64e41b87e9c78d0e4d28d99c398930887703dece9fa72bb274de1e380eec2034",
+        "bd52e1dc52f82f60f4f64090043317895098dacc3da3b2362e5a3bac1714ce4c",
+        "d4836e3030b714f5c9a1c77b7248971dec9be691571bbd002c8aee1d8c616614"
+      ]
+    },
+    {
+      "query": "兄弟宫",
+      "case_id": "v21-022",
+      "expected_total": 16,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-2914-503765fe8b29",
+        "qs-v2-400e8cfe-1963110-37279-99986273381b",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71"
+      ],
+      "expected_sha256": [
+        "503765fe8b2916119720d12561ae3874336a0069994743b024cc4161c40572bf",
+        "99986273381ba771c2c99baf43425b4706699b1ecc7ea52c8c17241987461d8f",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87"
+      ]
+    },
+    {
+      "query": "夫妻宫",
+      "case_id": "v21-023",
+      "expected_total": 19,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-9482-9ea0bf065ba7",
+        "qs-v2-400e8cfe-1963110-1247-0990876731f3",
+        "qs-v2-400e8cfe-1963110-35351-567ba9cb94fa"
+      ],
+      "expected_sha256": [
+        "9ea0bf065ba757fed1d9e6b9bd3e7a70851a15930f1ea582c4bd9719f566ce53",
+        "0990876731f3207305579dac353f356f9c1a57afb25b7660d3f250ce1e8e0efa",
+        "567ba9cb94fa450241f1e219171d01ac2abd54e100b6fcda24f59b57edf9ff8c"
+      ]
+    },
+    {
+      "query": "子女宫",
+      "case_id": "v21-024",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20658-7b20bb70db32",
+        "qs-v2-400e8cfe-1963110-39228-d7b9aeeb32db",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a"
+      ],
+      "expected_sha256": [
+        "7b20bb70db329bc0f1bf8fbedfd463306437e312b39357905455797b858efd49",
+        "d7b9aeeb32db0d0623c57bdb0c81b17c0fea22bc54685c26c01b330b85f5c6b1",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3"
+      ]
+    },
+    {
+      "query": "财帛宫",
+      "case_id": "v21-025",
+      "expected_total": 30,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-7605-016ac295b633",
+        "qs-v2-400e8cfe-7913704-23032-919232000743"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "016ac295b633f06089b4809ecb1b714278731fab7dcc8937476605021ed03b17",
+        "919232000743a874bfb38bda0a47bf895fe4a61f2a802a0ec3e156f9c514ff0e"
+      ]
+    },
+    {
+      "query": "疾厄宫",
+      "case_id": "v21-026",
+      "expected_total": 26,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20878-3adf05d7ca74",
+        "qs-v2-400e8cfe-1963110-1761-a5593cf9d1cd",
+        "qs-v2-400e8cfe-1963110-41682-f9de537fcb1a"
+      ],
+      "expected_sha256": [
+        "3adf05d7ca74af44df8190b46ecaf95632fa83985476699c6b0b25972de4f3ac",
+        "a5593cf9d1cd8944e8417e961436c5b8957ac14c5ce6ff641c6294da2b08da08",
+        "f9de537fcb1ae6d598a64ddc9376f2051bd62829efd4beb587fd4db58da19bbf"
+      ]
+    },
+    {
+      "query": "迁移宫",
+      "case_id": "v21-027",
+      "expected_total": 33,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-2268626-10142-240fe8042a6b",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "240fe8042a6bccf7bfbf9836e90010f85a6f05602fb2e4654b0e4775ab57219f",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3"
+      ]
+    },
+    {
+      "query": "官禄宫",
+      "case_id": "v21-028",
+      "expected_total": 47,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5699-825bab23327a",
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-23184-dda4cd4ed5c1"
+      ],
+      "expected_sha256": [
+        "825bab23327a40ba01d264f1c78de75dcfc5c40597e4b3cff4e88b23a4b839d5",
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "dda4cd4ed5c10d2767a4b221c361820970142fe4a28f3850ae7174fc4e89515f"
+      ]
+    },
+    {
+      "query": "田宅宫",
+      "case_id": "v21-029",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-9004-92bb29c03d56",
+        "qs-v2-400e8cfe-7913704-23032-919232000743",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71"
+      ],
+      "expected_sha256": [
+        "92bb29c03d56a24c0a54726164ebeddf7d0d6e10ceabb9092bbaef8f92799cdc",
+        "919232000743a874bfb38bda0a47bf895fe4a61f2a802a0ec3e156f9c514ff0e",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87"
+      ]
+    },
+    {
+      "query": "福德宫",
+      "case_id": "v21-030",
+      "expected_total": 21,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e",
+        "qs-v2-400e8cfe-2268626-139-1336990469b8"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b",
+        "1336990469b879b308d33373a70ff737e0d880a9ce91ac85fd65f225ad85c7cb"
+      ]
+    },
+    {
+      "query": "父母宫",
+      "case_id": "v21-031",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-11034-4ba59e567346",
+        "qs-v2-400e8cfe-7913704-11537-81362780c28a"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "4ba59e567346983d6c6ec1fa10d3f221d29de5c2bd0dfb778a394324666d6fae",
+        "81362780c28aa7a34d0017d056d44f0b11a56088c2f2cf6ff0bf000e0410e77c"
+      ]
+    },
+    {
+      "query": "化禄",
+      "case_id": "v21-032",
+      "expected_total": 21,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e",
+        "qs-v2-400e8cfe-7913704-9004-92bb29c03d56"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b",
+        "92bb29c03d56a24c0a54726164ebeddf7d0d6e10ceabb9092bbaef8f92799cdc"
+      ]
+    },
+    {
+      "query": "化权",
+      "case_id": "v21-033",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68"
+      ]
+    },
+    {
+      "query": "化科",
+      "case_id": "v21-034",
+      "expected_total": 10,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-1610-55409050c0bd",
+        "qs-v2-400e8cfe-1963110-4019-4ae797576382",
+        "qs-v2-400e8cfe-1963110-24967-c59bd0b73550"
+      ],
+      "expected_sha256": [
+        "55409050c0bd36477fb0a9689b1ea409d88a36d3d6c67416840af0908effad23",
+        "4ae797576382b4ea1f93963de35d367ff7827a89cd3b6f54a7ade3b367c81471",
+        "c59bd0b73550dee810950a2e7a8ca79ed82b587e8aa9508a213c93bd12d32b32"
+      ]
+    },
+    {
+      "query": "化忌",
+      "case_id": "v21-035",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20314-4c10ae87e2f1",
+        "qs-v2-400e8cfe-7913704-20471-d99dae37586e",
+        "qs-v2-400e8cfe-7913704-20658-7b20bb70db32"
+      ],
+      "expected_sha256": [
+        "4c10ae87e2f1ba23b4b36fb0dd8b88ebb833e3a7bf22f5d83a02db910b746587",
+        "d99dae37586e1ee7fc634571298e752ab04ab723e140f0271d80064054b60965",
+        "7b20bb70db329bc0f1bf8fbedfd463306437e312b39357905455797b858efd49"
+      ]
+    },
+    {
+      "query": "杀破狼",
+      "case_id": "v21-036",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-20609-5812b17f8ab6",
+        "qs-v2-400e8cfe-1963110-30665-50160755f5ab",
+        "qs-v2-400e8cfe-7913704-12355-032d279dcc8b"
+      ],
+      "expected_sha256": [
+        "5812b17f8ab64fb1394e330a346f0b73a672c6284fa01fb89025da57e2a7b90f",
+        "50160755f5ab56212130a6fd4bddcc2537e81f2f51b2590012def77912778d9c",
+        "032d279dcc8bc952772389e78339fc09e321592d572fdb2def2f976f2f6cd1b2"
+      ]
+    },
+    {
+      "query": "机月同梁",
+      "case_id": "v21-037",
+      "expected_total": 2,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5",
+        "qs-v2-400e8cfe-2268626-7603-4e8c98cd7790"
+      ],
+      "expected_sha256": [
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1",
+        "4e8c98cd779029d667e26ef97ab308b39057540e13c834770a3b3f1b7f394b79"
+      ]
+    },
+    {
+      "query": "府相朝垣",
+      "case_id": "v21-038",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-19463-a7dc7b8298fd",
+        "qs-v2-400e8cfe-7913704-23184-dda4cd4ed5c1",
+        "qs-v2-400e8cfe-2268626-6893-f30e3cb9055f"
+      ],
+      "expected_sha256": [
+        "a7dc7b8298fd2eb0ba3352295a03b8eb2c971f486e3867d49d31e41a07e189c4",
+        "dda4cd4ed5c10d2767a4b221c361820970142fe4a28f3850ae7174fc4e89515f",
+        "f30e3cb9055fe67fdadf8b02afa3d5a2fbd8ff3835b69bd3aadcfca793c64b13"
+      ]
+    },
+    {
+      "query": "天機",
+      "case_id": "v21-039",
+      "expected_total": 71,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6049-3f754fbf00be",
+        "qs-v2-400e8cfe-7913704-6321-37d7b724b1a5",
+        "qs-v2-400e8cfe-7913704-6517-62936dd422a8"
+      ],
+      "expected_sha256": [
+        "3f754fbf00beb9114affda16504118fc9b0c4fb932588286bcce179d0d3b1949",
+        "37d7b724b1a5f6bdafca1c34d3a46c1ed4fb425b832e03482e20d68d544f800e",
+        "62936dd422a85e865122bb9e343a6df8718f4ef05ae18663cbea6036636ace28"
+      ]
+    },
+    {
+      "query": "太陽",
+      "case_id": "v21-040",
+      "expected_total": 68,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-7253-f83c1479c59c",
+        "qs-v2-400e8cfe-7913704-7396-c89153d93dae"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "f83c1479c59cb1727edcf8453cf66c935dcae131f4298fa41fccabae812f1042",
+        "c89153d93dae015388b9a3bdba00c0f4e10a1cb88e1f1085d9ad0eb9050c48c2"
+      ]
+    },
+    {
+      "query": "武曲星",
+      "case_id": "v21-041",
+      "expected_total": 83,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-7605-016ac295b633",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "016ac295b633f06089b4809ecb1b714278731fab7dcc8937476605021ed03b17",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "query": "紫微星",
+      "case_id": "v21-042",
+      "expected_total": 93,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-13883-3b052ad73a3a",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-5569-8de048dd393c"
+      ],
+      "expected_sha256": [
+        "3b052ad73a3ab94306e57cd71d55826aabdbe3b323f625e24d6a9ee4748abda1",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "8de048dd393ca665cc78481b4f8b88665eecb6ce0f0cadd304654f1d511b25ca"
+      ]
+    },
+    {
+      "query": "天府星",
+      "case_id": "v21-043",
+      "expected_total": 66,
+      "expected_ids": [
+        "qs-v2-400e8cfe-2268626-13116-431f567d5a58",
+        "qs-v2-400e8cfe-7913704-8624-b69092afb5c4",
+        "qs-v2-400e8cfe-7913704-8928-7f6bcc9ed57a"
+      ],
+      "expected_sha256": [
+        "431f567d5a58a4cac09835d3fdd74065c440d246d858f6620c0d9c1ed07bdedf",
+        "b69092afb5c44065826b8f6a13c31d15910aaaa46f67ba9dfa9ed58ac93e52a3",
+        "7f6bcc9ed57af55c1544263d59127451eeda9a0f6d8a69c57a15f977b2702928"
+      ]
+    },
+    {
+      "query": "太陰星",
+      "case_id": "v21-044",
+      "expected_total": 69,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-22490-7e4ec6ea9bfd",
+        "qs-v2-400e8cfe-1963110-25663-8f56713652a5",
+        "qs-v2-400e8cfe-1963110-39228-d7b9aeeb32db"
+      ],
+      "expected_sha256": [
+        "7e4ec6ea9bfd95df16a66e45cff40725aa752a66d9731b981270408c6e6af740",
+        "8f56713652a541ccdf71071ab38eb0962ea5efe3a030b14a87eb38373f40c7f4",
+        "d7b9aeeb32db0d0623c57bdb0c81b17c0fea22bc54685c26c01b330b85f5c6b1"
+      ]
+    },
+    {
+      "query": "七殺",
+      "case_id": "v21-045",
+      "expected_total": 82,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-12254-30090a31b349",
+        "qs-v2-400e8cfe-2268626-3174-8041cab4f50a"
+      ],
+      "expected_sha256": [
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "30090a31b349ae93e5b14db9569b33d1a9ea99b622aa983b6477701caff1431f",
+        "8041cab4f50a9aae9a70f93172c62f0bf8c32f1d8be2e6d84d52f003a5302f2d"
+      ]
+    },
+    {
+      "query": "破軍",
+      "case_id": "v21-046",
+      "expected_total": 80,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-12355-032d279dcc8b",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "032d279dcc8bc952772389e78339fc09e321592d572fdb2def2f976f2f6cd1b2",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "query": "文昌星",
+      "case_id": "v21-047",
+      "expected_total": 53,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-938-3626f27a55d0",
+        "qs-v2-400e8cfe-1963110-3151-b398117627e8",
+        "qs-v2-400e8cfe-7913704-12854-c6fbd3d074d8"
+      ],
+      "expected_sha256": [
+        "3626f27a55d083b9bc959aae9808ad59536f877269e9b967b4a2bc3cbe276c3e",
+        "b398117627e8ff6e4af1d44944f72cb5842e78e617ddeee537e4426ea1081137",
+        "c6fbd3d074d8f96901e44f84d8185debdf6d479878384d8cee746cf1461e62f7"
+      ]
+    },
+    {
+      "query": "文曲星",
+      "case_id": "v21-048",
+      "expected_total": 42,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-884-2d2c89d6b3d7",
+        "qs-v2-400e8cfe-1963110-966-ea7eecc6a226",
+        "qs-v2-400e8cfe-1963110-31119-41756ec248fc"
+      ],
+      "expected_sha256": [
+        "2d2c89d6b3d7141a9af2121af092f3c6d6d3ebfd266ef64fe88b14801fd8310f",
+        "ea7eecc6a226051d49c868108ccb277cfbd9642c6efbce8afe2b062906fd06f7",
+        "41756ec248fc962f66142183dbfd4b35aec7d82f3da0e8082390695f5a6b559a"
+      ]
+    },
+    {
+      "query": "妻宫",
+      "case_id": "v21-049",
+      "expected_total": 19,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3"
+      ]
+    },
+    {
+      "query": "奴仆宫",
+      "case_id": "v21-050",
+      "expected_total": 18,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-1761-a5593cf9d1cd",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71"
+      ],
+      "expected_sha256": [
+        "a5593cf9d1cd8944e8417e961436c5b8957ac14c5ce6ff641c6294da2b08da08",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87"
+      ]
+    },
+    {
+      "query": "事业宫",
+      "case_id": "v21-051",
+      "expected_total": 47,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5699-825bab23327a",
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-23184-dda4cd4ed5c1"
+      ],
+      "expected_sha256": [
+        "825bab23327a40ba01d264f1c78de75dcfc5c40597e4b3cff4e88b23a4b839d5",
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "dda4cd4ed5c10d2767a4b221c361820970142fe4a28f3850ae7174fc4e89515f"
+      ]
+    },
+    {
+      "query": "子息宫",
+      "case_id": "v21-052",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20658-7b20bb70db32",
+        "qs-v2-400e8cfe-1963110-39228-d7b9aeeb32db",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a"
+      ],
+      "expected_sha256": [
+        "7b20bb70db329bc0f1bf8fbedfd463306437e312b39357905455797b858efd49",
+        "d7b9aeeb32db0d0623c57bdb0c81b17c0fea22bc54685c26c01b330b85f5c6b1",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3"
+      ]
+    },
+    {
+      "query": "化祿",
+      "case_id": "v21-053",
+      "expected_total": 21,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e",
+        "qs-v2-400e8cfe-7913704-9004-92bb29c03d56"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b",
+        "92bb29c03d56a24c0a54726164ebeddf7d0d6e10ceabb9092bbaef8f92799cdc"
+      ]
+    },
+    {
+      "query": "化權",
+      "case_id": "v21-054",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68"
+      ]
+    },
+    {
+      "query": "祿存",
+      "case_id": "v21-055",
+      "expected_total": 72,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-14383-40bce6edf96a",
+        "qs-v2-400e8cfe-7913704-14602-de3396db9404",
+        "qs-v2-400e8cfe-7913704-14697-832ea848a36f"
+      ],
+      "expected_sha256": [
+        "40bce6edf96a35a32348e1102db27746223fe218adf283bdafd20da7b123beb1",
+        "de3396db9404638dd2d90e1eba1e4d4c7d3841b3753e4cd2ffaf77a308e4928d",
+        "832ea848a36f33d4979a4eb282c7f60f67b129215e1f1362abaddaeaa4c1f817"
+      ]
+    },
+    {
+      "query": "天馬",
+      "case_id": "v21-056",
+      "expected_total": 11,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-4318-6c125e4137b7",
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5",
+        "qs-v2-400e8cfe-1963110-1194-56f5dd23097f"
+      ],
+      "expected_sha256": [
+        "6c125e4137b767ffbc7ebcd2254fd47ad33a763d46e4915d26088e2d57ac0a9e",
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1",
+        "56f5dd23097fbf8cabf38f6179ebf66552fdb9dc20d41f4ff6af87ab91b262f3"
+      ]
+    },
+    {
+      "stars": "紫微",
+      "case_id": "v21-057",
+      "expected_total": 93,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-23184-dda4cd4ed5c1",
+        "qs-v2-400e8cfe-1963110-20326-1db49f4984e7",
+        "qs-v2-400e8cfe-1963110-20507-74bdd69dd1ee"
+      ],
+      "expected_sha256": [
+        "dda4cd4ed5c10d2767a4b221c361820970142fe4a28f3850ae7174fc4e89515f",
+        "1db49f4984e7267b7c8f0aef7b7188a5b49ae7f0c03531e86d6435d1a941e4c8",
+        "74bdd69dd1eec3528b1cf8930af25c3d628071f561e8f2c1074cf44e6eee5a31"
+      ]
+    },
+    {
+      "stars": "天机",
+      "case_id": "v21-058",
+      "expected_total": 71,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20425-f6ac24129633",
+        "qs-v2-400e8cfe-7913704-20611-4a4401bc9521",
+        "qs-v2-400e8cfe-1963110-21074-211bdeb50eda"
+      ],
+      "expected_sha256": [
+        "f6ac24129633ea67809fb95c30e7fdd458f6ff35ac295e00eaac9c2dd67d2285",
+        "4a4401bc9521762b65be533f8593679486b81bd313996a779c7e0d578711dd7d",
+        "211bdeb50eda096484fadd3ccdbfe8109c9da0077960b7751d775671fb018e6f"
+      ]
+    },
+    {
+      "stars": "太阳",
+      "case_id": "v21-059",
+      "expected_total": 68,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-23032-919232000743",
+        "qs-v2-400e8cfe-1963110-21973-9d5f1f60b1f7",
+        "qs-v2-400e8cfe-1963110-22114-1136a68356cc"
+      ],
+      "expected_sha256": [
+        "919232000743a874bfb38bda0a47bf895fe4a61f2a802a0ec3e156f9c514ff0e",
+        "9d5f1f60b1f7b24411cd2b3d0594c88e9773bd324d58a29b45a8e6a422441f2a",
+        "1136a68356cc7f384f93541e50d27315f9b36e92514f21c52afa0c201346d2fa"
+      ]
+    },
+    {
+      "stars": "武曲",
+      "case_id": "v21-060",
+      "expected_total": 83,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-22572-64e41b87e9c7",
+        "qs-v2-400e8cfe-1963110-22777-a5452be6576e",
+        "qs-v2-400e8cfe-2268626-9046-f6e81a660dc7"
+      ],
+      "expected_sha256": [
+        "64e41b87e9c78d0e4d28d99c398930887703dece9fa72bb274de1e380eec2034",
+        "a5452be6576ea824faa294ce21feaf58f27a4635bd5d8fe06250aa263a9f40b8",
+        "f6e81a660dc7e9fd88aecc7b7cfa7deb597c620415feb94af98dc2502c77d4e3"
+      ]
+    },
+    {
+      "stars": "天同",
+      "case_id": "v21-061",
+      "expected_total": 59,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-23220-dd5bba45e9c9",
+        "qs-v2-400e8cfe-1963110-23362-20c587a573af",
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e"
+      ],
+      "expected_sha256": [
+        "dd5bba45e9c920ee11874aa0dc556efcaae525afa51b23323881ba01738459e0",
+        "20c587a573af7ec33573b7e48d8bd26fc9c36aba6a6f58d237e7ffeaad99cfea",
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b"
+      ]
+    },
+    {
+      "stars": "廉贞",
+      "case_id": "v21-062",
+      "expected_total": 83,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-24070-7ad88482801b",
+        "qs-v2-400e8cfe-1963110-24212-b31923ddbfa7",
+        "qs-v2-400e8cfe-1963110-24314-36fabcc44660"
+      ],
+      "expected_sha256": [
+        "7ad88482801bb1aa09cbc878077657a39ea3310a7783aecfde7b33d16b30443b",
+        "b31923ddbfa7ddd075de3894a3cb4a73c0a9a45116e67ea8b87e37f2fb722e55",
+        "36fabcc44660716f4eb15e9524e0a56fccbc3950b6cba1e87b5b6c0868907483"
+      ]
+    },
+    {
+      "stars": "天府",
+      "case_id": "v21-063",
+      "expected_total": 66,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-24762-bd52e1dc52f8",
+        "qs-v2-400e8cfe-7913704-8624-b69092afb5c4",
+        "qs-v2-400e8cfe-7913704-8928-7f6bcc9ed57a"
+      ],
+      "expected_sha256": [
+        "bd52e1dc52f82f60f4f64090043317895098dacc3da3b2362e5a3bac1714ce4c",
+        "b69092afb5c44065826b8f6a13c31d15910aaaa46f67ba9dfa9ed58ac93e52a3",
+        "7f6bcc9ed57af55c1544263d59127451eeda9a0f6d8a69c57a15f977b2702928"
+      ]
+    },
+    {
+      "stars": "太阴",
+      "case_id": "v21-064",
+      "expected_total": 69,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-21045-8c9342160f0b",
+        "qs-v2-400e8cfe-1963110-25380-b1925355173e",
+        "qs-v2-400e8cfe-1963110-25561-d4836e3030b7"
+      ],
+      "expected_sha256": [
+        "8c9342160f0b08798d017b4c655ee9950b89cd92d6ef842f768d853de0edcd28",
+        "b1925355173e02f2a656374571b2be05eb3b91486c28ab253b2a5f6df7496eb7",
+        "d4836e3030b714f5c9a1c77b7248971dec9be691571bbd002c8aee1d8c616614"
+      ]
+    },
+    {
+      "stars": "贪狼",
+      "case_id": "v21-065",
+      "expected_total": 87,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20759-0741f12aee7a",
+        "qs-v2-400e8cfe-1963110-26132-1cea7f74995a",
+        "qs-v2-400e8cfe-1963110-26274-63502e1b0ea9"
+      ],
+      "expected_sha256": [
+        "0741f12aee7aa082dd869caadb6447516b383ba44f5907a4adef4b3759eba837",
+        "1cea7f74995aab09bb80a5a594d793c08cfc06f0a23bc7a58613ff8b3f97d5c6",
+        "63502e1b0ea96b3b2a95ce76917aacd9f6e0270a9accee564ecd8e3e3d464e6e"
+      ]
+    },
+    {
+      "stars": "巨门",
+      "case_id": "v21-066",
+      "expected_total": 71,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20051-1b7c7c6c7041",
+        "qs-v2-400e8cfe-1963110-26954-c48be31f375a",
+        "qs-v2-400e8cfe-1963110-27096-26420d452b6c"
+      ],
+      "expected_sha256": [
+        "1b7c7c6c704170ae61610785e745a8167e24cc7e8fc01666d11078a34563db59",
+        "c48be31f375ae46689eba16c68891fd288fe3980236733740eeec0c63285c949",
+        "26420d452b6c1a07e647a3f617268dff67775f65fe737388da7cb25d542d59c4"
+      ]
+    },
+    {
+      "stars": "天相",
+      "case_id": "v21-067",
+      "expected_total": 65,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-27619-516957354235",
+        "qs-v2-400e8cfe-1963110-27863-749103234861",
+        "qs-v2-400e8cfe-7913704-10628-715f39860b39"
+      ],
+      "expected_sha256": [
+        "516957354235174f4d2541f51a24c16c6fc441a0363a4b5ad1ff5b2c31df0ac1",
+        "749103234861721366fb8dd58137d5382a49ed4a7baf1ae8e6849f31ca162c00",
+        "715f39860b3942b74673586623d0bcba9c5c0f557e6caa7ceeeac4a91359dd13"
+      ]
+    },
+    {
+      "stars": "天梁",
+      "case_id": "v21-068",
+      "expected_total": 62,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-28309-b8b615d62228",
+        "qs-v2-400e8cfe-1963110-28489-d665963f06d2",
+        "qs-v2-400e8cfe-7913704-11034-4ba59e567346"
+      ],
+      "expected_sha256": [
+        "b8b615d622286d4216918d897d992edfc9f5ae018ac02ea1e15a79fdd78d787f",
+        "d665963f06d2921d57e8537ec50a1d88c070622b0b08e3aad01c5d7c357a0511",
+        "4ba59e567346983d6c6ec1fa10d3f221d29de5c2bd0dfb778a394324666d6fae"
+      ]
+    },
+    {
+      "stars": "七杀",
+      "case_id": "v21-069",
+      "expected_total": 82,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-20796-ed271f9800f0",
+        "qs-v2-400e8cfe-1963110-28995-91fd5fd2de13",
+        "qs-v2-400e8cfe-1963110-29137-5bff6ff903e2"
+      ],
+      "expected_sha256": [
+        "ed271f9800f0a174c13ac448630d27cbda17b5a4873a22c239c50db60ce1784a",
+        "91fd5fd2de1377dc7db272c8813ecef1123671762195a13aa8a0ba63e878feb8",
+        "5bff6ff903e29aded54588c9edcf9aafa443b176c560526426fe4463d74c09cf"
+      ]
+    },
+    {
+      "stars": "破军",
+      "case_id": "v21-070",
+      "expected_total": 80,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-27761-e93ca92a6e85",
+        "qs-v2-400e8cfe-1963110-29720-b65d8319b21a",
+        "qs-v2-400e8cfe-1963110-29901-2481f18603b4"
+      ],
+      "expected_sha256": [
+        "e93ca92a6e85ef0fcc03f7a40f635a4fab04123392a0454c0ef54f76572631b1",
+        "b65d8319b21a66f81cd67bc2acb735b63b7dd33cce0d790efab1e2339340cfea",
+        "2481f18603b4a80d40840ea3b4d7d7ed2ae1072c30de9664c7c4dfd5bf202e02"
+      ]
+    },
+    {
+      "palace": "命宫",
+      "case_id": "v21-071",
+      "expected_total": 165,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1"
+      ]
+    },
+    {
+      "palace": "兄弟宫",
+      "case_id": "v21-072",
+      "expected_total": 16,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-6321-37d7b724b1a5"
+      ],
+      "expected_sha256": [
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "37d7b724b1a5f6bdafca1c34d3a46c1ed4fb425b832e03482e20d68d544f800e"
+      ]
+    },
+    {
+      "palace": "夫妻宫",
+      "case_id": "v21-073",
+      "expected_total": 19,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3071-59f04ce42a5e",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "59f04ce42a5ed214f77187cdadb83ea7fd5cab9739024eee7eac29a1e2f2e8e5",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555"
+      ]
+    },
+    {
+      "palace": "子女宫",
+      "case_id": "v21-074",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-8624-b69092afb5c4",
+        "qs-v2-400e8cfe-7913704-9482-9ea0bf065ba7"
+      ],
+      "expected_sha256": [
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "b69092afb5c44065826b8f6a13c31d15910aaaa46f67ba9dfa9ed58ac93e52a3",
+        "9ea0bf065ba757fed1d9e6b9bd3e7a70851a15930f1ea582c4bd9719f566ce53"
+      ]
+    },
+    {
+      "palace": "财帛宫",
+      "case_id": "v21-075",
+      "expected_total": 30,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970"
+      ],
+      "expected_sha256": [
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f"
+      ]
+    },
+    {
+      "palace": "疾厄宫",
+      "case_id": "v21-076",
+      "expected_total": 26,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3071-59f04ce42a5e",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "59f04ce42a5ed214f77187cdadb83ea7fd5cab9739024eee7eac29a1e2f2e8e5",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87"
+      ]
+    },
+    {
+      "palace": "迁移宫",
+      "case_id": "v21-077",
+      "expected_total": 33,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555"
+      ]
+    },
+    {
+      "palace": "交友宫",
+      "case_id": "v21-078",
+      "expected_total": 18,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3"
+      ]
+    },
+    {
+      "palace": "官禄宫",
+      "case_id": "v21-079",
+      "expected_total": 47,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555"
+      ]
+    },
+    {
+      "palace": "田宅宫",
+      "case_id": "v21-080",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71",
+        "qs-v2-400e8cfe-7913704-5025-45727884525a",
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970"
+      ],
+      "expected_sha256": [
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87",
+        "45727884525a5a1f3cbd39e95502ed09d35d90ad31fef6fd20aa4bb71cf0bda3",
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f"
+      ]
+    },
+    {
+      "palace": "福德宫",
+      "case_id": "v21-081",
+      "expected_total": 21,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-603-dd355d684110",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-3383-b73028391b71"
+      ],
+      "expected_sha256": [
+        "dd355d6841102d51392fdd84a34a961012ead29cae2d4401203c43c788cd076e",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "b73028391b71f208882e60b2a60626b78f087d4a3a2d4d094340526c7caafb87"
+      ]
+    },
+    {
+      "palace": "父母宫",
+      "case_id": "v21-082",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f"
+      ]
+    },
+    {
+      "sihua": "化禄",
+      "case_id": "v21-083",
+      "expected_total": 21,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-8035-8d5bc36da39e",
+        "qs-v2-400e8cfe-7913704-9004-92bb29c03d56"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "8d5bc36da39e92cf1dd0178aaf1e59e14ab099eed538d4fb17f7dbffee08dd1b",
+        "92bb29c03d56a24c0a54726164ebeddf7d0d6e10ceabb9092bbaef8f92799cdc"
+      ]
+    },
+    {
+      "sihua": "化权",
+      "case_id": "v21-084",
+      "expected_total": 13,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-15100-143b30f06654"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "143b30f06654d6b04fb3aab32ebad15b3a9c84ec916f7c72e724a136d16d1204"
+      ]
+    },
+    {
+      "sihua": "化科",
+      "case_id": "v21-085",
+      "expected_total": 9,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-15227-6d6e8e0bb07c",
+        "qs-v2-400e8cfe-1963110-1610-55409050c0bd",
+        "qs-v2-400e8cfe-1963110-4019-4ae797576382"
+      ],
+      "expected_sha256": [
+        "6d6e8e0bb07c01c731166610a9a6abe7e612d40676d3cdc7ae91ca62f4f2184b",
+        "55409050c0bd36477fb0a9689b1ea409d88a36d3d6c67416840af0908effad23",
+        "4ae797576382b4ea1f93963de35d367ff7827a89cd3b6f54a7ade3b367c81471"
+      ]
+    },
+    {
+      "sihua": "化忌",
+      "case_id": "v21-086",
+      "expected_total": 24,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-15329-4256700b9417",
+        "qs-v2-400e8cfe-7913704-20314-4c10ae87e2f1",
+        "qs-v2-400e8cfe-7913704-20471-d99dae37586e"
+      ],
+      "expected_sha256": [
+        "4256700b941758f70ddd370243c744ca8e8391b3453ff73c815ee2177fb2205f",
+        "4c10ae87e2f1ba23b4b36fb0dd8b88ebb833e3a7bf22f5d83a02db910b746587",
+        "d99dae37586e1ee7fc634571298e752ab04ab723e140f0271d80064054b60965"
+      ]
+    },
+    {
+      "pattern": "杀破狼",
+      "case_id": "v21-087",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-12355-032d279dcc8b",
+        "qs-v2-400e8cfe-1963110-20609-5812b17f8ab6",
+        "qs-v2-400e8cfe-1963110-30665-50160755f5ab"
+      ],
+      "expected_sha256": [
+        "032d279dcc8bc952772389e78339fc09e321592d572fdb2def2f976f2f6cd1b2",
+        "5812b17f8ab64fb1394e330a346f0b73a672c6284fa01fb89025da57e2a7b90f",
+        "50160755f5ab56212130a6fd4bddcc2537e81f2f51b2590012def77912778d9c"
+      ]
+    },
+    {
+      "pattern": "机月同梁",
+      "case_id": "v21-088",
+      "expected_total": 2,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5",
+        "qs-v2-400e8cfe-2268626-7603-4e8c98cd7790"
+      ],
+      "expected_sha256": [
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1",
+        "4e8c98cd779029d667e26ef97ab308b39057540e13c834770a3b3f1b7f394b79"
+      ]
+    },
+    {
+      "pattern": "府相朝垣",
+      "case_id": "v21-089",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-19463-a7dc7b8298fd",
+        "qs-v2-400e8cfe-7913704-23184-dda4cd4ed5c1",
+        "qs-v2-400e8cfe-2268626-6893-f30e3cb9055f"
+      ],
+      "expected_sha256": [
+        "a7dc7b8298fd2eb0ba3352295a03b8eb2c971f486e3867d49d31e41a07e189c4",
+        "dda4cd4ed5c10d2767a4b221c361820970142fe4a28f3850ae7174fc4e89515f",
+        "f30e3cb9055fe67fdadf8b02afa3d5a2fbd8ff3835b69bd3aadcfca793c64b13"
+      ]
+    },
+    {
+      "stars": "紫微,天府",
+      "case_id": "v21-090",
+      "expected_total": 47,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5880-c8b5bfc2106f",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "c8b5bfc2106f6a40228730a6c33d4f0b680c7d1c8bce4b7ef90afc99626a733f",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "stars": "天机,太阴",
+      "case_id": "v21-091",
+      "expected_total": 38,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-3071-59f04ce42a5e",
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86",
+        "qs-v2-400e8cfe-7913704-21632-b97e70689e4d"
+      ],
+      "expected_sha256": [
+        "59f04ce42a5ed214f77187cdadb83ea7fd5cab9739024eee7eac29a1e2f2e8e5",
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68",
+        "b97e70689e4dc81108e4e2f756d26f96292c700639c4455fa19616f65ca58733"
+      ]
+    },
+    {
+      "stars": "武曲,天相",
+      "case_id": "v21-092",
+      "expected_total": 36,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-7605-016ac295b633",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "016ac295b633f06089b4809ecb1b714278731fab7dcc8937476605021ed03b17",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "stars": "廉贞,贪狼",
+      "case_id": "v21-093",
+      "expected_total": 39,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-9482-9ea0bf065ba7",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "9ea0bf065ba757fed1d9e6b9bd3e7a70851a15930f1ea582c4bd9719f566ce53",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "stars": "紫微,天府,天相",
+      "case_id": "v21-094",
+      "expected_total": 34,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5880-c8b5bfc2106f",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24",
+        "qs-v2-400e8cfe-7913704-2483-967c04aee78e"
+      ],
+      "expected_sha256": [
+        "c8b5bfc2106f6a40228730a6c33d4f0b680c7d1c8bce4b7ef90afc99626a733f",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d",
+        "967c04aee78e83121f8c07b30d2dbbe7c6c497cf25d3c14dd7d38aed3c60a776"
+      ]
+    },
+    {
+      "stars": "天机,太阴,天同,天梁",
+      "case_id": "v21-095",
+      "expected_total": 26,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86",
+        "qs-v2-400e8cfe-7913704-22109-5be716b82ebc",
+        "qs-v2-400e8cfe-7913704-22490-7e4ec6ea9bfd"
+      ],
+      "expected_sha256": [
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68",
+        "5be716b82ebc046841778340b97b566a4141bcbb11e3ea5ead53179d14019692",
+        "7e4ec6ea9bfd95df16a66e45cff40725aa752a66d9731b981270408c6e6af740"
+      ]
+    },
+    {
+      "stars": "天機,太陰",
+      "case_id": "v21-096",
+      "expected_total": 38,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-3071-59f04ce42a5e",
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86",
+        "qs-v2-400e8cfe-7913704-21632-b97e70689e4d"
+      ],
+      "expected_sha256": [
+        "59f04ce42a5ed214f77187cdadb83ea7fd5cab9739024eee7eac29a1e2f2e8e5",
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68",
+        "b97e70689e4dc81108e4e2f756d26f96292c700639c4455fa19616f65ca58733"
+      ]
+    },
+    {
+      "stars": "紫微星,天府星",
+      "case_id": "v21-097",
+      "expected_total": 47,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-5880-c8b5bfc2106f",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-1678-4038b9200d24"
+      ],
+      "expected_sha256": [
+        "c8b5bfc2106f6a40228730a6c33d4f0b680c7d1c8bce4b7ef90afc99626a733f",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "4038b9200d24cee483d418fea2815d7200bf7541a94d01c16e191becf8c4e87d"
+      ]
+    },
+    {
+      "stars": "紫微",
+      "palace": "命宫",
+      "case_id": "v21-098",
+      "expected_total": 25,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-20326-1db49f4984e7",
+        "qs-v2-400e8cfe-1963110-20507-74bdd69dd1ee",
+        "qs-v2-400e8cfe-1963110-20609-5812b17f8ab6"
+      ],
+      "expected_sha256": [
+        "1db49f4984e7267b7c8f0aef7b7188a5b49ae7f0c03531e86d6435d1a941e4c8",
+        "74bdd69dd1eec3528b1cf8930af25c3d628071f561e8f2c1074cf44e6eee5a31",
+        "5812b17f8ab64fb1394e330a346f0b73a672c6284fa01fb89025da57e2a7b90f"
+      ]
+    },
+    {
+      "stars": "天机",
+      "palace": "官禄宫",
+      "case_id": "v21-099",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-3709-6860fa2b3ebe",
+        "qs-v2-400e8cfe-1963110-44439-92c418f4aca0",
+        "qs-v2-400e8cfe-2268626-4651-b2f9e342f54f"
+      ],
+      "expected_sha256": [
+        "6860fa2b3ebed52c339f52f61a0f79c6001c2cae719eaee6f0ba36830f76297d",
+        "92c418f4aca0bc8fab7f5c4152fd2941341f186297b8fd03372b769b371321dd",
+        "b2f9e342f54f530031971a0494acd17ce52c2df1e3bdb73ff69d7bfec85aa4ac"
+      ]
+    },
+    {
+      "stars": "天府",
+      "palace": "财帛宫",
+      "case_id": "v21-100",
+      "expected_total": 10,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-8624-b69092afb5c4",
+        "qs-v2-400e8cfe-7913704-7605-016ac295b633",
+        "qs-v2-400e8cfe-7913704-12355-032d279dcc8b"
+      ],
+      "expected_sha256": [
+        "b69092afb5c44065826b8f6a13c31d15910aaaa46f67ba9dfa9ed58ac93e52a3",
+        "016ac295b633f06089b4809ecb1b714278731fab7dcc8937476605021ed03b17",
+        "032d279dcc8bc952772389e78339fc09e321592d572fdb2def2f976f2f6cd1b2"
+      ]
+    },
+    {
+      "stars": "太阳",
+      "palace": "夫妻宫",
+      "case_id": "v21-101",
+      "expected_total": 6,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-6644-317fd36b7970",
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0"
+      ],
+      "expected_sha256": [
+        "317fd36b7970e8fceb2652f5fb4a8d074125ad6afa271c5e35113f06a6550e1f",
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555"
+      ]
+    },
+    {
+      "stars": "廉贞",
+      "sihua": "化禄",
+      "case_id": "v21-102",
+      "expected_total": 7,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-13065-6332699f731b",
+        "qs-v2-400e8cfe-7913704-17643-370927e84fb5",
+        "qs-v2-400e8cfe-7913704-19463-a7dc7b8298fd"
+      ],
+      "expected_sha256": [
+        "6332699f731b7dcda00bf5ee40dba6f59d7eddb28839de54f7003a69dd65aa08",
+        "370927e84fb541141a22747d4604766ffbb1e70a5aa3c548060b4e74f78bd1e1",
+        "a7dc7b8298fd2eb0ba3352295a03b8eb2c971f486e3867d49d31e41a07e189c4"
+      ]
+    },
+    {
+      "stars": "紫微",
+      "sihua": "化权",
+      "case_id": "v21-103",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-2268626-6287-94fc46349592",
+        "qs-v2-400e8cfe-7913704-11685-3320060c2e1a",
+        "qs-v2-400e8cfe-7913704-21232-1939618b1d86"
+      ],
+      "expected_sha256": [
+        "94fc4634959237b82d7a1900c8e72957902311b44e61abc1d35150308e2b68c2",
+        "3320060c2e1a12a0eb37ae6a9402e1f6b8031622cff8452c48ce16c33bad9112",
+        "1939618b1d86f19b354239ab507606ebacf3f2878f23d09fa6180a88ac5fce68"
+      ]
+    },
+    {
+      "stars": "天机",
+      "sihua": "化科",
+      "case_id": "v21-104",
+      "expected_total": 0,
+      "expected_ids": [],
+      "expected_sha256": []
+    },
+    {
+      "stars": "太阴",
+      "sihua": "化忌",
+      "case_id": "v21-105",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-1963110-21372-1b8339e3cecc",
+        "qs-v2-400e8cfe-1963110-36452-e020d5647883",
+        "qs-v2-400e8cfe-1963110-41682-f9de537fcb1a"
+      ],
+      "expected_sha256": [
+        "1b8339e3cecc1703437ca4c501e4dd2f631c56bd4d67fe2e77ecf735ee331de6",
+        "e020d5647883eda6dd4b0c0c785a62e5c05e24d0ae7a1ccab2a638b42eccce58",
+        "f9de537fcb1ae6d598a64ddc9376f2051bd62829efd4beb587fd4db58da19bbf"
+      ]
+    },
+    {
+      "query": "量子隧穿",
+      "case_id": "v21-106",
+      "expected_total": 0,
+      "expected_ids": [],
+      "expected_sha256": []
+    },
+    {
+      "stars": "虚构星曜",
+      "case_id": "v21-107",
+      "expected_total": 0,
+      "expected_ids": [],
+      "expected_sha256": []
+    },
+    {
+      "query": "太陽會文昌於官祿",
+      "phrase": true,
+      "case_id": "v21-108",
+      "expected_total": 2,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-854-6a55a0bc1b5a",
+        "qs-v2-400e8cfe-7913704-3855-fe1b9cbd68e0"
+      ],
+      "expected_sha256": [
+        "6a55a0bc1b5a9007c2cc75778ab5b713cca43eda3a842d41ce657e595238b5e3",
+        "fe1b9cbd68e041a22146df04987c9b079d7f0986fbab0c18e511b52a89734555"
+      ]
+    },
+    {
+      "query": "天机",
+      "book": "gusuifu",
+      "case_id": "v21-109",
+      "expected_total": 3,
+      "expected_ids": [
+        "qs-v2-400e8cfe-7913704-19463-a7dc7b8298fd",
+        "qs-v2-400e8cfe-7913704-20425-f6ac24129633",
+        "qs-v2-400e8cfe-7913704-20611-4a4401bc9521"
+      ],
+      "expected_sha256": [
+        "a7dc7b8298fd2eb0ba3352295a03b8eb2c971f486e3867d49d31e41a07e189c4",
+        "f6ac24129633ea67809fb95c30e7fdd458f6ff35ac295e00eaac9c2dd67d2285",
+        "4a4401bc9521762b65be533f8593679486b81bd313996a779c7e0d578711dd7d"
+      ]
+    }
+  ]
+}

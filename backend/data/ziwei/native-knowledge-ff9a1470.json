@@ -1,0 +1,2572 @@
+{
+  "version": "native-knowledge/1",
+  "upstream_commit": "ff9a1470ebe652e57b9d690f5d01db9a04f47aae",
+  "source_files": {
+    "services/ziwei/lib/ziwei/algorithm.ts": "18a85a569c6ef942db8b02d2a0dca035bca0f13a369b0088aec1e3f513309d15",
+    "services/ziwei/lib/ziwei/patterns.ts": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6",
+    "services/ziwei/lib/ziwei/sihua.ts": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf",
+    "services/ziwei/lib/ziwei/constants.ts": "02f190b8e2718c202de239d57a7e26e0b7b8e1f5155ddce1dbfe92ca1d6eec4e",
+    "services/ziwei/lib/ziwei/types.ts": "1b906035368cebc2e6a9dd90372b8b097421e8687752c7278d069b8c5451e755",
+    "services/ziwei/lib/ziwei/yunxian-context.ts": "81d7d55a34d885d4a07e2027a27f4ff3944b28baa054b0c58cd88c8741c3207b"
+  },
+  "stems": [
+    "甲",
+    "乙",
+    "丙",
+    "丁",
+    "戊",
+    "己",
+    "庚",
+    "辛",
+    "壬",
+    "癸"
+  ],
+  "major_stars": [
+    "紫微",
+    "天机",
+    "太阳",
+    "武曲",
+    "天同",
+    "廉贞",
+    "天府",
+    "太阴",
+    "贪狼",
+    "巨门",
+    "天相",
+    "天梁",
+    "七杀",
+    "破军"
+  ],
+  "placement_groups": [
+    {
+      "name": "紫微系",
+      "stars": [
+        "紫微",
+        "天机",
+        "太阳",
+        "武曲",
+        "天同",
+        "廉贞"
+      ],
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/algorithm.ts",
+        "line": 35,
+        "normalized_lf_sha256": "18a85a569c6ef942db8b02d2a0dca035bca0f13a369b0088aec1e3f513309d15"
+      },
+      "note": "源码排布分组注释；与古籍北斗/南斗/中天口径分开，不作为原典定义"
+    },
+    {
+      "name": "天府系",
+      "stars": [
+        "天府",
+        "太阴",
+        "贪狼",
+        "巨门",
+        "天相",
+        "天梁",
+        "七杀",
+        "破军"
+      ],
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/algorithm.ts",
+        "line": 47,
+        "normalized_lf_sha256": "18a85a569c6ef942db8b02d2a0dca035bca0f13a369b0088aec1e3f513309d15"
+      },
+      "note": "源码排布分组注释；与古籍北斗/南斗/中天口径分开，不作为原典定义"
+    }
+  ],
+  "transformations": [
+    {
+      "stem": "甲",
+      "stem_index": 0,
+      "transformation": "化禄",
+      "star": "廉贞",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "甲",
+      "stem_index": 0,
+      "transformation": "化权",
+      "star": "破军",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "甲",
+      "stem_index": 0,
+      "transformation": "化科",
+      "star": "武曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "甲",
+      "stem_index": 0,
+      "transformation": "化忌",
+      "star": "太阳",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "乙",
+      "stem_index": 1,
+      "transformation": "化禄",
+      "star": "天机",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "乙",
+      "stem_index": 1,
+      "transformation": "化权",
+      "star": "天梁",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "乙",
+      "stem_index": 1,
+      "transformation": "化科",
+      "star": "紫微",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "乙",
+      "stem_index": 1,
+      "transformation": "化忌",
+      "star": "太阴",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丙",
+      "stem_index": 2,
+      "transformation": "化禄",
+      "star": "天同",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丙",
+      "stem_index": 2,
+      "transformation": "化权",
+      "star": "天机",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丙",
+      "stem_index": 2,
+      "transformation": "化科",
+      "star": "文昌",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丙",
+      "stem_index": 2,
+      "transformation": "化忌",
+      "star": "廉贞",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丁",
+      "stem_index": 3,
+      "transformation": "化禄",
+      "star": "太阴",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丁",
+      "stem_index": 3,
+      "transformation": "化权",
+      "star": "天同",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丁",
+      "stem_index": 3,
+      "transformation": "化科",
+      "star": "天机",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "丁",
+      "stem_index": 3,
+      "transformation": "化忌",
+      "star": "巨门",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "戊",
+      "stem_index": 4,
+      "transformation": "化禄",
+      "star": "贪狼",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "戊",
+      "stem_index": 4,
+      "transformation": "化权",
+      "star": "太阴",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "戊",
+      "stem_index": 4,
+      "transformation": "化科",
+      "star": "右弼",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "戊",
+      "stem_index": 4,
+      "transformation": "化忌",
+      "star": "天机",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "己",
+      "stem_index": 5,
+      "transformation": "化禄",
+      "star": "武曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "己",
+      "stem_index": 5,
+      "transformation": "化权",
+      "star": "贪狼",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "己",
+      "stem_index": 5,
+      "transformation": "化科",
+      "star": "天梁",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "己",
+      "stem_index": 5,
+      "transformation": "化忌",
+      "star": "文曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "庚",
+      "stem_index": 6,
+      "transformation": "化禄",
+      "star": "太阳",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "庚",
+      "stem_index": 6,
+      "transformation": "化权",
+      "star": "武曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "庚",
+      "stem_index": 6,
+      "transformation": "化科",
+      "star": "太阴",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "庚",
+      "stem_index": 6,
+      "transformation": "化忌",
+      "star": "天同",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "辛",
+      "stem_index": 7,
+      "transformation": "化禄",
+      "star": "巨门",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "辛",
+      "stem_index": 7,
+      "transformation": "化权",
+      "star": "太阳",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "辛",
+      "stem_index": 7,
+      "transformation": "化科",
+      "star": "文曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "辛",
+      "stem_index": 7,
+      "transformation": "化忌",
+      "star": "文昌",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "壬",
+      "stem_index": 8,
+      "transformation": "化禄",
+      "star": "天梁",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "壬",
+      "stem_index": 8,
+      "transformation": "化权",
+      "star": "紫微",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "壬",
+      "stem_index": 8,
+      "transformation": "化科",
+      "star": "左辅",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "壬",
+      "stem_index": 8,
+      "transformation": "化忌",
+      "star": "武曲",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "癸",
+      "stem_index": 9,
+      "transformation": "化禄",
+      "star": "破军",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "癸",
+      "stem_index": 9,
+      "transformation": "化权",
+      "star": "巨门",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "癸",
+      "stem_index": 9,
+      "transformation": "化科",
+      "star": "太阴",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    },
+    {
+      "stem": "癸",
+      "stem_index": 9,
+      "transformation": "化忌",
+      "star": "贪狼",
+      "status": "computed",
+      "relation_type": "source_reference",
+      "data_kind": "native_rule_mapping",
+      "extraction_status": "candidate",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/sihua.ts",
+        "symbol": "getSiHuaByStem",
+        "normalized_lf_sha256": "32600c0e77a3472196d14f670f569e4748205f4164996e009a8c13958bdf60cf"
+      },
+      "license": "MIT code"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "君臣庆会",
+      "function_name": "detectJunChenQingHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 114,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "紫微入命",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 121,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "左辅右弼同会三方四正",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 121,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再会文昌或文曲",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 124,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "魁钺贵人加照",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 125,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "紫微化权",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 126,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "地空地劫双夹会照（紫微忌空劫）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 127,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "紫府同宫",
+      "function_name": "detectZiFu",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 140,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [
+          {
+            "text": "左辅右弼同会",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 152,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "再会昌曲",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 153,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "紫府宫坐空劫（破紫府之贵气）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 154,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "紫府宫见双煞同坐",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 155,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "府相朝垣",
+      "function_name": "detectFuXiangChaoYuan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 170,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "天府坐命三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 178,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "天相坐命三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 178,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "两星不同宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 178,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "命宫见禄",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 181,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "再会左辅",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 182,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "命宫坐煞星",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 183,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "三方四正煞星过多",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 184,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "阳梁昌禄",
+      "function_name": "detectYangLiangChangLu",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 197,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "太阳会命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 205,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "天梁会命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 206,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "文昌会命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 207,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "禄存会命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 208,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "太阳庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 212,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "天梁庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 213,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "再会化科",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 214,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "太阳落陷（阳梁失辉）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 215,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "三方煞重",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 216,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "火贪格",
+      "function_name": "detectHuoTanLingTan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 229,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "`贪狼${tan.branch === shaPalace.branch ? '同宫' : '会照'}${shaName}`",
+            "dynamic_template": true,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 245,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼会照命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 245,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "贪狼庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 248,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼化禄/化权",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 249,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "贪狼宫又见羊陀（破横发之力）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 250,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼遇空劫（财来财去）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 251,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "铃贪格",
+      "function_name": "detectHuoTanLingTan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 229,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "`贪狼${tan.branch === shaPalace.branch ? '同宫' : '会照'}${shaName}`",
+            "dynamic_template": true,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 245,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼会照命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 245,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "贪狼庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 248,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼化禄/化权",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 249,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "贪狼宫又见羊陀（破横发之力）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 250,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "贪狼遇空劫（财来财去）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 251,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "武贪格",
+      "function_name": "detectWuTan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 265,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "会照命宫三方",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 275,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再遇火星/铃星（火贪/铃贪叠加）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 280,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "武曲化禄",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 281,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "武贪宫见羊陀",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 282,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "武贪宫遇空劫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 283,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "杀破狼",
+      "function_name": "detectShaPoLang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 296,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "七杀、破军、贪狼三星齐入命宫三方四正",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 301,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "三方有化禄或化权（动得有力）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 304,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "辅弼同会（变动中得贵人）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 305,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "煞星过重（动而无成）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 306,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "命坐空劫（动得辛苦）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 307,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "机月同梁",
+      "function_name": "detectJiYueTongLiang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 320,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "天机、太阴、天同、天梁四星齐入命宫三方四正",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 325,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再会昌曲",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 328,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "再会化科",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 329,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "煞星过多（机月同梁忌煞）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 330,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "命宫坐煞",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 331,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "廉贞天相格",
+      "function_name": "detectLianXiang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 344,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "廉贞天相同宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 350,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "见禄存或廉贞化禄",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 353,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "左辅会照",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 354,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "廉相宫坐擎羊（廉杀羊倾向）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 355,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "廉贞化忌",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 356,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "武曲七杀",
+      "function_name": "detectWuQiSha",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 369,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "武曲七杀同宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 375,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "武曲化权",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 378,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "武曲化禄",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 379,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "武曲化忌（武曲化忌为财劫之兆）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 380,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "武杀宫煞星过多",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 381,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "天同天梁格",
+      "function_name": "detectTongLiang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 394,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "天同天梁同宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 399,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "文昌会照",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 402,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "天同化禄",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 403,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "煞星同坐",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 404,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "日月同宫",
+      "function_name": "detectRiYueTongGong",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 417,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "`太阳太阴同入${BRANCH_NAMES[sun.branch]}宫`",
+            "dynamic_template": true,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 424,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "未宫日月同辉（古书云未宫日月双美）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 427,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "昌曲会照",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 428,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "日月宫煞星同坐",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 429,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "日月夹命",
+      "function_name": "detectRiYueJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 442,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "太阳太阴分居命宫前后两宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 454,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "太阳庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 457,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "太阴庙旺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 458,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "日月落陷（夹命无光）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 459,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "巨日同宫",
+      "function_name": "detectJuRiTongGong",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 472,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "`巨门太阳同入${BRANCH_NAMES[ju.branch]}宫`",
+            "dynamic_template": true,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 479,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "寅宫太阳庙旺，巨门得日光化解是非",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 482,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "巨门化禄/化权（口才生财）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 483,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "巨门化忌（口舌官非）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 484,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "申宫太阳偏西，巨门暗曜更显",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 485,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "石中隐玉",
+      "function_name": "detectShiZhongYinYu",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 498,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "`巨门入命于${BRANCH_NAMES[ming.branch]}宫`",
+            "dynamic_template": true,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 502,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "巨门化禄/化权",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 505,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "文昌会照（石中隐玉得明）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 506,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "巨门化忌（玉藏深泥）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 507,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "命坐煞星",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 508,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "明珠出海",
+      "function_name": "detectMingZhuChuHai",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 521,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "命宫在未为空宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 528,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "对宫丑宫为太阳太阴同度",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 528,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再会昌曲",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 531,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "辅弼相助",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 532,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "煞星会照（珠光黯淡）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 533,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "紫微入命",
+      "function_name": "detectZiWeiInMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 546,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "紫微独坐命宫（无天府同坐）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 549,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "左辅右弼同会",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 553,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "文昌文曲同会",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 554,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": [
+          {
+            "text": "无辅弼（孤君无臣）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 555,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "紫微遇空劫（古书最忌）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 556,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ]
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "辅弼夹命",
+      "function_name": "detectFuBiJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 569,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "左辅右弼分居命宫前后两宫",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 578,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再会魁钺",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 581,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "昌曲夹命",
+      "function_name": "detectChangQuJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 594,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "魁钺夹命",
+      "function_name": "detectKuiYueJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 614,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "双禄朝垣",
+      "function_name": "detectShuangLuChaoYuan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 632,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "三奇加会",
+      "function_name": "detectSanQiJiaHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 656,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "`${huaLuStar.name}化禄入命`",
+      "function_name": "detectHuaLuRuMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 679,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": true
+    },
+    {
+      "name": "`${jiStar.name}化忌入${inMing ? '命' : '迁'}`",
+      "function_name": "detectHuaJiRuMingQian",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 696,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": true
+    },
+    {
+      "name": "羊陀夹忌",
+      "function_name": "detectYangTuoJiaJi",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 718,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "火铃夹命",
+      "function_name": "detectHuoLingJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 743,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "空劫夹命",
+      "function_name": "detectKongJieJiaMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 761,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "廉杀羊",
+      "function_name": "detectLianShaYang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 779,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "巨火羊",
+      "function_name": "detectJuHuoYang",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 794,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "铃昌陀武",
+      "function_name": "detectLingChangTuoWu",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 809,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "马头带箭",
+      "function_name": "detectMaTouDaiJian",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 824,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [
+          {
+            "text": "擎羊于午宫坐命",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 828,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "bonus": [
+          {
+            "text": "再会七杀或破军（武职大贵）",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 831,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          },
+          {
+            "text": "魁钺加照",
+            "dynamic_template": false,
+            "source_code": {
+              "path": "services/ziwei/lib/ziwei/patterns.ts",
+              "line": 832,
+              "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+            },
+            "extraction_status": "candidate"
+          }
+        ],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "禄存守命",
+      "function_name": "detectLuCunShouShen",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 849,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "禄存守身",
+      "function_name": "detectLuCunShouShen",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 849,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "天马入命",
+      "function_name": "detectTianMaRuMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 868,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "天马在迁",
+      "function_name": "detectTianMaRuMing",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 868,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "化禄入财",
+      "function_name": "detectHuaLuRuCai",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 887,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "化权入官",
+      "function_name": "detectHuaQuanRuGuan",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 903,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "化科入命",
+      "function_name": "detectHuaKeRuMingShen",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 919,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "化科入身",
+      "function_name": "detectHuaKeRuMingShen",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 919,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "机月同梁三星会",
+      "function_name": "detectJiYueTongLiangPartial",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 940,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "昌曲坐命",
+      "function_name": "detectChangQuTongHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 958,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "昌曲同会",
+      "function_name": "detectChangQuTongHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 958,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "辅弼同会",
+      "function_name": "detectFuBiTongHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 977,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "魁钺同会",
+      "function_name": "detectKuiYueTongHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 991,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    },
+    {
+      "name": "科权双会",
+      "function_name": "detectKeQuanShuangHui",
+      "source_code": {
+        "path": "services/ziwei/lib/ziwei/patterns.ts",
+        "line": 1005,
+        "normalized_lf_sha256": "3f6e9182b84cd96762bf946b76eebcf5abff288e09df51cdfc250ba7c8adbbd6"
+      },
+      "condition_templates": {
+        "required": [],
+        "bonus": [],
+        "breaking": []
+      },
+      "extraction_status": "candidate",
+      "condition_authority": "existing_native_runtime_only",
+      "dynamic_name_template": false
+    }
+  ],
+  "excluded": [
+    "STAR_DESCRIPTIONS",
+    "STAR_DETAIL",
+    "STAR_DB",
+    "heming-knowledge prose",
+    "docs/tianji-ziwei",
+    "pattern.description"
+  ],
+  "note": "条件是AST提取的可能分支，不是已成立条件；命盘结果继续由原生引擎计算"
+}
